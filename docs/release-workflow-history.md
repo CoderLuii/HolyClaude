@@ -157,3 +157,39 @@ runs qualify the stated `f4de875` source; later documentation/reporting changes
 do not turn them into qualification of another SHA. No product release or site
 deployment was made. Current input approval still requires a fresh review
 before the next real release; these benchmarks do not renew it.
+
+## v1.7.1 release, December 2, 2026
+
+The [candidate run](https://github.com/CoderLuii/HolyClaude/actions/runs/46812952533) at
+`194ca7597ae8feb0d794b55a170d8f3ac238a99d` passed four native builds and four
+runtime/security qualifications. Its execution window was 32m41s, excluding the
+initial wait behind a superseded run. The
+[tag run](https://github.com/CoderLuii/HolyClaude/actions/runs/46823450333) promoted
+the same tested digests and passed eight published-image smokes in 6m40s.
+Promotion built no native images. These are separate execution windows, not a
+measurement of total conversation time or isolated runner queue time.
+
+| Native target | Build/push | Cached RUN steps |
+| --- | --- | --- |
+| full-amd64 | 17s | 47/47 |
+| full-arm64 | 18s | 47/47 |
+| slim-amd64 | 11s | 46/46 |
+| slim-arm64 | 16s | 46/46 |
+
+Every normal RUN step hit the per-target registry cache. Build/push time does
+not include setup, pulls, runtime tests or security scans. The source change
+from the cache-producing candidate affected test guards and documentation;
+runtime and builder inputs stayed the same. A dependency or base-image change
+still rebuilds affected layers. No further benchmark was needed to repeat
+this cache result during delivery.
+
+Local validation passed 948 of 959 Node cases, with 11 explicit skips, and all
+46 Python units. The actual native matrix supplied the image-level checks.
+The scans passed the standing policy with accepted upstream findings still
+unresolved. Passing policy does not mean a vulnerability-free image.
+
+The dated release entry in [the timing records](release-workflow-timings.json)
+contains exact job IDs, attempts, source, phase durations and log-derived
+cache counts. The November 16 benchmark and its failures remain historical.
+These measurements do not establish the fastest possible workflow for every
+runner or future input.
