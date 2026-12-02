@@ -7,9 +7,9 @@ import { fileURLToPath } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
 import { validateReport } from './evaluate-security-report.mjs';
 
-const EXPECTED_RELEASE = 'v1.7.0';
-const EXPECTED_SYFT_VERSION = '1.56.0';
-const EXPECTED_GRYPE_VERSION = '0.121.1';
+const EXPECTED_RELEASE = 'v1.7.1';
+const EXPECTED_SYFT_VERSION = '1.57.2';
+const EXPECTED_GRYPE_VERSION = '0.122.1';
 const EXPECTED_GRYPE_DB_SCHEMA_VERSION = 'v6.1.10';
 const SEVERITIES = ['Unknown', 'Negligible', 'Low', 'Medium', 'High', 'Critical'];
 const TYPES = new Set(['binary', 'deb', 'go-module', 'java-archive', 'npm', 'python']);
@@ -115,10 +115,11 @@ function validatePolicy(policy, args) {
   if (!targets.includes(`${args.variant}/${args.arch}`)) throw new Error('policy does not cover requested target');
   if (!Array.isArray(policy.officialInputs) || policy.officialInputs.length === 0) throw new Error('officialInputs must be non-empty');
   for (const [index, input] of policy.officialInputs.entries()) {
-    exactKeys(input, INPUT_KEYS, `officialInputs[${index}]`);
+    exactKeys(input, input.purls === undefined ? INPUT_KEYS : new Set([...INPUT_KEYS, 'purls']), `officialInputs[${index}]`);
     if (typeof input.origin !== 'string' || !input.origin) throw new Error(`officialInputs[${index}].origin is required`);
     uniqueStrings(input.types, `officialInputs[${index}].types`);
     uniqueStrings(input.purlPrefixes, `officialInputs[${index}].purlPrefixes`);
+    if (input.purls !== undefined) uniqueStrings(input.purls, `officialInputs[${index}].purls`);
     if (!Array.isArray(input.locationPrefixes)) throw new Error(`officialInputs[${index}].locationPrefixes is invalid`);
     if (input.locationPrefixes.length) uniqueStrings(input.locationPrefixes, `officialInputs[${index}].locationPrefixes`);
     if (!Array.isArray(input.locationPaths) || new Set(input.locationPaths).size !== input.locationPaths.length) {
@@ -240,7 +241,7 @@ function validateRetainedInventory(policy, retainedBaseline, immutableInputsText
 }
 
 function validatePythonPlaywrightNode(syft, immutableInputsText, arch) {
-  const path = '/usr/local/lib/python3.14/site-packages/playwright/driver/node';
+  const path = '/usr/local/lib/python3.15/site-packages/playwright/driver/node';
   const artifacts = syft.artifacts.filter((artifact) =>
     artifact.locations.some((location) => location.path === path)
   );
@@ -550,6 +551,7 @@ function classifyOrigin(match, locations, policy, retainedBaseline, target) {
   const origins = policy.officialInputs.filter((input) =>
     input.types.includes(artifact.type) &&
     startsWithAny(artifact.purl, input.purlPrefixes) &&
+    (input.purls === undefined || input.purls.includes(artifact.purl)) &&
     locations.every((location) => input.locationPaths.includes(location) || startsWithAny(location, input.locationPrefixes))
   );
   if (origins.length !== 1) throw new Error(`${artifact.name}@${artifact.version}: matched ${origins.length} official input origins`);

@@ -98,7 +98,7 @@ const targets = [
   '/ms-playwright',
   '/usr/lib/chromium',
   '/usr/local/lib/node_modules/playwright',
-  '/usr/local/lib/node_modules/@cloudcli-ai/cloudcli/node_modules/playwright'
+  '/opt/holyclaude/cloudcli/node_modules/playwright'
 ];
 let report = '';
 for (const target of targets) {
@@ -168,41 +168,41 @@ const fs = require('node:fs');
 const inventory = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
 const variant = process.argv[3];
 const common = {
-  '@cloudcli-ai/cloudcli': '1.37.3',
-  '@google/gemini-cli': '0.68.0',
-  '@openai/codex': '0.169.0',
-  concurrently: '10.0.6',
+  '@cloudcli-ai/cloudcli': '1.37.11',
+  '@google/gemini-cli': '0.71.1',
+  '@openai/codex': '0.172.0',
+  concurrently: '10.0.7',
   'dotenv-cli': '11.1.0',
   esbuild: '0.28.2',
-  eslint: '10.14.0',
+  eslint: '10.16.0',
   nodemon: '3.1.14',
-  npm: '12.2.2',
-  playwright: '1.64.1',
-  pnpm: '12.16.1',
-  prettier: '3.9.10',
-  serve: '14.2.6',
+  npm: '12.2.3',
+  playwright: '1.65.1',
+  pnpm: '12.25.1',
+  prettier: '3.10.1',
+  serve: '14.2.8',
   'task-master-ai': '0.43.1',
   tsx: '4.23.15',
   typescript: '7.0.2',
-  vite: '8.3.5',
+  vite: '8.4.0',
 };
 const full = {
   '@cloudflare/next-on-pages': '1.13.16',
-  '@earendil-works/pi-coding-agent': '0.85.1',
-  '@lhci/cli': '0.15.1',
+  '@earendil-works/pi-coding-agent': '1.7.0',
+  '@lhci/cli': '0.16.1',
   '@marp-team/marp-cli': '4.5.1',
   'drizzle-kit': '0.31.11',
-  'eas-cli': '24.14.0',
+  'eas-cli': '27.11.0',
   'http-server': '14.1.1',
   'json-server': '0.17.4',
   lighthouse: '13.6.0',
-  'netlify-cli': '27.16.2',
-  'opencode-ai': '1.19.5',
+  'netlify-cli': '27.22.0',
+  'opencode-ai': '1.19.6',
   pm2: '7.1.2',
   prisma: '7.10.1',
   'sharp-cli': '6.1.0',
-  vercel: '63.1.2',
-  wrangler: '4.157.0',
+  vercel: '68.0.0',
+  wrangler: '4.170.0',
 };
 const expected = variant === 'full' ? { ...common, ...full } : common;
 const actual = Object.fromEntries(
@@ -222,49 +222,49 @@ common = {
     'aiomqtt': '2.5.1',
     'aiohttp': '3.14.5',
     'pytest': '9.2.0',
-    'pytest-asyncio': '1.4.1.post1',
+    'pytest-asyncio': '1.5.0',
     'flake8': '7.5.0',
-    'apprise': '2.2.0',
+    'apprise': '2.3.0',
     'bandit': '1.9.4',
     'beautifulsoup4': '4.15.0',
-    'click': '8.5.0',
+    'click': '8.5.1',
     'defusedxml': '0.7.1',
     'desloppify': '1.0',
-    'httpx': '0.28.1',
+    'httpx': '0.29.0',
     'jinja2': '3.1.6',
-    'lxml': '6.1.3',
-    'markdown': '3.11.2',
-    'numpy': '2.5.4',
+    'lxml': '6.2.1',
+    'markdown': '3.11.4',
+    'numpy': '2.5.5',
     'openpyxl': '3.1.5',
-    'pandas': '3.1.1',
-    'pillow': '12.3.0',
-    'pip': '26.2.2',
-    'playwright': '1.64.1',
+    'pandas': '3.1.2',
+    'pillow': '13.0.0',
+    'pip': '26.3',
+    'playwright': '1.65.2',
     'python-docx': '1.2.0',
     'python-dotenv': '1.2.4',
-    'pyyaml': '6.0.3',
+    'pyyaml': '6.0.4',
     'requests': '2.34.2',
     'rich': '15.0.0',
     'setuptools': '84.2.1',
-    'stevedore': '5.9.1',
+    'stevedore': '5.10.0',
     'tqdm': '4.70.1',
-    'tree-sitter': '0.26.0',
-    'tree-sitter-language-pack': '1.23.1',
+    'tree-sitter': '0.27.0',
+    'tree-sitter-language-pack': '1.28.0',
 }
 full = {
     'cairosvg': '2.9.1',
-    'fastapi': '0.143.1',
+    'fastapi': '0.165.0',
     'fpdf2': '2.9.0',
     'img2pdf': '0.6.3',
     'matplotlib': '3.11.2',
-    'pymupdf': '1.28.2',
+    'pymupdf': '2.2',
     'python-pptx': '1.0.2',
-    'reportlab': '5.1.0',
+    'reportlab': '5.1.3',
     'seaborn': '0.13.2',
-    'uvicorn': '0.54.0',
+    'uvicorn': '0.55.0',
     'weasyprint': '70.0',
     'xlrd': '2.0.2',
-    'xlsxwriter': '3.3.1',
+    'xlsxwriter': '3.3.5',
 }
 expected = common | full if variant == 'full' else common
 inspection = json.loads(subprocess.check_output([sys.executable, '-m', 'pip', 'inspect', '--local']))
@@ -280,47 +280,62 @@ PY
   evidence "direct_package_inventory=exact variant=$VARIANT"
 }
 
+assert_libde265_version() {
+  local version
+  version="$(dpkg-query -W -f='${Version}' libde265-0)"
+  if [[ ! "$version" =~ ^1\.0\.11-1\+deb12u[1-9][0-9]*$ ]] ||
+     ! dpkg --compare-versions "$version" ge '1.0.11-1+deb12u4'; then
+    echo "libde265 runtime package requires Bookworm 1.0.11-1+deb12u4 or a later deb12u revision, got '$version'" >&2
+    return 1
+  fi
+  evidence "libde265_version=$version"
+}
+
 assert_runtime_identity() {
   require_eq "runtime user" "$(id -un)" "claude"
-  require_eq "application Python" "$(python3 --version)" "Python 3.14.10"
+  python3 -m pip check
+  require_eq "application Python" "$(python3 --version)" "Python 3.15.2"
   require_eq "command -v chromium" "$(command -v chromium)" "/usr/bin/chromium"
   require_eq "CHROME_PATH" "${CHROME_PATH:-}" "/usr/bin/chromium"
   require_eq "PUPPETEER_EXECUTABLE_PATH" "${PUPPETEER_EXECUTABLE_PATH:-}" "/usr/bin/chromium"
   test -x /usr/bin/chromium
   test -x /usr/lib/chromium/chromium
   case "$(uname -m)" in
-    x86_64) chromium_debian_version="156.0.8078.79-1~deb12u1" ;;
-    aarch64) chromium_debian_version="156.0.8078.79-1~deb12u1" ;;
+    x86_64) chromium_debian_version="156.0.8078.114-1~deb12u1" ;;
+    aarch64) chromium_debian_version="156.0.8078.114-1~deb12u1" ;;
     *) fail "unsupported Chromium architecture: $(uname -m)" ;;
   esac
   require_eq "Chromium Debian package version" "$(dpkg-query -W -f='${Version}' chromium)" "$chromium_debian_version"
-  require_eq "libde265 runtime package version" "$(dpkg-query -W -f='${Version}' libde265-0)" "1.0.11-1+deb12u3"
+  assert_libde265_version
   pcre2_version="$(dpkg-query -W -f='${Version}' libpcre2-8-0)"
   dpkg --compare-versions "$pcre2_version" ge "10.42-1+deb12u1"
   evidence "pcre2_version=$pcre2_version"
   local cloudcli_version
   local cloudcli_package_version
-  cloudcli_version="$(cloudcli --version 2>/dev/null || node -p "require('/usr/local/lib/node_modules/@cloudcli-ai/cloudcli/package.json').version")"
+  cloudcli_version="$(cloudcli --version)"
   cloudcli_package_version="$(node -p "require('/usr/local/lib/node_modules/@cloudcli-ai/cloudcli/package.json').version")"
-  require_eq "CloudCLI package version" "$cloudcli_package_version" "1.37.3"
-  require_eq "Node version" "$(node --version)" "v26.13.1"
-  require_eq "npm version" "$(npm --version)" "12.2.2"
+  require_eq "CloudCLI package version" "$cloudcli_package_version" "1.37.11"
+  require_eq "CloudCLI command version" "$cloudcli_version" "$cloudcli_package_version"
+  require_eq "Node version" "$(node --version)" "v26.14.0"
+  require_eq "npm version" "$(npm --version)" "12.2.3"
   require_eq "npm tar package version" "$(node -p "require('/usr/local/lib/node_modules/npm/node_modules/tar/package.json').version")" "7.5.22"
   require_eq "npm tar dependency declaration" "$(node -p "require('/usr/local/lib/node_modules/npm/package.json').dependencies.tar")" "^7.5.22"
   node -e "if (typeof require('/usr/local/lib/node_modules/npm/node_modules/tar').list !== 'function') throw new Error('invalid npm tar module')"
   npm --prefix /usr/local/lib/node_modules/npm ls tar --all >/dev/null
-  require_eq "pnpm version" "$(pnpm --version)" "12.16.1"
-  require_eq "Vite package version" "$(node -p "require('/usr/local/lib/node_modules/vite/package.json').version")" "8.3.5"
-  require_eq "Prettier package version" "$(node -p "require('/usr/local/lib/node_modules/prettier/package.json').version")" "3.9.10"
-  require_eq "Codex package version" "$(node -p "require('/usr/local/lib/node_modules/@openai/codex/package.json').version")" "0.169.0"
-  require_eq "Codex CLI version" "$(codex --version | awk '{print $NF}')" "0.169.0"
-  require_eq "Gemini package version" "$(node -p "require('/usr/local/lib/node_modules/@google/gemini-cli/package.json').version")" "0.68.0"
-  require_eq "tree-sitter language pack" "$(python3 -c 'import importlib.metadata; print(importlib.metadata.version("tree-sitter-language-pack"))')" "1.23.1"
+  require_eq "pnpm version" "$(pnpm --version)" "12.25.1"
+  require_eq "Vite package version" "$(node -p "require('/usr/local/lib/node_modules/vite/package.json').version")" "8.4.0"
+  require_eq "Prettier package version" "$(node -p "require('/usr/local/lib/node_modules/prettier/package.json').version")" "3.10.1"
+  require_eq "Codex package version" "$(node -p "require('/usr/local/lib/node_modules/@openai/codex/package.json').version")" "0.172.0"
+  require_eq "Codex CLI version" "$(codex --version | awk '{print $NF}')" "0.172.0"
+  require_eq "Gemini package version" "$(node -p "require('/usr/local/lib/node_modules/@google/gemini-cli/package.json').version")" "0.71.1"
+  require_eq "Gemini CLI version" "$(gemini --version)" "0.71.1"
+  require_eq "TaskMaster CLI version" "$(task-master --version)" "0.43.1"
+  require_eq "tree-sitter language pack" "$(python3 -c 'import importlib.metadata; print(importlib.metadata.version("tree-sitter-language-pack"))')" "1.28.0"
   require_eq "tqdm package version" "$(python3 -c 'import importlib.metadata; print(importlib.metadata.version("tqdm"))')" "4.70.1"
-  require_eq "fzf version" "$(fzf --version | awk '{print $1}')" "0.74.5"
-  require_eq "Claude Code version" "$(claude --version | awk '{print $1}')" "2.1.325"
-  require_eq "GitHub CLI version" "$(gh --version | awk 'NR == 1 {print $3}')" "2.103.3"
-  require_eq "Cursor Agent build" "$(cursor-agent --version)" "2026.09.15-d2fe57e"
+  require_eq "fzf version" "$(fzf --version | awk '{print $1}')" "0.75.0"
+  require_eq "Claude Code version" "$(claude --version | awk '{print $1}')" "2.1.334"
+  require_eq "GitHub CLI version" "$(gh --version | awk 'NR == 1 {print $3}')" "2.106.0"
+  require_eq "Cursor Agent build" "$(cursor-agent --version)" "2026.12.01-2cce722"
   local web_terminal_esbuild_arch
   local web_terminal_esbuild_root=/home/claude/.claude-code-ui/plugins/web-terminal/node_modules
   local web_terminal_esbuild_sha256
@@ -332,8 +347,8 @@ assert_runtime_identity() {
   node -e "const esbuild = require('${web_terminal_esbuild_root}/esbuild'); const result = esbuild.transformSync('const value: number = 1', { loader: 'ts' }); if (!result.code.includes('const value = 1')) throw new Error('Web Terminal esbuild transform failed');"
   web_terminal_esbuild_sha256="$(sha256sum "${web_terminal_esbuild_root}/esbuild/bin/esbuild" | cut -d' ' -f1)"
   require_eq "Web Terminal esbuild binary hashes" "$(sha256sum "${web_terminal_esbuild_root}/@esbuild/linux-${web_terminal_esbuild_arch}/bin/esbuild" | cut -d' ' -f1)" "$web_terminal_esbuild_sha256"
-  node -e "const { readFileSync } = require('node:fs'); for (const path of ['${web_terminal_esbuild_root}/esbuild/bin/esbuild', '${web_terminal_esbuild_root}/@esbuild/linux-${web_terminal_esbuild_arch}/bin/esbuild']) { if (!readFileSync(path).includes(Buffer.from('go1.27.1'))) throw new Error(path + ' was not rebuilt with Go 1.27.1'); }"
-  evidence "web_terminal_esbuild_go=go1.27.1"
+  node -e "const { readFileSync } = require('node:fs'); for (const path of ['${web_terminal_esbuild_root}/esbuild/bin/esbuild', '${web_terminal_esbuild_root}/@esbuild/linux-${web_terminal_esbuild_arch}/bin/esbuild']) { if (!readFileSync(path).includes(Buffer.from('go1.27.4'))) throw new Error(path + ' was not rebuilt with Go 1.27.4'); }"
+  evidence "web_terminal_esbuild_go=go1.27.4"
   evidence "web_terminal_esbuild_transform=ok"
   evidence "web_terminal_esbuild_sha256=$web_terminal_esbuild_sha256"
   if [ "$VARIANT" = "full" ]; then
@@ -346,15 +361,9 @@ assert_runtime_identity() {
     ldd "$libssh_gcrypt_path" | grep -q 'libgcrypt\.so'
     ! ldd "$libssh_gcrypt_path" | grep -Eq 'libcrypto\.so|libssl\.so'
     evidence "libssh_backend=gcrypt openssl=absent"
-    require_eq "EAS tar package version" "$(node -p "require('/usr/local/lib/node_modules/eas-cli/node_modules/tar/package.json').version")" "7.5.19"
-    require_eq "EAS tar dependency" "$(node -p "require('/usr/local/lib/node_modules/eas-cli/package.json').dependencies.tar")" "7.5.19"
-    require_eq "Vercel package version" "$(node -p "require('/usr/local/lib/node_modules/vercel/package.json').version")" "63.1.2"
-    require_eq "Vercel container package version" "$(node -p "require('/usr/local/lib/node_modules/vercel/node_modules/@vercel/container/package.json').version")" "18.0.1"
-    require_eq "Vercel container tar dependency" "$(node -p "require('/usr/local/lib/node_modules/vercel/node_modules/@vercel/container/package.json').dependencies.tar")" "7.5.11"
-    require_eq "Vercel fun package version" "$(node -p "require('/usr/local/lib/node_modules/vercel/node_modules/@vercel/fun/package.json').version")" "1.3.6"
-    require_eq "Vercel fun tar dependency" "$(node -p "require('/usr/local/lib/node_modules/vercel/node_modules/@vercel/fun/package.json').dependencies.tar")" "7.5.22"
-    require_eq "Vercel hoisted tar package version" "$(node -p "require('/usr/local/lib/node_modules/vercel/node_modules/tar/package.json').version")" "7.5.11"
-    require_eq "Vercel nested fun tar package version" "$(node -p "require('/usr/local/lib/node_modules/vercel/node_modules/@vercel/fun/node_modules/tar/package.json').version")" "7.5.22"
+    require_eq "EAS tar package version" "$(node -p "require('/usr/local/lib/node_modules/eas-cli/node_modules/tar/package.json').version")" "7.5.22"
+    require_eq "EAS tar dependency" "$(node -p "require('/usr/local/lib/node_modules/eas-cli/package.json').dependencies.tar")" "7.5.22"
+    require_eq "Vercel package version" "$(node -p "require('/usr/local/lib/node_modules/vercel/package.json').version")" "68.0.0"
     local vercel_native_arch
     case "$(dpkg --print-architecture)" in
       amd64) vercel_native_arch=x64 ;;
@@ -362,30 +371,24 @@ assert_runtime_identity() {
       *) echo "Unsupported architecture for Vercel vc-native" >&2; exit 1 ;;
     esac
     local vercel_native_root="/usr/local/lib/node_modules/vercel/node_modules/@vercel/vc-native-linux-${vercel_native_arch}"
-    require_eq "Vercel vc-native package version" "$(node -p "require('${vercel_native_root}/package.json').version")" "63.1.2"
-    "$vercel_native_root/bin/vercel" --version | grep -Fx '63.1.2'
+    require_eq "Vercel vc-native package version" "$(node -p "require('${vercel_native_root}/package.json').version")" "68.0.0"
+    "$vercel_native_root/bin/vercel" --version | grep -Fx '68.0.0'
     node -e "if (typeof require('/usr/local/lib/node_modules/eas-cli/node_modules/tar').list !== 'function') throw new Error('invalid EAS tar module')"
     eas --version >/dev/null
     vercel --version >/dev/null
-    require_eq "Vercel smol-toml dependency" "$(node -p "require('/usr/local/lib/node_modules/vercel/package.json').dependencies['smol-toml']")" "1.5.2"
-    require_eq "Vercel container smol-toml dependency" "$(node -p "require('/usr/local/lib/node_modules/vercel/node_modules/@vercel/container/package.json').dependencies['smol-toml']")" "1.5.2"
-    require_eq "Vercel smol-toml package version" "$(node -p "require('/usr/local/lib/node_modules/vercel/node_modules/smol-toml/package.json').version")" "1.5.2"
-    require_eq "Vercel Python analysis package version" "$(node -p "require('/usr/local/lib/node_modules/vercel/node_modules/@vercel/python-analysis/package.json').version")" "0.14.0"
-    require_eq "Vercel Rust package version" "$(node -p "require('/usr/local/lib/node_modules/vercel/node_modules/@vercel/rust/package.json').version")" "19.0.1"
-    require_eq "Vercel PEP 440 package version" "$(node -p "require('/usr/local/lib/node_modules/vercel/node_modules/@renovatebot/pep440/package.json').version")" "4.2.1"
-    npm --prefix /usr/local/lib/node_modules/vercel ls smol-toml --all >/dev/null
-    node -e "const owner = '/usr/local/lib/node_modules/vercel/node_modules/@vercel/container'; const resolved = require.resolve('smol-toml', { paths: [owner] }); if (!resolved.startsWith('/usr/local/lib/node_modules/vercel/node_modules/smol-toml/')) throw new Error('unexpected @vercel/container smol-toml resolution: ' + resolved); if (typeof require(resolved).parse !== 'function') throw new Error('invalid @vercel/container smol-toml module');"
-    timeout 5s node -e "const { parse } = require('/usr/local/lib/node_modules/vercel/node_modules/smol-toml'); const value = parse('project = \\\"holyclaude\\\"\\n[build]\\ncommand = \\\"npm run build\\\"'); if (value.project !== 'holyclaude' || value.build.command !== 'npm run build') throw new Error('representative TOML parsing failed'); console.log('vercel_smol_toml=ok')"
-    timeout 5s node -e "const { mkdtempSync, mkdirSync, rmSync, writeFileSync } = require('node:fs'); const { tmpdir } = require('node:os'); const { join } = require('node:path'); (async () => { const root = mkdtempSync(join(tmpdir(), 'vercel-smol-toml-')); try { const python = join(root, 'python'); mkdirSync(python); writeFileSync(join(python, 'pyproject.toml'), '[project]\\nname = \\\"smoke\\\"\\nversion = \\\"0.1.0\\\"\\n'); const { discoverPythonPackage } = require('/usr/local/lib/node_modules/vercel/node_modules/@vercel/python-analysis'); const discovered = await discoverPythonPackage({ entrypointDir: python, rootDir: root }); if (discovered.manifest?.data?.project?.name !== 'smoke') throw new Error('python-analysis failed to parse pyproject.toml'); const rust = join(root, 'rust'); mkdirSync(join(rust, 'src'), { recursive: true }); writeFileSync(join(rust, 'Cargo.toml'), '[package]\\nname = \\\"smoke\\\"\\nversion = \\\"0.1.0\\\"\\n[dependencies]\\nvercel_runtime = \\\"1\\\"\\n'); writeFileSync(join(rust, 'src/main.rs'), 'fn main() {}\\n'); const { shouldServe } = require('/usr/local/lib/node_modules/vercel/node_modules/@vercel/rust'); if (await shouldServe({ workPath: rust, entrypoint: 'src/main.rs', requestPath: 'different' })) throw new Error('rust failed to parse Cargo.toml runtime dependency'); console.log('vercel_smol_toml_consumers=ok'); } finally { rmSync(root, { recursive: true, force: true }); } })().catch((error) => { console.error(error); process.exit(1); })"
-    evidence "official_eas=24.14.0 tar=7.5.19 official_vercel=63.1.2 native=ok runtimes=ok"
-    require_eq "Netlify CLI package version" "$(node -p "require('/usr/local/lib/node_modules/netlify-cli/package.json').version")" "27.16.2"
+    evidence "official_eas=27.11.0 tar=7.5.22 official_vercel=68.0.0 native=ok"
+    require_eq "Netlify CLI package version" "$(node -p "require('/usr/local/lib/node_modules/netlify-cli/package.json').version")" "27.22.0"
     netlify --version >/dev/null
     local ffmpeg_backport_version='7:5.1.9-0+deb12u1+holyclaude2'
     for package_name in ffmpeg libavcodec59 libavdevice59 libavfilter8 libavformat59 libavutil57 libpostproc56 libswresample4 libswscale6; do
       dpkg --compare-versions "$(dpkg-query -W -f='${Version}' "$package_name")" eq "$ffmpeg_backport_version"
     done
-    ffmpeg -version >/dev/null
-    ffprobe -version >/dev/null
+    for cli in ffmpeg ffprobe ffplay; do
+      require_eq "$cli path" "$(readlink -f "$(command -v "$cli")")" "/opt/ffmpeg/9.1/bin/$cli"
+      require_eq "$cli upstream version" "$("$cli" -version | awk 'NR == 1 { print $3 }')" "9.1"
+    done
+    require_eq "Legacy FFmpeg version" "$(/usr/bin/ffmpeg -version | awk 'NR == 1 { print $3 }')" "5.1.9-0+deb12u1+holyclaude2"
+    /usr/bin/ffmpeg -hide_banner -h filter=pp 2>&1 | grep -F 'Filter pp'
     ffmpeg -hide_banner -decoders 2>/dev/null | awk '$2 == "cfhd" && substr($1, 1, 1) == "V" { found=1 } END { exit !found }'
     ffmpeg -hide_banner -decoders 2>/dev/null | awk '$2 == "dvbsub" && substr($1, 1, 1) == "S" { found=1 } END { exit !found }'
     local ffmpeg_smoke="$SENTINEL_ROOT/ffmpeg-smoke.mkv"
@@ -402,8 +405,8 @@ assert_runtime_identity() {
       "$(timeout 20s ffprobe -v error -select_streams a:0 -show_entries stream=codec_name,sample_rate -of csv=p=0 "$ffmpeg_smoke")" \
       "pcm_s16le,8000"
     timeout 20s ffmpeg -v error -i "$ffmpeg_smoke" -f null -
-    evidence "ffmpeg_backport=$ffmpeg_backport_version media_sha256=$(sha256sum "$ffmpeg_smoke" | cut -d' ' -f1)"
-    require_eq "Azure CLI embedded Python" "$(/opt/az/bin/python3 --version | awk '{print $2}')" "3.14.7"
+    evidence "ffmpeg_upstream=9.1 ffmpeg_backport=$ffmpeg_backport_version media_sha256=$(sha256sum "$ffmpeg_smoke" | cut -d' ' -f1)"
+    require_eq "Azure CLI embedded Python" "$(/opt/az/bin/python3 --version | awk '{print $2}')" "3.14.10"
     require_eq "Azure CLI bundled cryptography" "$(/opt/az/bin/python3 -c 'import cryptography; print(cryptography.__version__)')" "48.0.1"
     require_eq "Azure CLI bundled PyJWT" "$(/opt/az/bin/python3 -c 'import importlib.metadata; print(importlib.metadata.version("PyJWT"))')" "2.15.1"
     require_eq "Azure CLI bundled urllib3" "$(/opt/az/bin/python3 -c 'import urllib3; print(urllib3.__version__)')" "2.8.0"
@@ -439,21 +442,21 @@ finally:
 PY
     /opt/az/bin/python3 -m pip check
     local azure_config_dir="$SENTINEL_ROOT/azure"
-    require_eq "Azure CLI version" "$(AZURE_CONFIG_DIR="$azure_config_dir" AZURE_CORE_COLLECT_TELEMETRY=false az version --query '"azure-cli"' --output tsv)" "2.91.0"
+    require_eq "Azure CLI version" "$(AZURE_CONFIG_DIR="$azure_config_dir" AZURE_CORE_COLLECT_TELEMETRY=false az version --query '"azure-cli"' --output tsv)" "2.94.0"
     AZURE_CONFIG_DIR="$azure_config_dir" AZURE_CORE_COLLECT_TELEMETRY=false az version >/dev/null
     AZURE_CONFIG_DIR="$azure_config_dir" AZURE_CORE_COLLECT_TELEMETRY=false az --help >/dev/null
     AZURE_CONFIG_DIR="$azure_config_dir" AZURE_CORE_COLLECT_TELEMETRY=false az config get core.collect_telemetry >/dev/null
     netlify_proxy_arch=$(case "$(uname -m)" in x86_64) echo x64;; aarch64) echo arm64;; *) fail "Unsupported Netlify proxy architecture: $(uname -m)";; esac)
     test -x "/usr/local/lib/node_modules/netlify-cli/node_modules/@netlify/local-functions-proxy-linux-${netlify_proxy_arch}/bin/local-functions-proxy"
-    require_eq "Wrangler package version" "$(node -p "require('/usr/local/lib/node_modules/wrangler/package.json').version")" "4.157.0"
-    require_eq "Wrangler undici development dependency" "$(node -p "require('/usr/local/lib/node_modules/wrangler/package.json').devDependencies.undici")" "7.30.1"
-    require_eq "Wrangler Miniflare dependency" "$(node -p "require('/usr/local/lib/node_modules/wrangler/package.json').dependencies.miniflare")" "5.20261103.0-beta"
-    require_eq "Wrangler Miniflare package version" "$(node -p "require('/usr/local/lib/node_modules/wrangler/node_modules/miniflare/package.json').version")" "5.20261103.0-beta"
-    require_eq "Wrangler workerd dependency" "$(node -p "require('/usr/local/lib/node_modules/wrangler/package.json').dependencies.workerd")" "1.20261103.1"
-    require_eq "Wrangler workerd package version" "$(node -p "require(require.resolve('workerd/package.json', { paths: ['/usr/local/lib/node_modules/wrangler'] })).version")" "1.20261103.1"
-    require_eq "Wrangler Miniflare workerd dependency" "$(node -p "require('/usr/local/lib/node_modules/wrangler/node_modules/miniflare/package.json').dependencies.workerd")" "1.20261103.1"
-    require_eq "Wrangler Miniflare undici dependency" "$(node -p "require('/usr/local/lib/node_modules/wrangler/node_modules/miniflare/package.json').dependencies.undici")" "7.30.1"
-    require_eq "Wrangler undici package version" "$(node -p "require('/usr/local/lib/node_modules/wrangler/node_modules/undici/package.json').version")" "7.30.1"
+    require_eq "Wrangler package version" "$(node -p "require('/usr/local/lib/node_modules/wrangler/package.json').version")" "4.170.0"
+    require_eq "Wrangler undici dependency" "$(node -p "require('/usr/local/lib/node_modules/wrangler/package.json').dependencies.undici")" "7.30.2"
+    require_eq "Wrangler Miniflare dependency" "$(node -p "require('/usr/local/lib/node_modules/wrangler/package.json').dependencies.miniflare")" "5.20261129.0-beta"
+    require_eq "Wrangler Miniflare package version" "$(node -p "require('/usr/local/lib/node_modules/wrangler/node_modules/miniflare/package.json').version")" "5.20261129.0-beta"
+    require_eq "Wrangler workerd dependency" "$(node -p "require('/usr/local/lib/node_modules/wrangler/package.json').dependencies.workerd")" "1.20261129.1"
+    require_eq "Wrangler workerd package version" "$(node -p "require(require.resolve('workerd/package.json', { paths: ['/usr/local/lib/node_modules/wrangler'] })).version")" "1.20261129.1"
+    require_eq "Wrangler Miniflare workerd dependency" "$(node -p "require('/usr/local/lib/node_modules/wrangler/node_modules/miniflare/package.json').dependencies.workerd")" "1.20261129.1"
+    require_eq "Wrangler Miniflare undici dependency" "$(node -p "require('/usr/local/lib/node_modules/wrangler/node_modules/miniflare/package.json').dependencies.undici")" "7.30.2"
+    require_eq "Wrangler undici package version" "$(node -p "require('/usr/local/lib/node_modules/wrangler/node_modules/undici/package.json').version")" "7.30.2"
     npm --prefix /usr/local/lib/node_modules/wrangler ls undici --all >/dev/null
     require_eq "Wrangler Miniflare sharp dependency" "$(node -p "require('/usr/local/lib/node_modules/wrangler/node_modules/miniflare/package.json').dependencies.sharp")" "0.35.5"
     require_eq "Wrangler sharp package version" "$(node -p "require('/usr/local/lib/node_modules/wrangler/node_modules/sharp/package.json').version")" "0.35.5"
@@ -474,19 +477,19 @@ PY
     require_eq "Marp xmldom package version" "$(node -p "require('/usr/local/lib/node_modules/@marp-team/marp-cli/node_modules/@xmldom/xmldom/package.json').version")" "0.9.12"
     npm --prefix /usr/local/lib/node_modules/@marp-team/marp-cli ls @xmldom/xmldom --all >/dev/null
     node -e "const { DOMImplementation, XMLSerializer } = require('/usr/local/lib/node_modules/@marp-team/marp-cli/node_modules/@xmldom/xmldom'); const implementation = new DOMImplementation(); const doctype = implementation.createDocumentType('html', '', ''); doctype.name = 'html><injected'; const document = implementation.createDocument(null, 'root', doctype); try { new XMLSerializer().serializeToString(document, { requireWellFormed: true }); throw new Error('xmldom accepted an injected doctype name'); } catch (error) { if (error.name !== 'InvalidStateError') throw error; } console.log('xmldom_require_well_formed=ok')"
-    require_eq "OpenCode package version" "$(node -p "require('/usr/local/lib/node_modules/opencode-ai/package.json').version")" "1.19.5"
-    require_eq "OpenCode CLI version" "$(opencode --version)" "1.19.5"
-    require_eq "Pi package version" "$(node -p "require('/usr/local/lib/node_modules/@earendil-works/pi-coding-agent/package.json').version")" "0.85.1"
-    require_eq "Pi undici dependency" "$(node -p "require('/usr/local/lib/node_modules/@earendil-works/pi-coding-agent/package.json').dependencies.undici")" "8.10.2"
-    require_eq "Pi undici package version" "$(node -p "require('/usr/local/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/undici/package.json').version")" "8.10.2"
+    require_eq "OpenCode package version" "$(node -p "require('/usr/local/lib/node_modules/opencode-ai/package.json').version")" "1.19.6"
+    require_eq "OpenCode CLI version" "$(opencode --version)" "1.19.6"
+    require_eq "Pi package version" "$(node -p "require('/usr/local/lib/node_modules/@earendil-works/pi-coding-agent/package.json').version")" "1.7.0"
+    require_eq "Pi undici dependency" "$(node -p "require('/usr/local/lib/node_modules/@earendil-works/pi-coding-agent/package.json').dependencies.undici")" "8.12.4"
+    require_eq "Pi undici package version" "$(node -p "require('/usr/local/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/undici/package.json').version")" "8.12.4"
     npm --prefix /usr/local/lib/node_modules/@earendil-works/pi-coding-agent ls undici --all >/dev/null
     pi --version >/dev/null
-    require_eq "EAS nanoid dependency" "$(node -p "require('/usr/local/lib/node_modules/eas-cli/package.json').dependencies.nanoid")" "3.3.8"
-    require_eq "EAS nanoid package version" "$(node -p "require('/usr/local/lib/node_modules/eas-cli/node_modules/nanoid/package.json').version")" "3.3.8"
-    require_eq "EAS joi dependency" "$(node -p "require('/usr/local/lib/node_modules/eas-cli/package.json').dependencies.joi")" "17.11.0"
-    require_eq "EAS joi package version" "$(node -p "require('/usr/local/lib/node_modules/eas-cli/node_modules/joi/package.json').version")" "17.11.0"
-    require_eq "EAS minimatch dependency" "$(node -p "require('/usr/local/lib/node_modules/eas-cli/package.json').dependencies.minimatch")" "5.1.2"
-    require_eq "EAS minimatch package version" "$(node -p "require('/usr/local/lib/node_modules/eas-cli/node_modules/minimatch/package.json').version")" "5.1.2"
+    require_eq "EAS nanoid dependency" "$(node -p "require('/usr/local/lib/node_modules/eas-cli/package.json').dependencies.nanoid")" "3.3.20"
+    require_eq "EAS nanoid package version" "$(node -p "require('/usr/local/lib/node_modules/eas-cli/node_modules/nanoid/package.json').version")" "3.3.20"
+    require_eq "EAS joi dependency" "$(node -p "require('/usr/local/lib/node_modules/eas-cli/package.json').dependencies.joi")" "17.13.9"
+    require_eq "EAS joi package version" "$(node -p "require('/usr/local/lib/node_modules/eas-cli/node_modules/joi/package.json').version")" "17.13.9"
+    require_eq "EAS minimatch dependency" "$(node -p "require('/usr/local/lib/node_modules/eas-cli/package.json').dependencies.minimatch")" "5.1.9"
+    require_eq "EAS minimatch package version" "$(node -p "require('/usr/local/lib/node_modules/eas-cli/node_modules/minimatch/package.json').version")" "5.1.9"
     npm --prefix /usr/local/lib/node_modules/eas-cli ls nanoid --all >/dev/null
     require_eq "PM2 js-yaml dependency" "$(node -p "require('/usr/local/lib/node_modules/pm2/package.json').dependencies['js-yaml']")" "4.3.2"
     require_eq "PM2 js-yaml package version" "$(node -p "require('/usr/local/lib/node_modules/pm2/node_modules/js-yaml/package.json').version")" "4.3.2"
@@ -494,10 +497,10 @@ PY
     PM2_HOME="$SENTINEL_ROOT/pm2" pm2 --version | grep -Fx "7.1.2"
     PM2_HOME="$SENTINEL_ROOT/pm2" pm2 kill >/dev/null
     require_eq "Matplotlib package version" "$(python3 -c 'import importlib.metadata; print(importlib.metadata.version("matplotlib"))')" "3.11.2"
-    require_eq "FastAPI package version" "$(python3 -c 'import importlib.metadata; print(importlib.metadata.version("fastapi"))')" "0.143.1"
-    require_eq "Junie build" "$(basename "$(readlink /home/claude/.local/share/junie/current)")" "4011.1"
+    require_eq "FastAPI package version" "$(python3 -c 'import importlib.metadata; print(importlib.metadata.version("fastapi"))')" "0.165.0"
+    require_eq "Junie build" "$(basename "$(readlink /home/claude/.local/share/junie/current)")" "4269.1"
     junie_platform="$(case "$(dpkg --print-architecture)" in amd64) echo amd64;; arm64) echo aarch64;; *) echo "Unsupported architecture" >&2; exit 1;; esac)"
-    test -f "/home/claude/.local/share/junie/current/lib/app/junie-nightly-4011.1-linux-${junie_platform}.jar"
+    test -f "/home/claude/.local/share/junie/current/lib/app/junie-nightly-4269.1-linux-${junie_platform}.jar"
   else
     for debian_python_package in libpython3.11-minimal libpython3.11-stdlib python3.11 python3.11-minimal python3.11-venv; do
       if dpkg-query -W "$debian_python_package" >/dev/null 2>&1; then
@@ -509,6 +512,7 @@ PY
     test ! -e /usr/local/lib/node_modules/prisma
     ! command -v ffmpeg >/dev/null
     ! command -v ffprobe >/dev/null
+    ! command -v ffplay >/dev/null
     test ! -e /usr/local/lib/node_modules/lighthouse
     test ! -e /usr/local/lib/node_modules/@marp-team/marp-cli
     test ! -e /usr/local/lib/node_modules/opencode-ai
@@ -524,23 +528,34 @@ PY
 }
 
 assert_cloudcli_security_dependencies() {
-  npm --prefix /usr/local/lib/node_modules/@cloudcli-ai/cloudcli ls js-yaml --all >/dev/null
-  EXPECT_FULL="$([ "$VARIANT" = "full" ] && printf 1 || printf 0)" node --input-type=module <<'NODE'
+  npm --prefix /opt/holyclaude/cloudcli ls js-yaml --all >/dev/null
+  EXPECT_FULL="$([ "$VARIANT" = "full" ] && printf 1 || printf 0)" timeout 30s node --input-type=module <<'NODE'
 import assert from 'node:assert/strict';
 import { once } from 'node:events';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import http from 'node:http';
 import net from 'node:net';
 import { createRequire } from 'node:module';
+import { dirname, join, resolve, sep } from 'node:path';
 
-const cloudcliRoot = '/usr/local/lib/node_modules/@cloudcli-ai/cloudcli';
+const cloudcliRoot = '/opt/holyclaude/cloudcli/node_modules/@cloudcli-ai/cloudcli';
 const require = createRequire(`${cloudcliRoot}/package.json`);
 const multer = require('multer');
 const WebSocket = require('ws');
 const { WebSocketServer } = WebSocket;
 
 function packageVersion(name) {
-  return JSON.parse(readFileSync(`${cloudcliRoot}/node_modules/${name}/package.json`, 'utf8')).version;
+  let directory = dirname(require.resolve(name));
+  const modules = resolve(cloudcliRoot, '../..');
+  while (directory.startsWith(modules + sep)) {
+    const manifest = join(directory, 'package.json');
+    if (existsSync(manifest)) {
+      const pkg = JSON.parse(readFileSync(manifest, 'utf8'));
+      if (pkg.name === name) return pkg.version;
+    }
+    directory = dirname(directory);
+  }
+  throw new Error(`CloudCLI cannot resolve ${name} in its frozen npm graph`);
 }
 
 function listen(server) {
@@ -561,40 +576,38 @@ function close(server) {
 }
 
 for (const [dependency, version] of Object.entries({
+  '@vscode/ripgrep': '1.18.0',
   'better-sqlite3': '12.11.1',
-  'brace-expansion': '2.1.7',
-  'deslop-js/node_modules/brace-expansion': '5.0.12',
-  dompurify: '3.4.15',
-  express: '4.22.2',
-  'fast-uri': '3.1.8',
-  'ip-address': '10.7.2',
+  'brace-expansion': '5.1.2',
+  dompurify: '3.5.0',
+  express: '4.22.3',
+  'fast-uri': '3.1.9',
+  'gray-matter': '4.0.3',
+  hono: '4.13.23',
+  'ip-address': '10.7.7',
   'js-yaml': '3.15.2',
-  nanoid: '3.3.19',
-  hono: '4.13.7',
-  jws: '3.2.3',
-  multer: '2.3.0',
+  jws: '4.0.1',
+  multer: '2.5.0',
+  'node-pty': '1.2.0-beta.19',
   'path-to-regexp': '0.1.13',
-  picomatch: '2.3.2',
-  postcss: '8.5.28',
-  'tar-fs': '2.1.5',
-  ws: '8.21.3',
-  yaml: '2.9.0',
+  picomatch: '4.0.7',
+  'tar-fs': '2.1.6',
+  ws: '8.23.1',
+  yaml: '2.9.1',
 })) {
   assert.equal(packageVersion(dependency), version, `${dependency} should use the reviewed version`);
 }
 
-require('node:child_process').execFileSync(
-  process.execPath,
-  [
-    '-e',
-    `const yaml = require('${cloudcliRoot}/node_modules/js-yaml'); const source = 'arr: &arr [' + '{},'.repeat(12).slice(0, -1) + ']\\ntargets:\\n' + '  - <<: *arr\\n'.repeat(12); try { yaml.load(source, { schema: yaml.DEFAULT_FULL_SCHEMA, maxTotalMergeKeys: 8 }); throw new Error('empty merge sources exceeded the configured budget'); } catch (error) { if (!/merge keys exceeded maxTotalMergeKeys/.test(error.message)) throw error; }`,
-  ],
-  { timeout: 5000 },
+const yaml = require('js-yaml');
+const source = 'arr: &arr [' + '{},'.repeat(12).slice(0, -1) + ']\ntargets:\n' + '  - <<: *arr\n'.repeat(12);
+assert.throws(
+  () => yaml.load(source, { schema: yaml.DEFAULT_FULL_SCHEMA, maxTotalMergeKeys: 8 }),
+  /merge keys exceeded maxTotalMergeKeys/,
 );
 const matter = require('gray-matter');
-const frontMatter = matter('---\ntitle: Secure\nfeatures:\n  - overlays\n---\nBody');
+const frontMatter = matter('---\ntitle: Secure\nfeatures:\n  - release\n---\nBody');
 assert.equal(frontMatter.data.title, 'Secure');
-assert.deepEqual(frontMatter.data.features, ['overlays']);
+assert.deepEqual(frontMatter.data.features, ['release']);
 assert.equal(frontMatter.content.trim(), 'Body');
 console.log('cloudcli_js_yaml_merge_limit=ok');
 
@@ -606,11 +619,10 @@ assert.equal(
 
 if (process.env.EXPECT_FULL === '1') {
   for (const [path, version] of Object.entries({
-    '/usr/local/lib/node_modules/wrangler/node_modules/undici/package.json': '7.30.1',
-    '/usr/local/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/undici/package.json': '8.10.2',
-    '/usr/local/lib/node_modules/eas-cli/node_modules/nanoid/package.json': '3.3.8',
+    '/usr/local/lib/node_modules/wrangler/node_modules/undici/package.json': '7.30.2',
+    '/usr/local/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/undici/package.json': '8.12.4',
+    '/usr/local/lib/node_modules/eas-cli/node_modules/nanoid/package.json': '3.3.20',
     '/usr/local/lib/node_modules/pm2/node_modules/js-yaml/package.json': '4.3.2',
-    '/usr/local/lib/node_modules/vercel/node_modules/js-yaml/package.json': '4.1.1',
     '/usr/local/lib/node_modules/@marp-team/marp-cli/node_modules/@xmldom/xmldom/package.json': '0.9.12',
   })) assert.equal(JSON.parse(readFileSync(path, 'utf8')).version, version, `${path} should use the reviewed version`);
 }
@@ -779,7 +791,7 @@ for (const [name, expectedRange] of Object.entries(expectedRanges)) {
 NODE
   npm --prefix /usr/local/lib/node_modules/netlify-cli ls toml cron-parser raw-body --all >/dev/null
   require_eq "Netlify ipx sharp dependency" "$(node -p "require('$netlify_root/node_modules/ipx/package.json').dependencies.sharp")" "^0.35.5"
-  require_eq "Netlify sharp package version" "$(node -p "require('$netlify_root/node_modules/sharp/package.json').version")" "0.35.5"
+  require_eq "Netlify sharp package version" "$(node -p "require('$netlify_root/node_modules/sharp/package.json').version")" "0.35.6"
   require_eq "Netlify sharp Node module ABI" "$(node -p "process.versions.modules")" "147"
   npm --prefix /usr/local/lib/node_modules/netlify-cli ls sharp --all >/dev/null
 
@@ -882,11 +894,20 @@ assert_direct_chromium() {
 assert_python_playwright() {
   PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 python3 - "$SENTINEL_URL" "$SENTINEL_TEXT" <<'PY'
 import os
+import json
 import shlex
+import subprocess
 import sys
+from pathlib import Path
+import playwright
 from playwright.sync_api import sync_playwright
 
 url, expected = sys.argv[1:3]
+driver = Path(playwright.__file__).parent / "driver"
+assert json.loads((driver / "package/package.json").read_text())["version"] == "1.65.1"
+browsers = json.loads((driver / "package/browsers.json").read_text())["browsers"]
+assert next(browser for browser in browsers if browser["name"] == "chromium")["revision"] == "1255"
+assert subprocess.check_output([driver / "node", "--version"], text=True).strip() == "v26.13.1"
 with sync_playwright() as playwright:
     browser = playwright.chromium.launch(
         executable_path=os.environ["CHROME_PATH"],
@@ -906,21 +927,26 @@ import importlib.metadata
 print(importlib.metadata.version("playwright"))
 PY
 )"
-  require_eq "Python Playwright version" "$py_version" "1.64.1"
-  evidence "python_playwright=1.64.1 launch=ok"
+  require_eq "Python Playwright version" "$py_version" "1.65.2"
+  evidence "python_playwright=1.65.2 launch=ok"
 }
 
 assert_node_playwright() {
   PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 node - "$SENTINEL_URL" "$SENTINEL_TEXT" <<'NODE'
-const { createRequire } = require('node:module');
 const assert = require('node:assert/strict');
+const { dirname, join } = require('node:path');
+const { createRequire } = require('node:module');
 const url = process.argv[2];
 const expected = process.argv[3];
-const requireFromGlobal = createRequire('/usr/local/lib/node_modules/@cloudcli-ai/cloudcli/package.json');
-const version = requireFromGlobal('playwright/package.json').version;
-assert.equal(version, '1.64.1');
+const playwright = '/usr/local/lib/node_modules/playwright';
+const version = require(`${playwright}/package.json`).version;
+assert.equal(version, '1.65.1');
+const driverPackage = createRequire(`${playwright}/package.json`).resolve('playwright-core/package.json');
+assert.equal(require(driverPackage).version, '1.65.1');
+const { browsers } = require(join(dirname(driverPackage), 'browsers.json'));
+assert.equal(browsers.find(({ name }) => name === 'chromium').revision, '1255');
 (async () => {
-  const { chromium } = requireFromGlobal('playwright');
+  const { chromium } = require(playwright);
   const browser = await chromium.launch({
     executablePath: process.env.CHROME_PATH,
     headless: true,
@@ -936,7 +962,7 @@ assert.equal(version, '1.64.1');
   process.exit(1);
 });
 NODE
-  evidence "node_playwright=1.64.1 launch=ok"
+  evidence "node_playwright=1.65.1 launch=ok"
 }
 
 register_cloudcli_account() {
@@ -995,16 +1021,13 @@ rotate_cloudcli_account() {
     "http://127.0.0.1:3001/api/auth/user?token=$old_token")"
   require_eq "old query token status" "$status" "401"
 
-  DATABASE_PATH=/home/claude/.cloudcli/auth.db node --input-type=module - "$old_token" <<'NODE'
-const oldToken = process.argv[2];
-const { authenticateWebSocket } = await import(
-  'file:///usr/local/lib/node_modules/@cloudcli-ai/cloudcli/dist-server/server/modules/auth/auth.middleware.js'
-);
-if (authenticateWebSocket(oldToken) !== null) {
-  console.error('CloudCLI accepted an invalidated WebSocket token');
-  process.exit(1);
-}
-NODE
+  status="$(curl -sS --http1.1 --max-time 5 -o "$response_file" -w '%{http_code}' \
+    -H 'Connection: Upgrade' \
+    -H 'Upgrade: websocket' \
+    -H 'Sec-WebSocket-Version: 13' \
+    -H 'Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==' \
+    "http://127.0.0.1:3001/ws?token=$old_token")"
+  require_eq "old WebSocket token status" "$status" "401"
 
   status="$(curl -sS -o "$response_file" -w '%{http_code}' \
     -X POST \
@@ -1041,7 +1064,14 @@ NODE
   status="$(curl -sS -o "$response_file" -w '%{http_code}' \
     -H "Authorization: Bearer $AUTH_TOKEN" \
     http://127.0.0.1:3001/api/auth/user)"
-  require_eq "post-logout token status" "$status" "200"
+  require_eq "post-logout token status" "$status" "401"
+
+  curl -fsS -X POST \
+    -H 'Content-Type: application/json' \
+    --data "{\"username\":\"$username\",\"password\":\"$new_password\"}" \
+    http://127.0.0.1:3001/api/auth/login > "$response_file"
+  AUTH_TOKEN="$(node -e "process.stdout.write(require(process.argv[1]).token)" "$response_file")"
+  test -n "$AUTH_TOKEN"
   evidence "cloudcli_account=rotated old_token_rejected=true"
 }
 

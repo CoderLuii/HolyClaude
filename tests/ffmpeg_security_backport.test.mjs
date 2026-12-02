@@ -71,6 +71,18 @@ test('FFmpeg backport inputs bind the exact Debian source and upstream fixes', (
   assert.match(builder, /dpkg-buildpackage -b -uc -us/);
 });
 
+test('FFmpeg upstream candidate source pins match its supplemental inventory', () => {
+  const candidate = readFileSync('scripts/build-ffmpeg-upstream.sh', 'utf8');
+  const inventory = readFileSync(immutableInputsPath, 'utf8');
+  const records = [...inventory.matchAll(/^  - name: FFmpeg upstream [^\n]+\n((?:    [^\n]+\n)+)/gm)];
+  assert.equal(records.length, 4);
+  const pins = new Set(records.flatMap(([, record]) =>
+    [...record.matchAll(/^    [\w-]+: ([a-f0-9]{64}|[a-f0-9]{40})\r?$/gm)].map(([, pin]) => pin)
+  ));
+  const sourcePins = new Set(candidate.match(/\b(?:[a-f0-9]{64}|[a-f0-9]{40})\b/g));
+  assert.deepEqual(sourcePins, pins);
+});
+
 test('FFmpeg backport patches are byte-bound to the reviewed upstream commits', () => {
   for (const path of [dvbsubPatchPath, cfhdPatchPath, ristPatchPath, reproducibleGzipPatchPath]) {
     assert.ok(existsSync(path), `${path} must exist`);
@@ -193,6 +205,16 @@ test('FFmpeg backport exports every runtime package from the source revision', (
   assert.match(builder, new RegExp(`runtime_packages='${expectedPackages.join(' ')}'`));
   assert.match(builder, /dpkg-deb --field "\$package_file" Version/);
   assert.match(builder, /dpkg-deb --field "\$package_file" Architecture/);
+});
+
+test('Full image installs the NSS curl runtime and checks the copied FFmpeg ELF closure before activation', () => {
+  const dockerfile = readFileSync(dockerfilePath, 'utf8').replaceAll('\r\n', '\n');
+  const installation = dockerfile.split('COPY --from=ffmpeg-security-builder /out/ffmpeg-security-backport /tmp/ffmpeg-security-backport\n')[1]
+    ?.split('\n# ---------- Azure CLI')[0];
+  assert.match(installation, /^RUN if \[ "\$VARIANT" = "full" \]; then/);
+  assert.match(installation, /apt-get install -y --no-install-recommends \.\/\*\.deb libcurl3-nss/);
+  assert.doesNotMatch(installation, /libcurl4-nss-dev/);
+  assert.match(installation, /for elf in \/opt\/ffmpeg\/9\.1\/bin\/\* \/opt\/ffmpeg\/9\.1\/lib\/\*\.so\*; do[\s\S]+ldd "\$elf"[\s\S]+'not found'[\s\S]+exit 1[\s\S]+for cli in ffmpeg ffprobe ffplay; do/);
 });
 
 test('full-image FFmpeg smoke probe is deterministic and externally bounded', () => {

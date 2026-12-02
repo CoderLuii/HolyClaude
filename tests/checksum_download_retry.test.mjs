@@ -10,6 +10,7 @@ import test from 'node:test';
 
 const dockerfile = readFileSync('Dockerfile', 'utf8');
 const ffmpegBuilder = readFileSync('scripts/build-ffmpeg-security-backport.sh', 'utf8');
+const upstreamFfmpegBuilder = readFileSync('scripts/build-ffmpeg-upstream.sh', 'utf8');
 const workflow = readFileSync('.github/workflows/docker-publish.yml', 'utf8');
 const productionRetryArguments = [
   '--disable',
@@ -75,6 +76,7 @@ function close(server) {
 }
 
 test('all checksum-bound direct-file downloads use the bounded retry policy and fail closed', () => {
+  const joinedDockerfile = dockerfile.replace(/\s*\\\r?\n\s*/g, ' ');
   const s6Block = dockerfile.match(/# ---------- s6-overlay v3 \(multi-arch\) ----------[\s\S]*?# ---------- System packages \(always installed\) ----------/)?.[0];
   const fzfBlock = dockerfile.match(/# ---------- fzf \(official multi-arch release\) ----------[\s\S]*?RUN rm -f \/etc\/ssh\/ssh_host_/)?.[0];
   assert.ok(s6Block, 's6 download block must exist');
@@ -91,7 +93,9 @@ test('all checksum-bound direct-file downloads use the bounded retry policy and 
     `${productionCurlPrefix} "/tmp/s6-overlay-\${S6_ASSET}.tar.xz.sha256"`,
     `${productionCurlPrefix} "/tmp/\${FZF_ASSET}"`,
     `${productionCurlPrefix} /tmp/fzf-checksums.txt`,
-    `${productionCurlPrefix} /tmp/azure-cli-install.sh`,
+    `${productionCurlPrefix} /tmp/azure-cli.deb`,
+    `${productionCurlPrefix} "/tmp/pyjwt-\${AZURE_CLI_PYJWT_VERSION}-py3-none-any.whl"`,
+    `${productionCurlPrefix} "/tmp/urllib3-\${AZURE_CLI_URLLIB3_VERSION}-py3-none-any.whl"`,
     `${productionCurlPrefix} "/tmp/\${GITHUB_CLI_PACKAGE}"`,
     `${productionCurlPrefix} /tmp/claude-install.sh`,
     `${productionCurlPrefix} "/tmp/setuptools-\${SETUPTOOLS_VERSION}-py3-none-any.whl"`,
@@ -100,26 +104,26 @@ test('all checksum-bound direct-file downloads use the bounded retry policy and 
     `${productionCurlPrefix} "$archive"`,
   ];
   for (const expected of dockerfileTemplates) {
-    assert.ok(dockerfile.includes(expected), `missing retry policy on ${expected}`);
+    assert.ok(joinedDockerfile.includes(expected), `missing retry policy on ${expected}`);
   }
-  assert.equal(dockerfile.split(`${productionCurlPrefix} "$archive"`).length - 1, 3);
-  const dockerfileTemplateCount = dockerfile.split(productionCurlPrefix).length - 1;
+  assert.equal(joinedDockerfile.split(`${productionCurlPrefix} "$archive"`).length - 1, 2);
+  const dockerfileTemplateCount = joinedDockerfile.split(productionCurlPrefix).length - 1;
   const ffmpegTemplateCount = ffmpegBuilder.split(productionCurlPrefix).length - 1;
-  assert.equal(dockerfileTemplateCount, 13);
+  assert.equal(dockerfileTemplateCount, 14);
   assert.equal(ffmpegTemplateCount, 1);
-  assert.equal(dockerfileTemplateCount + ffmpegTemplateCount, 14);
+  assert.equal(dockerfileTemplateCount + ffmpegTemplateCount, 15);
 
   const replaceNodeDownloads = (dockerfile.match(/^\s+replace_node_module \S+/gm) ?? []).length;
   const replaceScopedDownloads = (dockerfile.match(/^\s+replace_scoped_node_module \S+/gm) ?? []).length;
   const replaceNestedDownloads = (dockerfile.match(/^\s+replace_nested_node_module \S+/gm) ?? []).length;
   const ffmpegDownloads = (ffmpegBuilder.match(/^download '/gm) ?? []).length;
-  assert.equal(replaceNodeDownloads, 3);
+  assert.equal(replaceNodeDownloads, 1);
   assert.equal(replaceScopedDownloads, 1);
-  assert.equal(replaceNestedDownloads, 4);
+  assert.equal(replaceNestedDownloads, 0);
   assert.equal(ffmpegDownloads, 4);
-  const logicalDownloads = (s6CurlCount * 2) + fzfCurlCount + 7
+  const logicalDownloads = (s6CurlCount * 2) + fzfCurlCount + 8
     + replaceNodeDownloads + replaceScopedDownloads + replaceNestedDownloads + ffmpegDownloads;
-  assert.equal(logicalDownloads, 25);
+  assert.equal(logicalDownloads, 20);
 
   const checksumDownloadSources = `${dockerfile}\n${ffmpegBuilder}`;
   assert.doesNotMatch(checksumDownloadSources, /--retry-delay/);
@@ -132,10 +136,17 @@ test('all checksum-bound direct-file downloads use the bounded retry policy and 
 });
 
 test('runtime probes and checksum-verified installer internals remain outside download retries', () => {
-  assert.match(dockerfile, /CMD curl -sf http:\/\/localhost:3001\/ \|\| exit 1/);
+  assert.match(dockerfile, /CMD curl -sf "http:\/\/localhost:3001\$\{HOLYCLAUDE_BASE_PATH%\/\}\/health" \|\| exit 1/);
   assert.doesNotMatch(dockerfile, /CMD curl --disable/);
-  assert.match(dockerfile, /bash \/tmp\/azure-cli-install\.sh/);
+  assert.match(dockerfile, /apt-get install -y --no-install-recommends \/tmp\/azure-cli\.deb/);
   assert.match(dockerfile, /bash \/tmp\/claude-install\.sh "\$CLAUDE_CODE_VERSION"/);
+});
+
+test('official FFmpeg source candidate downloads remain bounded and checksum verified', () => {
+  assert.ok(upstreamFfmpegBuilder.includes(`curl ${productionRetryArguments.join(' ')} -fsSL`));
+  assert.equal((upstreamFfmpegBuilder.match(/\bcurl\s/g) ?? []).length, 1, 'All archives use the verified fetch function');
+  assert.match(upstreamFfmpegBuilder, /printf '%s  %s\\n' "\$3" "\$2" \| sha256sum -c/);
+  assert.doesNotMatch(upstreamFfmpegBuilder, /--retry-delay|--insecure|\bcurl -[a-z]*k/);
 });
 
 test('workflow scanner downloads use the same bounded policy before checksum validation', () => {

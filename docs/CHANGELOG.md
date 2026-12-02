@@ -1,5 +1,24 @@
 # Changelog
 
+## [1.7.1] - 12/01/2026
+
+### Changed
+
+- Updated CloudCLI to 1.37.11 with HolyClaude account controls, session revocation, proxy support, plugins and notification hooks.
+- Updated Node to 26.14.0, Python to 3.15.2, the Go builder to 1.27.4, and the bundled AI, deployment, developer and document tools. PyMuPDF 2.2 uses ONNX Runtime 1.32.0 built from its verified, unmodified release source.
+- Updated Pi Coding Agent to 1.7.0. Azure profiles use the new `azure` provider ID. The [migration helper](pi-profile-migration.md) copies supported profiles into a new directory; custom extensions need separate review.
+- Made FFmpeg 9.1 the Full-image default. The legacy commands remain under `/usr/bin` for removed filters, old native DNN models and older drivers. The new NVIDIA codec headers require Linux driver 610.0 or newer. See [dependency updates](official-dependency-updates.md) for command and model changes.
+- Updated Chromium, matched the Node and Python Playwright drivers, and refreshed the optional Docker CLI and Compose packages.
+
+### Fixed
+
+- Release timing reports handle skipped matrix placeholders without hiding failed or cancelled jobs.
+
+### Security
+
+- Refreshed official source and package input bindings. Removed obsolete dependency overlays where official releases now provide the required versions.
+- Accepted upstream vulnerability findings remain visible and unresolved. Retained legacy artifacts stay identified separately.
+
 ## [1.7.0] - 11/16/2026
 
 ### Changed

@@ -68,16 +68,8 @@ test('CloudCLI browser runtime patch fails closed when a launch anchor drifts', 
   );
 });
 
-test('Dockerfile applies and verifies the CloudCLI browser runtime patch', async () => {
+test('image installs the owned browser adapter alongside the CloudCLI launcher', async () => {
   const dockerfile = await readFile(path.join(repoRoot, 'Dockerfile'), 'utf8');
-  const copyAnchor = 'COPY scripts/patch-cloudcli-browser-runtime.mjs /tmp/patch-cloudcli-browser-runtime.mjs';
-  const runAnchor = 'RUN node /tmp/patch-cloudcli-browser-runtime.mjs && rm -f /tmp/patch-cloudcli-browser-runtime.mjs';
-  const installAnchor = 'tar -xzf /tmp/vendor/cloudcli-ai-cloudcli.tgz -C /tmp/cloudcli-unpack';
-
-  assert.ok(dockerfile.includes(copyAnchor));
-  assert.ok(dockerfile.includes(runAnchor));
-  assert.ok(dockerfile.indexOf(runAnchor) > dockerfile.indexOf(installAnchor));
-  assert.ok(dockerfile.includes(`grep -Fq "${marker}" "$CLOUDCLI_BROWSER_USE"`));
-  assert.ok(dockerfile.includes(`grep -Fq "${executablePathField}" "$CLOUDCLI_BROWSER_USE"`));
-  assert.ok(dockerfile.includes(`grep -Fq "${readinessField}" "$CLOUDCLI_BROWSER_USE"`));
+  assert.match(dockerfile, /COPY scripts\/holyclaude-cloudcli-\*\.mjs scripts\/holyclaude-cloudcli-browser\.cjs/);
+  assert.doesNotMatch(dockerfile, /RUN node \/tmp\/patch-cloudcli-browser-runtime/);
 });

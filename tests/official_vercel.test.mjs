@@ -5,7 +5,7 @@ import test from 'node:test';
 const dockerfile = readFileSync('Dockerfile', 'utf8');
 
 test('Vercel uses the selected official release without dependency replacements', () => {
-  assert.match(dockerfile, /vercel@63\.1\.2\b/);
+  assert.match(dockerfile, /vercel@68\.0\.0\b/);
   for (const path of [
     'scripts/patch-global-node-tar.mjs',
     'scripts/patch-global-node-security-dependencies.mjs',
@@ -19,6 +19,6 @@ test('Vercel uses the selected official release without dependency replacements'
 
 test('official Vercel package provenance stays in the immutable inventory', () => {
   const inputs = readFileSync('security/immutable-inputs.yml', 'utf8');
-  assert.match(inputs, /name: Vercel CLI[\s\S]*?version: 63\.1\.2[\s\S]*?npm-integrity: "sha512-kD\/AKQVTV5Lwlg69fUNaW0OBGh6iSX42UTRrka10CtbOJDcxcqE8VoDRIuAsduGHiD3Hf90Ak9dX39nNzq8srA=="/);
+  assert.match(inputs, /name: Vercel CLI[\s\S]*?version: 68\.0\.0[\s\S]*?npm-integrity: "sha512-SrT72s7SutWi9uQsT26yzaU\/IroE13btvQFNDnYfm\+pL401tFu31YbYnJH3q8JQu3tn\/a57Jbd68k7FTvrjkZQ=="/);
   assert.doesNotMatch(inputs, /name: Vercel smol-toml nested package/);
 });

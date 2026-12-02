@@ -9,7 +9,7 @@
 
 ARG VARIANT=full
 
-FROM golang:1.27.1-bookworm@sha256:69a7b9788769bec032d238959b61854e9ae87f57be9029ec04e9885fabf99195 AS esbuild-builder
+FROM golang:1.27.4-bookworm@sha256:ce59b41415e2524ae99926fe1f37ce48ba8c194dcbd2a56a65436cdcefa2bd34 AS esbuild-builder
 
 ARG TARGETARCH
 RUN case "$TARGETARCH" in amd64) ;; arm64) ;; *) echo "Unsupported TARGETARCH: $TARGETARCH" >&2; exit 1;; esac; \
@@ -21,7 +21,7 @@ RUN case "$TARGETARCH" in amd64) ;; arm64) ;; *) echo "Unsupported TARGETARCH: $
       test "$("/out/${ESBUILD_VERSION}/esbuild" --version)" = "$ESBUILD_VERSION"; \
     done
 
-FROM node:26.9.0-bookworm-slim@sha256:c8fedd782bcd1b68d8a7d1ed2577b5f820eba820871323f605292651ff11e3c6 AS ffmpeg-security-builder
+FROM node:26.14.0-bookworm-slim@sha256:c54438ba7af5c051f986abcbd084d07111a0c442343f3c27941806a4dddcb57c AS ffmpeg-security-builder
 ENV DEBIAN_FRONTEND=noninteractive
 ARG TARGETARCH
 ARG VARIANT
@@ -47,12 +47,41 @@ RUN test -x /usr/local/bin/build-ffmpeg-security-backport.sh && \
     TARGETARCH="$TARGETARCH" /usr/local/bin/build-ffmpeg-security-backport.sh; \
     fi
 
-FROM python:3.14.10-slim-bookworm@sha256:516b51cb9db2ef061e465c803e50f64361b82cefd91e525b889b967b83e83527 AS python-runtime
+# Full variant uses upstream commands alongside Debian's compatibility libraries.
+FROM ffmpeg-security-builder AS ffmpeg-upstream-candidate
+COPY --chmod=0755 scripts/build-ffmpeg-upstream.sh /usr/local/bin/build-ffmpeg-upstream.sh
+RUN mkdir -p /opt/ffmpeg && if [ "$VARIANT" = full ]; then apt-get update && \
+    apt-get install -y --no-install-recommends /out/ffmpeg-security-backport/*.deb \
+      git cmake ninja-build unzip python3-venv python3-jinja2 libharfbuzz-dev \
+      libvulkan-dev glslang-tools spirv-headers liblcms2-dev && \
+    /usr/local/bin/build-ffmpeg-upstream.sh; fi
 
-FROM node:26.13.1-bookworm-slim@sha256:5df79989ed685e09f0a98019db4cebfb22fb9df1a53c0161664a011f7ff6b0f1
+FROM python:3.15.2-slim-bookworm@sha256:498829c717b1e59fc42f0e7865eafe4e04ca0f70a3769d4ae70ba218df54507c AS python-runtime
+RUN python3 -m pip install --no-cache-dir 'https://files.pythonhosted.org/packages/07/25/ee8c38ae72d66b844ce8eb9711ba905dba21ca1a8a0c960057c41cd23337/pip-26.3-py3-none-any.whl#sha256=f3b60b20ffaadd4415ed7957212a38ac63fa4c5fa375bd0f4a797777940fad13' && \
+    test "$(python3 -c 'import pip; print(pip.__version__)')" = 26.3
+
+FROM python:3.15.2-bookworm@sha256:2bf848386eab766326ae3fc2f061788ae858d7945aefce74967d4a861ebdad12 AS onnxruntime-wheels-full
+
+ARG TARGETARCH
+ARG ONNX_LLVM_DEBIAN_VERSION=1:19.1.7-3~deb12u1
+RUN if [ "$TARGETARCH" = arm64 ]; then apt-get update && \
+    apt-get install -y --no-install-recommends "clang-19=$ONNX_LLVM_DEBIAN_VERSION" \
+      "lld-19=$ONNX_LLVM_DEBIAN_VERSION" "llvm-19=$ONNX_LLVM_DEBIAN_VERSION" && \
+    rm -rf /var/lib/apt/lists/*; fi
+
+COPY scripts/build-onnxruntime-wheel.sh /build-inputs/scripts/build-onnxruntime-wheel.sh
+COPY vendor/locks/onnxruntime-1.32.0/ /build-inputs/vendor/locks/onnxruntime-1.32.0/
+RUN bash /build-inputs/scripts/build-onnxruntime-wheel.sh /wheels
+
+FROM python-runtime AS onnxruntime-wheels-slim
+RUN mkdir /wheels
+
+FROM onnxruntime-wheels-${VARIANT} AS onnxruntime-builder
+
+FROM node:26.14.0-bookworm-slim@sha256:c54438ba7af5c051f986abcbd084d07111a0c442343f3c27941806a4dddcb57c
 
 COPY --from=python-runtime /usr/local/ /usr/local/
-RUN test "$(python3 --version)" = "Python 3.14.10" && \
+RUN test "$(python3 --version)" = "Python 3.15.2" && \
     python3 -m pip --version >/dev/null
 
 
@@ -61,63 +90,46 @@ ARG S6_OVERLAY_VERSION=3.2.3.2
 ARG S6_NOARCH_SHA256=5379750ed30a84bbd2e2dd74847ba6b5bd29cd0b2e3ea2ec58049b57eb2eda12
 ARG S6_ARCHIVE_SHA256_AMD64=e6befcc96a437a3831386ecfc51808c5d3e939dc5fe3c02ae9284599e8aa2408
 ARG S6_ARCHIVE_SHA256_ARM64=b17f17a82e7a515c682a91edaf2ffdabb73f891981b6c1fd712115693a2f8b4c
-ARG FZF_VERSION=0.74.5
-ARG FZF_ARCHIVE_SHA256_AMD64=d47d7f882972c7d674dbbba998ffa4116e68379616ffac7695d0671e9a722c5f
-ARG FZF_ARCHIVE_SHA256_ARM64=cf058001da21724a469b714a29cf4aab9cbe860d218a0d6c1b5b661efad7784c
-ARG CHROMIUM_DEBIAN_VERSION_AMD64=156.0.8078.79-1~deb12u1
-ARG CHROMIUM_DEBIAN_VERSION_ARM64=156.0.8078.79-1~deb12u1
-ARG CHROMIUM_PACKAGE_SHA256_AMD64=8f1f898bd42225ffb0dd2ca0234505ab9e9a2fc1493f996a091afe32218d8996
-ARG CHROMIUM_PACKAGE_SHA256_ARM64=ef74b82730d487ef3b3232e6e5c20793ddc7174e3e9d240b58032584c2749adf
-ARG CHROMIUM_COMMON_PACKAGE_SHA256_AMD64=22f8b358b96ee1afca2cefa496b303f29381cea846a3791b23128dee154e3b6b
-ARG CHROMIUM_COMMON_PACKAGE_SHA256_ARM64=853af7690a8ea35a73911c7bf816fe032888099ebb3d6c9ba98e2b94668fa44f
-ARG CHROMIUM_SANDBOX_PACKAGE_SHA256_AMD64=5a8e3b720c9b6867e9747e697556ba4d58eac21d7755a1fd335b2517ce901d00
-ARG CHROMIUM_SANDBOX_PACKAGE_SHA256_ARM64=0bed7fc607e3fdd94963916502f91324eac161566b4379621e04df27d204ae1a
-ARG CLAUDE_CODE_VERSION=2.1.325
-ARG CLAUDE_INSTALLER_SHA256=3a68d3406cf674e17bed1733a4dcf37805e2e47d87417700007d7e1aa766a944
-ARG CLAUDE_BINARY_SHA256_AMD64=0dc4f4a9a165fc60746d7ae8489712e5fc352f1e7ad4eb22e7141bd0812eb0cf
-ARG CLAUDE_BINARY_SHA256_ARM64=7b6e484b1989a5a14a4b354709ccc8672518a3ec5b9ccd7981fc6254327fde67
-ARG JUNIE_VERSION=4011.1
-ARG JUNIE_ARCHIVE_SHA256_AMD64=9fcc8c47cc41e4b839f15297fe3a59ec400d2bde6b59c6e79166652daed4223d
-ARG JUNIE_ARCHIVE_SHA256_ARM64=f8ce8f3149efcf74cbf96ed12690c1a91132235a09bf3f805066455af0e4ff15
-ARG CURSOR_BUILD_ID=2026.09.15-d2fe57e
-ARG CURSOR_ARCHIVE_SHA256_AMD64=4b7b026dd104e935b216cc52f905a560d741fc80a4a4d62ef655735b96a15c97
-ARG CURSOR_ARCHIVE_SHA256_ARM64=2d741c12c3ee7a505584579efb28a0ee31ff13fefc1f347e2d3b43688c04620d
-ARG CURSOR_LAUNCHER_SHA256=2ccc9a8e167797641448b5e5c936f006ba137a2555f117f38c5eb76a5238a233
-ARG CURSOR_NODE_SHA256_AMD64=e0e46d3a1c0667117303412647cafcbcefb1be7612493015ec8fd6b7440162a4
-ARG CURSOR_NODE_SHA256_ARM64=47befb5f57df96771ce343d6293349ecf4d46c91110b626423ec3a49d2fee7c1
+ARG FZF_VERSION=0.75.0
+ARG FZF_ARCHIVE_SHA256_AMD64=0d6640f83582d991cf429754baad64b07e3a4e439a6019670f4b91da1314141c
+ARG FZF_ARCHIVE_SHA256_ARM64=bd0717badb6a5620387e014bb94209aac4d9eab6ab77b5348eabb0833aeb4d59
+ARG CHROMIUM_DEBIAN_VERSION_AMD64=156.0.8078.114-1~deb12u1
+ARG CHROMIUM_DEBIAN_VERSION_ARM64=156.0.8078.114-1~deb12u1
+ARG CHROMIUM_PACKAGE_SHA256_AMD64=0a8cda4db34125e8cd0cb710c3379538bb94f06eb5cc440d921860bcdc2273e7
+ARG CHROMIUM_PACKAGE_SHA256_ARM64=8f0d7ee17b7f21cc6a95d90a98fdc1a597728d354546eaaa5fc4d7b3c97f5dbc
+ARG CHROMIUM_COMMON_PACKAGE_SHA256_AMD64=fe9713b01e8336384848ca9ff4c073d9a36113c71ebf6e1f1e54e8d294b675ae
+ARG CHROMIUM_COMMON_PACKAGE_SHA256_ARM64=a8e87bd1c04b739f1ae9a17eda1b8a0f1c67a793b020bb742d33b474cb37f501
+ARG CHROMIUM_SANDBOX_PACKAGE_SHA256_AMD64=95cf0fa4de92426ea4d6aa2b84f84696ef989b853129242c966bab4f3b2264ad
+ARG CHROMIUM_SANDBOX_PACKAGE_SHA256_ARM64=f7cd61ac0a94aec31083cb9085bca827fbe57988649aa094801c6531577c55d1
+ARG CLAUDE_CODE_VERSION=2.1.334
+ARG CLAUDE_INSTALLER_SHA256=2c5506d110560bf618bbe88f678f2c2a0047c86a9c6585fc84976120b1de0b44
+ARG CLAUDE_BINARY_SHA256_AMD64=38f89b5acce0c658cd0145adb53b27bcd26fa046f068d858f2df98c9f0467b05
+ARG CLAUDE_BINARY_SHA256_ARM64=a15c00ae43f61525d9820ba3b7c723093228dcb5ed26c1285ca9760f7c95adf9
+ARG JUNIE_VERSION=4269.1
+ARG JUNIE_ARCHIVE_SHA256_AMD64=415af564525ec87ccc57fb95b2e0205ca538f924b8089e27388c092fa36d0783
+ARG JUNIE_ARCHIVE_SHA256_ARM64=b949a110614aac28f7a9967e0a7b98fc48cf069453efe4e5168dde57002b5811
+ARG CURSOR_BUILD_ID=2026.12.01-2cce722
+ARG CURSOR_ARCHIVE_SHA256_AMD64=c4eb58806b21affc0e84f52501f3429c5acc3c7d9307282e7924f16975396cb6
+ARG CURSOR_ARCHIVE_SHA256_ARM64=b0e67e5c4d0c3f21b2d3971be5eec0bb48b8ef8bb1dfd40b88160988c30c4be1
+ARG CURSOR_LAUNCHER_SHA256=db784642e79953fad9d038d88766aa14f0829e20d563ba07cf0032ff83ca4735
+ARG CURSOR_NODE_SHA256_AMD64=a7ec1b37e6ff9d187e4198c5b6df9a4eb1c74dd31804fb3bac55cc4ceca1ac01
+ARG CURSOR_NODE_SHA256_ARM64=8f9c2a55879e9705cb285b6cdd649d95df642c6720f052cb30f300d2677da99f
 ARG SETUPTOOLS_VERSION=84.2.1
 ARG SETUPTOOLS_WHEEL_SHA256=ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2
-ARG PISCINA_VERSION=4.9.4
-ARG PISCINA_ARCHIVE_SHA256=9ea03459396e46c626b8e1b8d73e827ecfbe48ac1e94fb9ba7235e6b25f9fc2f
 ARG WS_VERSION=8.21.3
 ARG WS_ARCHIVE_SHA256=df3454ef205791ce50b5b9241762dcf9bfe1aa9f7f01d3057229be7dac0c2dc3
-ARG CLOUDCLI_NANOID_VERSION=3.3.19
-ARG CLOUDCLI_NANOID_ARCHIVE_SHA256=4e371b71e3d5081fa0052356d5c1904e7a60e049864c26f0724cfd32dc303849
-ARG NESTED_IP_ADDRESS_VERSION=10.7.2
-ARG NESTED_IP_ADDRESS_ARCHIVE_SHA256=4301746e43e8a85a6a41e268f02178b27e6ba58e78e6913ab105d3871618083b
-ARG CLOUDCLI_FAST_URI_VERSION=3.1.8
-ARG CLOUDCLI_FAST_URI_ARCHIVE_SHA256=86be033b406a7737c0521edc8fe3e15c7ac0cb6b5e509478cc9539a2efaa086c
-ARG CLOUDCLI_JS_YAML_VERSION=3.15.2
-ARG CLOUDCLI_JS_YAML_ARCHIVE_SHA256=7f005cf0b8ee639b4557e0e321dc067c1f2aa0a442d096e03f2ab53353738794
-ARG CLOUDCLI_VSCODE_RIPGREP_PACKAGE_VERSION=1.17.1
-ARG CLOUDCLI_RIPGREP_RELEASE_VERSION=15.0.1
-ARG CLOUDCLI_RIPGREP_BINARY_VERSION=15.0.0
-ARG CLOUDCLI_RIPGREP_BINARY_REVISION_AMD64=3a612f88b8
-ARG CLOUDCLI_RIPGREP_ARCHIVE_SHA256_AMD64=4499958bfd5252df3d9e7504127fd448e4a14fbf2805ef4f14baaa1bcf775188
-ARG CLOUDCLI_RIPGREP_ARCHIVE_SHA256_ARM64=dd3738a4b6e8df0fb3bc3edc5af352c4c39e0d97ad118a23e5176bdc5d48ba08
-ARG UNDICI_8_VERSION=8.10.2
-ARG UNDICI_8_ARCHIVE_SHA256=740638ae32d78d2646a6727950e365fa26b6fa87913fa096e60ed4afeb4634aa
 ARG FULL_XMLDOM_VERSION=0.9.12
 ARG FULL_XMLDOM_ARCHIVE_SHA256=08245e18c248b957b4c6e07f8549ad5f55ae11b7a8abd4c1113a0fd61ddc67ee
-ARG AZURE_CLI_VERSION=2.91.0-1~bookworm
-ARG AZURE_CLI_INSTALLER_SHA256=01fada4dafe903fa6edae138d3e3ca2e6e4295d7c8a35e48632bba4aa9dbe9d9
+ARG AZURE_CLI_VERSION=2.94.0-1~bookworm
+ARG AZURE_CLI_PACKAGE_SHA256_AMD64=dad93158250b9960c3009a82a66596a552d299ec87ed03808706ef6c7d9fbb83
+ARG AZURE_CLI_PACKAGE_SHA256_ARM64=18fb6122c9948bd6d1a9c000f6ec4f92d9aabb8b4097de9cf49b818aad5c8e67
 ARG AZURE_CLI_PYJWT_VERSION=2.15.1
 ARG AZURE_CLI_PYJWT_WHEEL_SHA256=42d59d631f7768a1028a64c7ff581a9bf7519804daf91fc5b6c56e30eec5e193
 ARG AZURE_CLI_URLLIB3_VERSION=2.8.0
 ARG AZURE_CLI_URLLIB3_WHEEL_SHA256=0cf3cae568d36aa9576b28dfb35f11328f1cb974ca7647d9475ebb86c75ac6e3
-ARG GITHUB_CLI_VERSION=2.103.3
-ARG GITHUB_CLI_PACKAGE_SHA256_AMD64=e3bafef96328d1a67de3a968bdfe1cc2ffd58cf6aba8b5e201356897ed06bb3d
-ARG GITHUB_CLI_PACKAGE_SHA256_ARM64=cac3ff84b60b68e64cca69f31f303210c26320361cc3286b773655d4226b7b06
+ARG GITHUB_CLI_VERSION=2.106.0
+ARG GITHUB_CLI_PACKAGE_SHA256_AMD64=d76d387b8fe7619b9b7bfdf40883fa2b38f6e80cf773a3f4b1fcd5e8070ab346
+ARG GITHUB_CLI_PACKAGE_SHA256_ARM64=8951c515bd53f48b5b98803441d88673651beac96cebbc07a04c3311867148e5
 ARG TARGETARCH
 ARG VARIANT=full
 ARG FFMPEG_BACKPORT_VERSION=7:5.1.9-0+deb12u1+holyclaude2
@@ -179,12 +191,12 @@ RUN apt-get update && apt-get upgrade -y && apt-get install -y --no-install-reco
     sudo \
     && rm -rf /var/lib/apt/lists/*
 
-ARG YQ_VERSION=4.54.1
-ARG YQ_SHA256_AMD64=8e34fc298390875de416e6a4afcb8cabeceb25d9aa8506c1a2f9353cf702ea5f
-ARG YQ_SHA256_ARM64=189088da0c6429ec5178dfaab1a114805f6cab0b61b165ab236efedf1d57a71b
-ARG ATUIN_VERSION=18.24.5
-ARG ATUIN_SHA256_AMD64=54182762c9d91a4f779748f622749ff6963956db005feb13e62d037196b05618
-ARG ATUIN_SHA256_ARM64=b44b3f264652b847b2e524ec397aa498c13076ed75cf213239ed2b9a0de2f99d
+ARG YQ_VERSION=4.54.3
+ARG YQ_SHA256_AMD64=129534601871538efe0ba4c5e62a34fb1d5f469bcb975c4fddeb467d82974973
+ARG YQ_SHA256_ARM64=89f69310b61b68d1245065a1241d1fc843f7a36cd6103ffd77ad987613bd1b67
+ARG ATUIN_VERSION=18.25.1
+ARG ATUIN_SHA256_AMD64=f2bc97588d5aa91f49b992298544e13776df044cb4baf606875c7cc8444e9e00
+ARG ATUIN_SHA256_ARM64=a76aff915be408f15eca033dfbd555bb8d1237e83b09562f7481636f7894555f
 RUN set -eux; \
     case "$TARGETARCH" in \
       amd64) YQ_SHA256="$YQ_SHA256_AMD64"; ATUIN_SHA256="$ATUIN_SHA256_AMD64"; ATUIN_TARGET=x86_64-unknown-linux-musl ;; \
@@ -252,14 +264,26 @@ RUN if [ "$VARIANT" = "full" ]; then \
       pandoc libvips-dev \
     && rm -rf /var/lib/apt/lists/*; \
     fi
+COPY --from=ffmpeg-upstream-candidate /opt/ffmpeg/ /opt/ffmpeg/
 COPY --from=ffmpeg-security-builder /out/ffmpeg-security-backport /tmp/ffmpeg-security-backport
 RUN if [ "$VARIANT" = "full" ]; then \
       cd /tmp/ffmpeg-security-backport && \
       sha256sum -c SHA256SUMS && \
-      apt-get update && apt-get install -y --no-install-recommends ./*.deb && \
+      apt-get update && apt-get install -y --no-install-recommends ./*.deb libcurl3-nss && \
       for package_name in ffmpeg libavcodec59 libavdevice59 libavfilter8 libavformat59 libavutil57 libpostproc56 libswresample4 libswscale6; do \
         dpkg --compare-versions "$(dpkg-query -W -f='${Version}' "$package_name")" eq "$FFMPEG_BACKPORT_VERSION"; \
       done && \
+      for elf in /opt/ffmpeg/9.1/bin/* /opt/ffmpeg/9.1/lib/*.so*; do \
+        if [ -L "$elf" ]; then continue; fi; \
+        dependencies=$(ldd "$elf" 2>&1) || { printf '%s\n%s\n' "$elf" "$dependencies" >&2; exit 1; }; \
+        case "$dependencies" in *'not found'*) printf '%s\n%s\n' "$elf" "$dependencies" >&2; exit 1;; esac; \
+      done && \
+      for cli in ffmpeg ffprobe ffplay; do \
+        ln -s "/opt/ffmpeg/9.1/bin/$cli" "/usr/local/bin/$cli" && \
+        test "$(command -v "$cli")" = "/usr/local/bin/$cli" && \
+        test "$("$cli" -version | awk 'NR == 1 { print $3 }')" = 9.1 || exit 1; \
+      done && \
+      test "$(/usr/bin/ffmpeg -version | awk 'NR == 1 { print $3 }')" = "5.1.9-0+deb12u1+holyclaude2" && \
       rm -rf /tmp/ffmpeg-security-backport /var/lib/apt/lists/*; \
     else \
       rm -rf /tmp/ffmpeg-security-backport; \
@@ -267,12 +291,13 @@ RUN if [ "$VARIANT" = "full" ]; then \
 
 # ---------- Azure CLI (full only) ----------
 RUN if [ "$VARIANT" = "full" ]; then \
-    curl --disable --retry 8 --retry-all-errors --retry-max-time 300 --remove-on-error --connect-timeout 15 --max-time 300 -fsSL -o /tmp/azure-cli-install.sh https://aka.ms/InstallAzureCLIDeb && \
-    echo "$AZURE_CLI_INSTALLER_SHA256  /tmp/azure-cli-install.sh" | sha256sum -c - && \
-    sed -i 's/apt-get install --assume-yes azure-cli/apt-get install --assume-yes azure-cli=$AZURE_CLI_VERSION/' /tmp/azure-cli-install.sh && \
-    grep -Fqx '    apt-get install --assume-yes azure-cli=$AZURE_CLI_VERSION' /tmp/azure-cli-install.sh && \
-    bash /tmp/azure-cli-install.sh && \
+    AZURE_CLI_SHA256=$(case "$TARGETARCH" in amd64) echo "$AZURE_CLI_PACKAGE_SHA256_AMD64";; arm64) echo "$AZURE_CLI_PACKAGE_SHA256_ARM64";; *) echo "Unsupported TARGETARCH: $TARGETARCH" >&2; exit 1;; esac) && \
+    curl --disable --retry 8 --retry-all-errors --retry-max-time 300 --remove-on-error --connect-timeout 15 --max-time 300 -fsSL -o /tmp/azure-cli.deb "https://packages.microsoft.com/repos/azure-cli/pool/main/a/azure-cli/azure-cli_${AZURE_CLI_VERSION}_${TARGETARCH}.deb" && \
+    echo "$AZURE_CLI_SHA256  /tmp/azure-cli.deb" | sha256sum -c - && \
+    apt-get update && \
+    apt-get install -y --no-install-recommends /tmp/azure-cli.deb && \
     test "$(dpkg-query -W -f='${Version}' azure-cli)" = "$AZURE_CLI_VERSION" && \
+    /opt/az/bin/python3 -c 'import importlib.metadata as m, sys; assert m.version("PyJWT") in {"2.15.0", sys.argv[1]}; assert m.version("urllib3") in {"2.7.0", sys.argv[2]}' "$AZURE_CLI_PYJWT_VERSION" "$AZURE_CLI_URLLIB3_VERSION" && \
     curl --disable --retry 8 --retry-all-errors --retry-max-time 300 --remove-on-error --connect-timeout 15 --max-time 300 -fsSL \
       -o "/tmp/pyjwt-${AZURE_CLI_PYJWT_VERSION}-py3-none-any.whl" \
       "https://files.pythonhosted.org/packages/50/ca/44de4e75f8aadc457f0634be3b542815078ded46dca30efb960edeecad6e/pyjwt-${AZURE_CLI_PYJWT_VERSION}-py3-none-any.whl" && \
@@ -285,13 +310,13 @@ RUN if [ "$VARIANT" = "full" ]; then \
     echo "$AZURE_CLI_URLLIB3_WHEEL_SHA256  /tmp/urllib3-${AZURE_CLI_URLLIB3_VERSION}-py3-none-any.whl" | sha256sum -c - && \
     /opt/az/bin/python3 -m pip install --no-cache-dir --no-deps \
       "/tmp/urllib3-${AZURE_CLI_URLLIB3_VERSION}-py3-none-any.whl" && \
-    test "$(/opt/az/bin/python3 --version)" = "Python 3.14.7" && \
+    test "$(/opt/az/bin/python3 --version)" = "Python 3.14.10" && \
     test "$(/opt/az/bin/python3 -c 'import cryptography; print(cryptography.__version__)')" = "48.0.1" && \
     test "$(/opt/az/bin/python3 -c 'import importlib.metadata; print(importlib.metadata.version("PyJWT"))')" = "$AZURE_CLI_PYJWT_VERSION" && \
     test "$(/opt/az/bin/python3 -c 'import urllib3; print(urllib3.__version__)')" = "$AZURE_CLI_URLLIB3_VERSION" && \
     /opt/az/bin/python3 -m pip check && \
     az version >/dev/null && \
-    rm -rf /tmp/azure-cli-install.sh "/tmp/pyjwt-${AZURE_CLI_PYJWT_VERSION}-py3-none-any.whl" "/tmp/urllib3-${AZURE_CLI_URLLIB3_VERSION}-py3-none-any.whl" /var/lib/apt/lists/*; \
+    rm -rf /tmp/azure-cli.deb "/tmp/pyjwt-${AZURE_CLI_PYJWT_VERSION}-py3-none-any.whl" "/tmp/urllib3-${AZURE_CLI_URLLIB3_VERSION}-py3-none-any.whl" /var/lib/apt/lists/*; \
     fi
 
 # ---------- GitHub CLI ----------
@@ -337,27 +362,27 @@ RUN rm -f /home/claude/.claude.json
 ENV PATH="/home/claude/.local/bin:${PATH}"
 
 # ---------- npm global packages (slim — always installed) ----------
-RUN npm install -g npm@12.2.2 && \
-    test "$(npm --version)" = "12.2.2"
+RUN npm install -g npm@12.2.3 && \
+    test "$(npm --version)" = "12.2.3"
 
 RUN PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm i -g \
-    playwright@1.64.1 \
+    playwright@1.65.1 \
     typescript@7.0.2 tsx@4.23.15 \
-    pnpm@12.16.1 \
-    vite@8.3.5 esbuild@0.28.2 \
-    eslint@10.14.0 prettier@3.9.10 \
-    serve@14.2.6 nodemon@3.1.14 concurrently@10.0.6 \
+    pnpm@12.25.1 \
+    vite@8.4.0 esbuild@0.28.2 \
+    eslint@10.16.0 prettier@3.10.1 \
+    serve@14.2.8 nodemon@3.1.14 concurrently@10.0.7 \
     dotenv-cli@11.1.0
 
 # ---------- npm global packages (full only) ----------
 RUN if [ "$VARIANT" = "full" ]; then \
     set -e; \
     npm i -g \
-      wrangler@4.157.0 vercel@63.1.2 netlify-cli@27.16.2 \
+      wrangler@4.170.0 vercel@68.0.0 netlify-cli@27.22.0 \
       pm2@7.1.2 \
       prisma@7.10.1 drizzle-kit@0.31.11 \
-      eas-cli@24.14.0 \
-      lighthouse@13.6.0 @lhci/cli@0.15.1 \
+      eas-cli@27.11.0 \
+      lighthouse@13.6.0 @lhci/cli@0.16.1 \
       sharp-cli@6.1.0 json-server@0.17.4 http-server@14.1.1 \
       @marp-team/marp-cli@4.5.1 && \
     npm i -g --legacy-peer-deps @cloudflare/next-on-pages@1.13.16 && \
@@ -416,18 +441,18 @@ RUN if [ "$VARIANT" = "full" ]; then \
     rm -f /tmp/esbuild-0.15.18 /tmp/esbuild-0.18.20 /tmp/esbuild-0.25.12
 
 # ---------- Python packages (slim — always installed) ----------
-RUN pip install --no-cache-dir --break-system-packages \
-    requests==2.34.2 httpx==0.28.1 beautifulsoup4==4.15.0 lxml==6.1.3 \
-    Pillow==12.3.0 \
-    pandas==3.1.1 numpy==2.5.4 \
+RUN pip install --no-cache-dir --only-binary=:all: --break-system-packages \
+    requests==2.34.2 httpx==0.29.0 beautifulsoup4==4.15.0 lxml==6.2.1 \
+    Pillow==13.0.0 \
+    pandas==3.1.2 numpy==2.5.5 \
     openpyxl==3.1.5 python-docx==1.2.0 \
-    jinja2==3.1.6 pyyaml==6.0.3 python-dotenv==1.2.4 markdown==3.11.2 \
-    rich==15.0.0 click==8.5.0 tqdm==4.70.1 \
+    jinja2==3.1.6 pyyaml==6.0.4 python-dotenv==1.2.4 markdown==3.11.4 \
+    rich==15.0.0 click==8.5.1 tqdm==4.70.1 \
     desloppify==1.0 bandit==1.9.4 defusedxml==0.7.1 \
-    tree-sitter==0.26.0 tree-sitter-language-pack==1.23.1 stevedore==5.9.1 \
-    playwright==1.64.1 \
-    apprise==2.2.0 \
-    pytest==9.2.0 pytest-asyncio==1.4.1.post1 flake8==7.5.0 \
+    tree-sitter==0.27.0 tree-sitter-language-pack==1.28.0 stevedore==5.10.0 \
+    playwright==1.65.2 \
+    apprise==2.3.0 \
+    pytest==9.2.0 pytest-asyncio==1.5.0 flake8==7.5.0 \
     aiomqtt==2.5.1 aiohttp==3.14.5
 
 COPY scripts/holyclaude-chromium /usr/local/bin/holyclaude-chromium
@@ -438,38 +463,41 @@ RUN CHROMIUM_DEBIAN_VERSION=$(case "$TARGETARCH" in amd64) echo "$CHROMIUM_DEBIA
     test -x /usr/lib/chromium/chromium && \
     chmod +x /usr/local/bin/holyclaude-chromium && \
     ln -sf /usr/local/bin/holyclaude-chromium /usr/bin/chromium && \
-    test "$(node -p "require('/usr/local/lib/node_modules/playwright/package.json').version")" = "1.64.1" && \
-    test "$(python3 -c "import importlib.metadata; print(importlib.metadata.version('playwright'))")" = "1.64.1" && \
+    test -x /usr/bin/chromium && \
+    test "$(node -p "require('/usr/local/lib/node_modules/playwright/package.json').version")" = "1.65.1" && \
+    test "$(python3 -c "import importlib.metadata; print(importlib.metadata.version('playwright'))")" = "1.65.2" && \
     test "$(/usr/bin/chromium --version | awk '{print $2}')" = "${CHROMIUM_DEBIAN_VERSION%%-*}" && \
     runuser -u claude -- test -r /usr/lib/chromium/chromium && \
     runuser -u claude -- test -x /usr/lib/chromium/chromium && \
     runuser -u claude -- /usr/bin/chromium --version
 
 # ---------- Python packages (full only) ----------
-RUN if [ "$VARIANT" = "full" ]; then \
-    pip install --no-cache-dir --break-system-packages \
-      reportlab==5.1.0 weasyprint==70.0 cairosvg==2.9.1 fpdf2==2.9.0 PyMuPDF==1.28.2 img2pdf==0.6.3 \
-      xlsxwriter==3.3.1 xlrd==2.0.2 \
+RUN --mount=type=bind,from=onnxruntime-builder,source=/wheels,target=/opt/onnxruntime-wheels,ro if [ "$VARIANT" = "full" ]; then \
+    read -r wheel_sha256 wheel_name < /opt/onnxruntime-wheels/onnxruntime-wheel.sha256 && \
+    printf 'onnxruntime @ file:///opt/onnxruntime-wheels/%s#sha256=%s\n' "$wheel_name" "$wheel_sha256" > /tmp/onnxruntime-constraint.txt && \
+    pip install --no-cache-dir --only-binary=:all: --break-system-packages --constraint /tmp/onnxruntime-constraint.txt \
+      reportlab==5.1.3 weasyprint==70.0 cairosvg==2.9.1 fpdf2==2.9.0 PyMuPDF==2.2 img2pdf==0.6.3 \
+      xlsxwriter==3.3.5 xlrd==2.0.2 \
       matplotlib==3.11.2 seaborn==0.13.2 \
       python-pptx==1.0.2 \
-      fastapi==0.143.1 uvicorn==0.54.0; \
+      fastapi==0.165.0 uvicorn==0.55.0 && rm /tmp/onnxruntime-constraint.txt; \
     fi
 
 # Replace Bookworm's runtime setuptools copy after all image packages are built.
 RUN curl --disable --retry 8 --retry-all-errors --retry-max-time 300 --remove-on-error --connect-timeout 15 --max-time 300 -fsSL -o "/tmp/setuptools-${SETUPTOOLS_VERSION}-py3-none-any.whl" \
       "https://files.pythonhosted.org/packages/ef/55/6dc6d6bb953bdfc52519a0059592c52b6e3b8ad51cf8256dffceb55b0610/setuptools-${SETUPTOOLS_VERSION}-py3-none-any.whl" && \
     echo "$SETUPTOOLS_WHEEL_SHA256  /tmp/setuptools-${SETUPTOOLS_VERSION}-py3-none-any.whl" | sha256sum -c - && \
-    pip install --no-cache-dir --no-deps --break-system-packages "/tmp/setuptools-${SETUPTOOLS_VERSION}-py3-none-any.whl" && \
+    pip install --no-cache-dir --no-deps --only-binary=:all: --break-system-packages "/tmp/setuptools-${SETUPTOOLS_VERSION}-py3-none-any.whl" && \
     rm -rf /usr/lib/python3/dist-packages/setuptools \
       /usr/lib/python3/dist-packages/setuptools-66.1.1.egg-info \
       /usr/lib/python3/dist-packages/pkg_resources \
       /usr/lib/python3/dist-packages/_distutils_hack && \
     test "$(python3 -c "import importlib.metadata; print(importlib.metadata.version('setuptools'))")" = "$SETUPTOOLS_VERSION" && \
-    python3 -m pip --version >/dev/null && \
+    python3 -m pip check && \
     rm -f "/tmp/setuptools-${SETUPTOOLS_VERSION}-py3-none-any.whl"
 
 # ---------- AI CLI providers ----------
-RUN npm i -g @google/gemini-cli@0.68.0 @openai/codex@0.169.0 task-master-ai@0.43.1
+RUN npm i -g @google/gemini-cli@0.71.1 @openai/codex@0.172.0 task-master-ai@0.43.1
 USER claude
 RUN CURSOR_ASSET_ARCH=$(case "$TARGETARCH" in amd64) echo "x64";; arm64) echo "arm64";; *) echo "Unsupported TARGETARCH: $TARGETARCH" >&2; exit 1;; esac) && \
     CURSOR_ARCHIVE_SHA256=$(case "$TARGETARCH" in amd64) echo "$CURSOR_ARCHIVE_SHA256_AMD64";; arm64) echo "$CURSOR_ARCHIVE_SHA256_ARM64";; *) echo "Unsupported TARGETARCH: $TARGETARCH" >&2; exit 1;; esac) && \
@@ -491,10 +519,11 @@ RUN CURSOR_ASSET_ARCH=$(case "$TARGETARCH" in amd64) echo "x64";; arm64) echo "a
     ! grep -aFq -- '--permission' "$CURSOR_DIR/cursor-agent" && \
     ! grep -aFq -- '--allow-fs-read' "$CURSOR_DIR/cursor-agent" && \
     ! grep -aFq -- '--allow-fs-write' "$CURSOR_DIR/cursor-agent" && \
+    test "$(node -p "require('$CURSOR_DIR/node_modules/piscina/package.json').version")" = "4.9.4" && \
     rm -f "$CURSOR_DIR/node" && \
     ln -s /usr/local/bin/node "$CURSOR_DIR/node" && \
     test "$(readlink -f "$CURSOR_DIR/node")" = "$(readlink -f /usr/local/bin/node)" && \
-    test "$("$CURSOR_DIR/node" --version)" = "v26.13.1" && \
+    test "$("$CURSOR_DIR/node" --version)" = "v26.14.0" && \
     test "$(cursor-agent --version)" = "$CURSOR_BUILD_ID" && \
     cursor-agent --help >/dev/null && \
     rm -f /tmp/cursor-agent.tar.gz
@@ -529,13 +558,13 @@ USER root
 
 # ---------- OpenCode CLI (full only) ----------
 RUN if [ "$VARIANT" = "full" ]; then \
-    npm i -g --allow-scripts=opencode-ai opencode-ai@1.19.5; \
-    test "$(opencode --version)" = "1.19.5"; \
+    npm i -g --allow-scripts=opencode-ai opencode-ai@1.19.6; \
+    test "$(opencode --version)" = "1.19.6"; \
     fi
 
 # ---------- Pi Coding Agent (full only) ----------
 RUN if [ "$VARIANT" = "full" ]; then \
-    npm i -g --ignore-scripts @earendil-works/pi-coding-agent@0.85.1; \
+    npm i -g --ignore-scripts @earendil-works/pi-coding-agent@1.7.0; \
     fi
 
 # Replace compatible vulnerable transitive packages without changing tool majors.
@@ -579,18 +608,14 @@ RUN set -eux; \
       rm -f "$archive"; \
     }; \
     node /tmp/patch-global-node-security-dependencies.mjs --root / --variant "$VARIANT" --check-baseline; \
-    replace_node_module piscina "$PISCINA_VERSION" "$PISCINA_ARCHIVE_SHA256" \
-      "/home/claude/.local/share/cursor-agent/versions/$CURSOR_BUILD_ID/node_modules/piscina"; \
     if [ "$VARIANT" = "full" ]; then \
-      replace_node_module undici "$UNDICI_8_VERSION" "$UNDICI_8_ARCHIVE_SHA256" \
-        /usr/local/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/undici; \
       replace_scoped_node_module "@xmldom/xmldom" "$FULL_XMLDOM_VERSION" "$FULL_XMLDOM_ARCHIVE_SHA256" xmldom \
         /usr/local/lib/node_modules/@marp-team/marp-cli/node_modules/@xmldom/xmldom; \
       replace_node_module ws "$WS_VERSION" "$WS_ARCHIVE_SHA256" \
         /usr/local/lib/node_modules/@cloudflare/next-on-pages/node_modules/ws; \
     fi; \
     node /tmp/patch-global-node-security-dependencies.mjs --root / --variant "$VARIANT"; \
-    test "$(npm --version)" = "12.2.2"; \
+    test "$(npm --version)" = "12.2.3"; \
     test "$(cursor-agent --version)" = "$CURSOR_BUILD_ID"; \
     if [ "$VARIANT" = "full" ]; then \
       npm --prefix /usr/local/lib/node_modules/wrangler ls undici --all >/dev/null; \
@@ -600,25 +625,15 @@ RUN set -eux; \
       npm --prefix /usr/local/lib/node_modules/pm2 ls js-yaml --all >/dev/null; \
       test "$(node -p "require('/usr/local/lib/node_modules/pm2/package.json').dependencies['js-yaml']")" = "4.3.2"; \
       test "$(node -p "require('/usr/local/lib/node_modules/pm2/node_modules/js-yaml/package.json').version")" = "4.3.2"; \
-      npm --prefix /usr/local/lib/node_modules/vercel ls smol-toml --all >/dev/null; \
       VERCEL_NATIVE_ARCH=$(case "$TARGETARCH" in amd64) echo x64;; arm64) echo arm64;; *) echo "Unsupported TARGETARCH: $TARGETARCH" >&2; exit 1;; esac); \
       VERCEL_NATIVE_ROOT="/usr/local/lib/node_modules/vercel/node_modules/@vercel/vc-native-linux-${VERCEL_NATIVE_ARCH}"; \
-      test "$(node -p "require('/usr/local/lib/node_modules/vercel/package.json').version")" = "63.1.2"; \
-      test "$(node -p "require('/usr/local/lib/node_modules/vercel/node_modules/@vercel/container/package.json').version")" = "18.0.1"; \
-      test "$(node -p "require('/usr/local/lib/node_modules/vercel/node_modules/@vercel/container/package.json').dependencies.tar")" = "7.5.11"; \
-      test "$(node -p "require('/usr/local/lib/node_modules/vercel/node_modules/@vercel/fun/package.json').version")" = "1.3.6"; \
-      test "$(node -p "require('/usr/local/lib/node_modules/vercel/node_modules/@vercel/fun/package.json').dependencies.tar")" = "7.5.22"; \
-      test "$(node -p "require('/usr/local/lib/node_modules/vercel/node_modules/@vercel/python-analysis/package.json').version")" = "0.14.0"; \
-      test "$(node -p "require('/usr/local/lib/node_modules/vercel/node_modules/@vercel/rust/package.json').version")" = "19.0.1"; \
-      test "$(node -p "require('/usr/local/lib/node_modules/vercel/node_modules/@renovatebot/pep440/package.json').version")" = "4.2.1"; \
-      test "$(node -p "require('/usr/local/lib/node_modules/vercel/node_modules/smol-toml/package.json').version")" = "1.5.2"; \
-      test "$(node -p "require('${VERCEL_NATIVE_ROOT}/package.json').version")" = "63.1.2"; \
-      "$VERCEL_NATIVE_ROOT/bin/vercel" --version | grep -Fx '63.1.2'; \
-      node -e "const owner = '/usr/local/lib/node_modules/vercel/node_modules/@vercel/container'; const resolved = require.resolve('smol-toml', { paths: [owner] }); if (!resolved.startsWith('/usr/local/lib/node_modules/vercel/node_modules/smol-toml/')) throw new Error('unexpected @vercel/container smol-toml resolution: ' + resolved); if (typeof require(resolved).parse !== 'function') throw new Error('invalid @vercel/container smol-toml module');"; \
+      test "$(node -p "require('/usr/local/lib/node_modules/vercel/package.json').version")" = "68.0.0"; \
+      test "$(node -p "require('${VERCEL_NATIVE_ROOT}/package.json').version")" = "68.0.0"; \
+      "$VERCEL_NATIVE_ROOT/bin/vercel" --version | grep -Fx '68.0.0'; \
       npm --prefix /usr/local/lib/node_modules/@marp-team/marp-cli ls @xmldom/xmldom --all >/dev/null; \
       npm --prefix /usr/local/lib/node_modules/wrangler ls sharp --all >/dev/null; \
       npm --prefix /usr/local/lib/node_modules/netlify-cli ls sharp --all >/dev/null; \
-      test "$(node -p "require('/usr/local/lib/node_modules/netlify-cli/package.json').version")" = "27.16.2"; \
+      test "$(node -p "require('/usr/local/lib/node_modules/netlify-cli/package.json').version")" = "27.22.0"; \
       test "$(node -p "require('/usr/local/lib/node_modules/@marp-team/marp-cli/node_modules/@xmldom/xmldom/package.json').version")" = "$FULL_XMLDOM_VERSION"; \
       node -e "const { DOMImplementation, XMLSerializer } = require('/usr/local/lib/node_modules/@marp-team/marp-cli/node_modules/@xmldom/xmldom'); const implementation = new DOMImplementation(); const doctype = implementation.createDocumentType('html', '', ''); doctype.name = 'html><injected'; const document = implementation.createDocument(null, 'root', doctype); try { new XMLSerializer().serializeToString(document, { requireWellFormed: true }); throw new Error('xmldom accepted an injected doctype name'); } catch (error) { if (error.name !== 'InvalidStateError') throw error; }"; \
       test "$(node -p "process.versions.modules")" = "147"; \
@@ -631,10 +646,8 @@ RUN set -eux; \
       printf 'wrangler_sharp_heif expected=%s actual=%s\n' "$WRANGLER_SHARP_HEIF_EXPECTED" "$WRANGLER_SHARP_HEIF_ACTUAL"; \
       test "$WRANGLER_SHARP_HEIF_ACTUAL" = "$WRANGLER_SHARP_HEIF_EXPECTED"; \
       node -e "(async () => { const sharp = require('/usr/local/lib/node_modules/wrangler/node_modules/sharp'); const buffer = await sharp({ create: { width: 2, height: 2, channels: 4, background: '#336699ff' } }).png().toBuffer(); if (buffer.subarray(1, 4).toString() !== 'PNG') throw new Error('invalid sharp PNG transform'); console.log('sharp_transform=ok'); })().catch((error) => { console.error(error); process.exit(1); })"; \
-      timeout 5s node -e "const { parse } = require('/usr/local/lib/node_modules/vercel/node_modules/smol-toml'); const value = parse('project = \\\"holyclaude\\\"\\n[build]\\ncommand = \\\"npm run build\\\"'); if (value.project !== 'holyclaude' || value.build.command !== 'npm run build') throw new Error('invalid TOML parse'); console.log('vercel_smol_toml=ok')"; \
       node -e "const Joi = require('/usr/local/lib/node_modules/eas-cli/node_modules/joi'); const schema = Joi.object({ platform: Joi.string().valid('android', 'ios').required(), profile: Joi.string().min(1).required() }); const valid = schema.validate({ platform: 'android', profile: 'production' }); if (valid.error) throw valid.error; const invalid = schema.validate({ platform: 'desktop', profile: '' }); if (!invalid.error) throw new Error('Joi accepted an invalid EAS profile'); console.log('eas_joi_validation=ok')"; \
-      timeout 5s node -e "const { mkdtempSync, mkdirSync, rmSync, writeFileSync } = require('node:fs'); const { tmpdir } = require('node:os'); const { join } = require('node:path'); (async () => { const root = mkdtempSync(join(tmpdir(), 'vercel-smol-toml-')); try { const python = join(root, 'python'); mkdirSync(python); writeFileSync(join(python, 'pyproject.toml'), '[project]\\nname = \\\"smoke\\\"\\nversion = \\\"0.1.0\\\"\\n'); const { discoverPythonPackage } = require('/usr/local/lib/node_modules/vercel/node_modules/@vercel/python-analysis'); const discovered = await discoverPythonPackage({ entrypointDir: python, rootDir: root }); if (discovered.manifest?.data?.project?.name !== 'smoke') throw new Error('python-analysis failed to parse pyproject.toml'); const rust = join(root, 'rust'); mkdirSync(join(rust, 'src'), { recursive: true }); writeFileSync(join(rust, 'Cargo.toml'), '[package]\\nname = \\\"smoke\\\"\\nversion = \\\"0.1.0\\\"\\n[dependencies]\\nvercel_runtime = \\\"1\\\"\\n'); writeFileSync(join(rust, 'src/main.rs'), 'fn main() {}\\n'); const { shouldServe } = require('/usr/local/lib/node_modules/vercel/node_modules/@vercel/rust'); if (await shouldServe({ workPath: rust, entrypoint: 'src/main.rs', requestPath: 'different' })) throw new Error('rust failed to parse Cargo.toml runtime dependency'); console.log('vercel_smol_toml_consumers=ok'); } finally { rmSync(root, { recursive: true, force: true }); } })().catch((error) => { console.error(error); process.exit(1); })"; \
-      test "$(node -p "require('/usr/local/lib/node_modules/netlify-cli/node_modules/sharp/package.json').version")" = "0.35.5"; \
+      test "$(node -p "require('/usr/local/lib/node_modules/netlify-cli/node_modules/sharp/package.json').version")" = "0.35.6"; \
       node -e "(async () => { const sharp = require('/usr/local/lib/node_modules/netlify-cli/node_modules/sharp'); if (typeof sharp !== 'function' || typeof sharp.format !== 'object') throw new Error('invalid Netlify sharp exports'); const png = await sharp({ create: { width: 2, height: 2, channels: 4, background: '#336699ff' } }).png().toBuffer(); if (png.subarray(1, 4).toString() !== 'PNG') throw new Error('invalid Netlify sharp PNG transform'); const avif = await sharp(png).avif().toBuffer(); const metadata = await sharp(avif).metadata(); if (metadata.format !== 'heif' || metadata.width !== 2 || metadata.height !== 2) throw new Error('invalid Netlify sharp AVIF decode'); console.log('netlify_sharp_build=ok'); })().catch((error) => { console.error(error); process.exit(1); })"; \
       wrangler --version >/dev/null; \
       pi --version >/dev/null; \
@@ -648,173 +661,25 @@ RUN set -eux; \
     fi; \
     rm -f /tmp/patch-global-node-security-dependencies.mjs
 
-ARG CLOUDCLI_VERSION=1.37.3
-ARG CLOUDCLI_ACCOUNT_MANAGEMENT_ARTIFACT=cloudcli-ai-cloudcli-1.37.3-holyclaude-account-management.tgz
-ARG CLOUDCLI_ACCOUNT_MANAGEMENT_ARTIFACT_SHA256=545b926cd4b48afe9aa20a544782f6160e8631fe77f51f12d3dd0c92e187ccb2
-COPY vendor/artifacts/${CLOUDCLI_ACCOUNT_MANAGEMENT_ARTIFACT} /tmp/vendor/cloudcli-ai-cloudcli.tgz
-COPY vendor/artifacts/cloudcli-account-management.manifest.json /tmp/vendor/cloudcli-account-management.manifest.json
-COPY --chown=claude:claude vendor/locks/cloudcli-web-terminal-6757ed0ef067cf7d8e1bf20fa0dd64b97e61889d.package-lock.json /tmp/vendor/web-terminal-package-lock.json
-
 # ---------- CloudCLI (web UI for Claude Code) ----------
-# Production image intentionally omits optional, non-exposed oxlint type-aware and type-check support; the reproducible build/development artifact remains unchanged.
-RUN echo "$CLOUDCLI_ACCOUNT_MANAGEMENT_ARTIFACT_SHA256  /tmp/vendor/cloudcli-ai-cloudcli.tgz" | sha256sum -c - && \
-    CLOUDCLI_ROOT=/usr/local/lib/node_modules/@cloudcli-ai/cloudcli && \
-    mkdir -p "$(dirname "$CLOUDCLI_ROOT")" /tmp/cloudcli-unpack && \
-    tar -xzf /tmp/vendor/cloudcli-ai-cloudcli.tgz -C /tmp/cloudcli-unpack && \
-    mv /tmp/cloudcli-unpack/package "$CLOUDCLI_ROOT" && \
-    cd "$CLOUDCLI_ROOT" && \
-    : "BEGIN CLOUDCLI_RIPGREP_CACHE" && \
-    CLOUDCLI_RIPGREP_TARGET="$(case "$TARGETARCH" in amd64) echo x86_64-unknown-linux-musl;; arm64) echo aarch64-unknown-linux-musl;; *) echo "Unsupported TARGETARCH: $TARGETARCH" >&2; exit 1;; esac)" && \
-    CLOUDCLI_RIPGREP_ARCHIVE_SHA256="$(case "$TARGETARCH" in amd64) echo "$CLOUDCLI_RIPGREP_ARCHIVE_SHA256_AMD64";; arm64) echo "$CLOUDCLI_RIPGREP_ARCHIVE_SHA256_ARM64";; *) echo "Unsupported TARGETARCH: $TARGETARCH" >&2; exit 1;; esac)" && \
-    CLOUDCLI_RIPGREP_CACHE_ROOT="${CLOUDCLI_RIPGREP_CACHE_ROOT:-/tmp}" && \
-    CLOUDCLI_RIPGREP_CACHE_DIR="$CLOUDCLI_RIPGREP_CACHE_ROOT/vscode-ripgrep-cache-${CLOUDCLI_VSCODE_RIPGREP_PACKAGE_VERSION}" && \
-    CLOUDCLI_RIPGREP_ARCHIVE="ripgrep-v${CLOUDCLI_RIPGREP_RELEASE_VERSION}-${CLOUDCLI_RIPGREP_TARGET}.tar.gz" && \
-    rm -rf "$CLOUDCLI_RIPGREP_CACHE_DIR" && \
-    mkdir -p "$CLOUDCLI_RIPGREP_CACHE_DIR" && \
-    curl --disable --retry 8 --retry-all-errors --retry-max-time 300 --remove-on-error --connect-timeout 15 --max-time 300 -fsSL \
-      -o "$CLOUDCLI_RIPGREP_CACHE_DIR/$CLOUDCLI_RIPGREP_ARCHIVE" \
-      "https://github.com/microsoft/ripgrep-prebuilt/releases/download/v${CLOUDCLI_RIPGREP_RELEASE_VERSION}/${CLOUDCLI_RIPGREP_ARCHIVE}" && \
-    echo "$CLOUDCLI_RIPGREP_ARCHIVE_SHA256  $CLOUDCLI_RIPGREP_CACHE_DIR/$CLOUDCLI_RIPGREP_ARCHIVE" | sha256sum -c - && \
-    : "END CLOUDCLI_RIPGREP_CACHE" && \
-    CLOUDCLI_SHRINKWRAP_SHA256="$(sha256sum npm-shrinkwrap.json | cut -d' ' -f1)" && \
-    test "$(node -p "require('./npm-shrinkwrap.json').packages['node_modules/@vscode/ripgrep'].version")" = "$CLOUDCLI_VSCODE_RIPGREP_PACKAGE_VERSION" && \
-    cp -- npm-shrinkwrap.json package-lock.json && \
-    echo "$CLOUDCLI_SHRINKWRAP_SHA256  npm-shrinkwrap.json" | sha256sum -c - && \
-    echo "$CLOUDCLI_SHRINKWRAP_SHA256  package-lock.json" | sha256sum -c - && \
-    test "$(npm --version)" = "12.2.2" && \
-    TMPDIR="$CLOUDCLI_RIPGREP_CACHE_ROOT" npm ci --omit=dev --allow-remote=all --allow-file=none --allow-git=none --allow-directory=none && \
-    echo "$CLOUDCLI_SHRINKWRAP_SHA256  npm-shrinkwrap.json" | sha256sum -c - && \
-    cmp -s npm-shrinkwrap.json package-lock.json && \
-    rm -f package-lock.json && \
-    test "$(node -p "require('./node_modules/@vscode/ripgrep/package.json').version")" = "$CLOUDCLI_VSCODE_RIPGREP_PACKAGE_VERSION" && \
-    : "BEGIN CLOUDCLI_RIPGREP_VERSION_PROBE" && \
-    CLOUDCLI_RIPGREP_EXPECTED_VERSION="$(case "$TARGETARCH" in amd64) echo "ripgrep $CLOUDCLI_RIPGREP_BINARY_VERSION (rev $CLOUDCLI_RIPGREP_BINARY_REVISION_AMD64)";; arm64) echo "ripgrep $CLOUDCLI_RIPGREP_BINARY_VERSION";; *) echo "Unsupported TARGETARCH: $TARGETARCH" >&2; exit 1;; esac)" && \
-    CLOUDCLI_RIPGREP_VERSION_OUTPUT="$("$CLOUDCLI_ROOT/node_modules/@vscode/ripgrep/bin/rg" --version | sed -n '1p')" && \
-    if [ "$CLOUDCLI_RIPGREP_VERSION_OUTPUT" != "$CLOUDCLI_RIPGREP_EXPECTED_VERSION" ]; then \
-      echo "Unexpected CloudCLI ripgrep binary version: $CLOUDCLI_RIPGREP_VERSION_OUTPUT" >&2; exit 1; \
-    fi && \
-    : "END CLOUDCLI_RIPGREP_VERSION_PROBE" && \
-    test "$(node -p "require('./node_modules/oxlint-tsgolint/package.json').version")" = "7.0.2001" && \
-    CLOUDCLI_TSGOLINT_ARCH="$(case "$(dpkg --print-architecture)" in amd64) echo x64;; arm64) echo arm64;; *) exit 1;; esac)" && \
-    test "$(node -p "require('./node_modules/@oxlint-tsgolint/linux-${CLOUDCLI_TSGOLINT_ARCH}/package.json').version")" = "7.0.2001" && \
-    test -x "node_modules/@oxlint-tsgolint/linux-${CLOUDCLI_TSGOLINT_ARCH}/tsgolint" && \
-    test -L node_modules/.bin/tsgolint && \
-    test "$(readlink node_modules/.bin/tsgolint)" = "../oxlint-tsgolint/bin/tsgolint.js" && \
-    rm -rf node_modules/oxlint-tsgolint "node_modules/@oxlint-tsgolint/linux-${CLOUDCLI_TSGOLINT_ARCH}" && \
-    rmdir node_modules/@oxlint-tsgolint && \
-    rm -f node_modules/.bin/tsgolint && \
-    test ! -e node_modules/oxlint-tsgolint && test ! -L node_modules/oxlint-tsgolint && \
-    test ! -e node_modules/@oxlint-tsgolint && test ! -L node_modules/@oxlint-tsgolint && \
-    test ! -e node_modules/.bin/tsgolint && test ! -L node_modules/.bin/tsgolint && \
-    node --input-type=module -e "import { createRequire } from 'node:module'; const require = createRequire('file:///usr/local/lib/node_modules/@cloudcli-ai/cloudcli/package.json'); const Database = require('better-sqlite3'); const db = new Database(':memory:'); db.exec('CREATE TABLE smoke (id INTEGER)'); db.close();" && \
-    chmod 0755 "$CLOUDCLI_ROOT/dist-server/server/modules/cli/cli.js" && \
-    ln -s "$CLOUDCLI_ROOT/dist-server/server/modules/cli/cli.js" /usr/local/bin/cloudcli && \
-    test -x /usr/local/bin/cloudcli && \
-    rm -rf "$CLOUDCLI_RIPGREP_CACHE_DIR" /tmp/vendor/cloudcli-ai-cloudcli.tgz /tmp/cloudcli-unpack
-RUN set -eux; \
-    replace_nested_node_module() { \
-      package="$1"; version="$2"; expected_sha256="$3"; shift 3; \
-      archive="/tmp/${package}-${version}.tgz"; \
-      curl --disable --retry 8 --retry-all-errors --retry-max-time 300 --remove-on-error --connect-timeout 15 --max-time 300 -fsSL -o "$archive" "https://registry.npmjs.org/${package}/-/${package}-${version}.tgz"; \
-      echo "$expected_sha256  $archive" | sha256sum -c -; \
-      for target in "$@"; do \
-        rm -rf "$target"; mkdir -p "$target"; \
-        tar -xzf "$archive" -C "$target" --strip-components=1; \
-        test "$(node -p "require('$target/package.json').version")" = "$version"; \
-      done; \
-      rm -f "$archive"; \
-    }; \
-    replace_nested_node_module nanoid "$CLOUDCLI_NANOID_VERSION" "$CLOUDCLI_NANOID_ARCHIVE_SHA256" \
-      /usr/local/lib/node_modules/@cloudcli-ai/cloudcli/node_modules/nanoid; \
-    replace_nested_node_module ip-address "$NESTED_IP_ADDRESS_VERSION" "$NESTED_IP_ADDRESS_ARCHIVE_SHA256" \
-      /usr/local/lib/node_modules/@cloudcli-ai/cloudcli/node_modules/ip-address; \
-    replace_nested_node_module fast-uri "$CLOUDCLI_FAST_URI_VERSION" "$CLOUDCLI_FAST_URI_ARCHIVE_SHA256" \
-      /usr/local/lib/node_modules/@cloudcli-ai/cloudcli/node_modules/fast-uri; \
-    test "$(node -p "require('/usr/local/lib/node_modules/@cloudcli-ai/cloudcli/package.json').name")" = "@cloudcli-ai/cloudcli"; \
-    test "$(node -p "require('/usr/local/lib/node_modules/@cloudcli-ai/cloudcli/package.json').version")" = "$CLOUDCLI_VERSION"; \
-    test "$(node -p "require('/usr/local/lib/node_modules/@cloudcli-ai/cloudcli/node_modules/gray-matter/package.json').version")" = "4.0.3"; \
-    test "$(node -p "require('/usr/local/lib/node_modules/@cloudcli-ai/cloudcli/node_modules/gray-matter/package.json').dependencies['js-yaml']")" = "^3.13.1"; \
-    test "$(node -p "require('/usr/local/lib/node_modules/@cloudcli-ai/cloudcli/node_modules/js-yaml/package.json').name")" = "js-yaml"; \
-    CLOUDCLI_JS_YAML_INSTALLED_VERSION="$(node -p "require('/usr/local/lib/node_modules/@cloudcli-ai/cloudcli/node_modules/js-yaml/package.json').version")"; \
-    case "$CLOUDCLI_JS_YAML_INSTALLED_VERSION" in \
-      3.15.1|"$CLOUDCLI_JS_YAML_VERSION") ;; \
-      *) echo "Unexpected CloudCLI js-yaml version: $CLOUDCLI_JS_YAML_INSTALLED_VERSION" >&2; exit 1 ;; \
-    esac; \
-    replace_nested_node_module js-yaml "$CLOUDCLI_JS_YAML_VERSION" "$CLOUDCLI_JS_YAML_ARCHIVE_SHA256" \
-      /usr/local/lib/node_modules/@cloudcli-ai/cloudcli/node_modules/js-yaml
-RUN npm --prefix /usr/local/lib/node_modules/@cloudcli-ai/cloudcli ls js-yaml --all >/dev/null && \
-    node -e "const matter = require('/usr/local/lib/node_modules/@cloudcli-ai/cloudcli/node_modules/gray-matter'); const value = matter('---\\ntitle: Secure\\nfeatures:\\n  - overlays\\n---\\nBody'); if (value.data.title !== 'Secure' || value.data.features[0] !== 'overlays' || value.content.trim() !== 'Body') throw new Error('invalid gray-matter front matter')" && \
-    timeout 5s node -e "const yaml = require('/usr/local/lib/node_modules/@cloudcli-ai/cloudcli/node_modules/js-yaml'); const source = 'arr: &arr [' + '{},'.repeat(12).slice(0, -1) + ']\\ntargets:\\n' + '  - <<: *arr\\n'.repeat(12); let rejected = false; try { yaml.load(source, { schema: yaml.DEFAULT_FULL_SCHEMA, maxTotalMergeKeys: 8 }); } catch (error) { if (error.reason !== 'merge keys exceeded maxTotalMergeKeys (8)') throw error; rejected = true; } if (!rejected) throw new Error('advisory input was accepted'); console.log('cloudcli_js_yaml_merge_limit=ok')"
-RUN node --input-type=module -e "import { createRequire } from 'node:module'; const require = createRequire('file:///usr/local/lib/node_modules/@cloudcli-ai/cloudcli/dist-server/server/index.js'); const packagePath = require.resolve('playwright/package.json'); if (packagePath !== '/usr/local/lib/node_modules/playwright/package.json') throw new Error('CloudCLI resolved unexpected Playwright package: ' + packagePath); const { version } = require(packagePath); if (version !== '1.64.1') throw new Error('CloudCLI resolved unexpected Playwright version: ' + version);" && \
-    test -x /usr/bin/chromium
-COPY scripts/patch-cloudcli-apprise-notifications.mjs /tmp/patch-cloudcli-apprise-notifications.mjs
-COPY scripts/patch-cloudcli-base-path.mjs /tmp/patch-cloudcli-base-path.mjs
-COPY scripts/patch-cloudcli-browser-runtime.mjs /tmp/patch-cloudcli-browser-runtime.mjs
-COPY scripts/patch-cloudcli-codex-complete-exit-code.mjs /tmp/patch-cloudcli-codex-complete-exit-code.mjs
-COPY scripts/patch-cloudcli-codex-permissions.mjs /tmp/patch-cloudcli-codex-permissions.mjs
-COPY scripts/patch-cloudcli-disable-self-update.mjs /tmp/patch-cloudcli-disable-self-update.mjs
+ARG CLOUDCLI_VERSION=1.37.11
+COPY vendor/locks/cloudcli-1.37.11/ /opt/holyclaude/cloudcli/
+RUN cd /opt/holyclaude/cloudcli && \
+    echo "cfbe968ef4cae1f4b293b63878dc8f65798b02e24965127fe7aeb245bd24329d  package-lock.json" | sha256sum -c - && \
+    echo "f5e5ec10081beaea7bd70f1ad1c976f5cee80e19da7ec166cd9795f0fcf5b1d6  package.json" | sha256sum -c - && \
+    node -e "const entry = require('./package-lock.json').packages['node_modules/@cloudcli-ai/cloudcli']; if (entry.version !== '$CLOUDCLI_VERSION' || entry.integrity !== 'sha512-dmyZ7O8sVtyTKSQoEboT6EQ4BGypYYy83DTxxabzXW1dMe1Ycd3JhDtSiuXejs7ukt+ZvNDkURGoj4ryssMslQ==') throw Error('Unexpected CloudCLI package')" && \
+    npm_config_build_from_source=true npm_config_nodedir=/usr/local npm ci --omit=dev --strict-allow-scripts --allow-remote=all --allow-file=none --allow-git=none --allow-directory=none && \
+    node -e "const db = require('better-sqlite3')(':memory:'); db.close(); require('node-pty'); if (!require('bcrypt').compareSync('test', require('bcrypt').hashSync('test',4))) process.exit(1)" && \
+    node --input-type=module -e "import { rgPath } from '@vscode/ripgrep'; import { execFileSync } from 'node:child_process'; execFileSync(rgPath, ['--version'], {stdio:'inherit'})" && \
+    mkdir -p /usr/local/lib/node_modules/@cloudcli-ai && \
+    ln -s /opt/holyclaude/cloudcli/node_modules/@cloudcli-ai/cloudcli /usr/local/lib/node_modules/@cloudcli-ai/cloudcli
+COPY scripts/holyclaude-cloudcli-*.mjs scripts/holyclaude-cloudcli-browser.cjs scripts/holyclaude-cloudcli-worker.js /opt/holyclaude/service/
+RUN chmod 0755 /opt/holyclaude/service/holyclaude-cloudcli-cli.mjs && \
+    ln -s /opt/holyclaude/service/holyclaude-cloudcli-cli.mjs /usr/local/bin/cloudcli && \
+    test "$(cloudcli --version)" = "$CLOUDCLI_VERSION"
+COPY --chown=claude:claude vendor/locks/cloudcli-web-terminal-6757ed0ef067cf7d8e1bf20fa0dd64b97e61889d.package-lock.json /tmp/vendor/web-terminal-package-lock.json
 COPY --chown=claude:claude scripts/patch-cloudcli-web-terminal-install-policy.mjs /tmp/patch-cloudcli-web-terminal-install-policy.mjs
 COPY --chown=claude:claude scripts/patch-cloudcli-web-terminal-rendering.mjs /tmp/patch-cloudcli-web-terminal-rendering.mjs
-COPY scripts/verify-cloudcli-account-management-support.mjs /tmp/verify-cloudcli-account-management-support.mjs
-RUN touch /usr/local/lib/node_modules/@cloudcli-ai/cloudcli/.env
-
-# patch: launch CloudCLI Browser Use with HolyClaude's canonical Chromium
-RUN node /tmp/patch-cloudcli-browser-runtime.mjs && rm -f /tmp/patch-cloudcli-browser-runtime.mjs
-RUN CLOUDCLI_BROWSER_USE="/usr/local/lib/node_modules/@cloudcli-ai/cloudcli/dist-server/server/modules/browser-use/browser-use.service.js" && \
-    grep -Fq "// HolyClaude canonical browser runtime" "$CLOUDCLI_BROWSER_USE" && \
-    grep -Fq "executablePath: process.env.CHROME_PATH," "$CLOUDCLI_BROWSER_USE" && \
-    grep -Fq "const executablePath = process.env.CHROME_PATH || playwright.chromium.executablePath();" "$CLOUDCLI_BROWSER_USE" && \
-    echo "[patch] CloudCLI Browser Use canonical Chromium applied to runtime"
-
-# patch: disable CloudCLI npm self-update inside HolyClaude (issue #50)
-RUN node /tmp/patch-cloudcli-disable-self-update.mjs && rm -f /tmp/patch-cloudcli-disable-self-update.mjs
-
-# CloudCLI 1.37.3 already contains the WebSocket binary-frame fix, provider
-# model flow, and final Codex complete exit codes. Keep checks fail-closed.
-RUN CLOUDCLI_WS_PROXY="/usr/local/lib/node_modules/@cloudcli-ai/cloudcli/dist-server/server/modules/websocket/services/plugin-websocket-proxy.service.js" && \
-    grep -q "binary: isBinary" "$CLOUDCLI_WS_PROXY" && \
-    echo "[patch] WebSocket frame type fix already present upstream"
-
-RUN CLOUDCLI_COMMANDS="/usr/local/lib/node_modules/@cloudcli-ai/cloudcli/dist-server/server/modules/commands/commands.routes.js" && \
-    grep -q "modelsService.getProviderModels" "$CLOUDCLI_COMMANDS" && \
-    echo "[patch] Provider model command flow already present upstream"
-
-RUN CLOUDCLI_CODEX="/usr/local/lib/node_modules/@cloudcli-ai/cloudcli/dist-server/server/modules/providers/list/codex/codex-runtime.provider.js" && \
-    grep -q "exitCode: terminalFailure ? 1 : 0" "$CLOUDCLI_CODEX" && \
-    grep -q "exitCode: 1" "$CLOUDCLI_CODEX" && \
-    echo "[patch] Codex final completion exitCode fix already present upstream"
-
-# patch: support serving CloudCLI below a reverse-proxy subpath (issue #64)
-RUN node /tmp/patch-cloudcli-base-path.mjs && rm -f /tmp/patch-cloudcli-base-path.mjs
-RUN CLOUDCLI_SERVER="/usr/local/lib/node_modules/@cloudcli-ai/cloudcli/dist-server/server/index.js" && \
-    CLOUDCLI_WS_SERVER="/usr/local/lib/node_modules/@cloudcli-ai/cloudcli/dist-server/server/modules/websocket/services/websocket-server.service.js" && \
-    grep -q "HOLYCLAUDE_BASE_PATH" "$CLOUDCLI_SERVER" && \
-    grep -q "sendHolyClaudeIndexHtml" "$CLOUDCLI_SERVER" && \
-    grep -q "stripHolyClaudeBasePathFromPathname" "$CLOUDCLI_WS_SERVER" && \
-    echo "[patch] CloudCLI base path support applied to runtime"
-
-# patch: bridge Codex CloudCLI lifecycle events to Apprise (issue #17)
-RUN node /tmp/patch-cloudcli-apprise-notifications.mjs && rm -f /tmp/patch-cloudcli-apprise-notifications.mjs
-RUN CLOUDCLI_NOTIFICATIONS="/usr/local/lib/node_modules/@cloudcli-ai/cloudcli/dist-server/server/modules/notifications/services/notification-orchestrator.service.js" && \
-    test "$(grep -c "^  sendAppriseLifecycleNotification({" "$CLOUDCLI_NOTIFICATIONS")" = "2" && \
-    grep -q "kind: 'stop'" "$CLOUDCLI_NOTIFICATIONS" && \
-    grep -q "kind: 'error'" "$CLOUDCLI_NOTIFICATIONS" && \
-    echo "[patch] Apprise lifecycle bridge applied to CloudCLI runtime"
-
-# patch: configure Codex CloudCLI chat permission mode (issue #18)
-RUN node /tmp/patch-cloudcli-codex-permissions.mjs && rm -f /tmp/patch-cloudcli-codex-permissions.mjs
-
-# patch: preserve explicit Codex complete fields on the 1.35.x provider path (issue #19)
-RUN node /tmp/patch-cloudcli-codex-complete-exit-code.mjs && rm -f /tmp/patch-cloudcli-codex-complete-exit-code.mjs
-RUN CLOUDCLI_CODEX_PROVIDER="/usr/local/lib/node_modules/@cloudcli-ai/cloudcli/dist-server/server/modules/providers/list/codex/codex-sessions.provider.js" && \
-    grep -q "exitCode: 0" "$CLOUDCLI_CODEX_PROVIDER" && \
-    grep -q "success: true" "$CLOUDCLI_CODEX_PROVIDER" && \
-    grep -q "aborted: false" "$CLOUDCLI_CODEX_PROVIDER" && \
-    echo "[patch] Codex provider completion fields applied to CloudCLI runtime"
-
-# patch: local account logout/password bridge for CloudCLI (issue #65)
-RUN node /tmp/verify-cloudcli-account-management-support.mjs /usr/local/lib/node_modules/@cloudcli-ai/cloudcli && \
-    rm -f /tmp/verify-cloudcli-account-management-support.mjs /tmp/vendor/cloudcli-account-management.manifest.json
 
 # ---------- CloudCLI plugins (baked into image) ----------
 COPY --from=esbuild-builder --chown=claude:claude /out/0.25.12/esbuild /tmp/web-terminal-esbuild
@@ -859,6 +724,7 @@ COPY scripts/bootstrap.sh /usr/local/bin/bootstrap.sh
 COPY scripts/holyclaude-mosh-server /usr/local/bin/holyclaude-mosh-server
 COPY scripts/persist-claude-json.mjs /usr/local/bin/persist-claude-json.mjs
 COPY scripts/prepare-cli-persistence.sh /usr/local/bin/prepare-cli-persistence.sh
+COPY --chmod=0755 scripts/migrate-pi-profile.py /usr/local/bin/holyclaude-migrate-pi-profile
 COPY scripts/secure-cli-persistence.py /usr/local/bin/secure-cli-persistence.py
 COPY scripts/notify.py /usr/local/bin/notify.py
 COPY config/settings.json /usr/local/share/holyclaude/settings.json
@@ -900,11 +766,11 @@ WORKDIR /workspace
 
 # ---------- Health check ----------
 HEALTHCHECK --interval=30s --timeout=5s --start-period=30s --retries=3 \
-  CMD curl -sf http://localhost:3001/ || exit 1
+  CMD curl -sf "http://localhost:3001${HOLYCLAUDE_BASE_PATH%/}/health" || exit 1
 
 # ---------- s6-overlay as PID 1 ----------
 ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
 
-ARG HOLYCLAUDE_VERSION=1.7.0
+ARG HOLYCLAUDE_VERSION=1.7.1
 LABEL org.opencontainers.image.source=https://github.com/CoderLuii/HolyClaude
 LABEL org.opencontainers.image.version=${HOLYCLAUDE_VERSION}

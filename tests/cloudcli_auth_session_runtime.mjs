@@ -2,6 +2,7 @@
 
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
+import { realpathSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 
@@ -13,14 +14,13 @@ const chromePath = process.env.CHROME_PATH ?? '/usr/bin/chromium';
 const requestTimeoutMs = Number(process.env.CLOUDCLI_RUNTIME_REQUEST_TIMEOUT_MS ?? 15_000);
 const pluginReadinessTimeoutMs = 30_000;
 
-const cloudcliRequire = createRequire(path.join(cloudcliRoot, 'package.json'));
 const globalRequire = createRequire(path.join(globalNodeModules, '_holyclaude_runtime_probe.cjs'));
 
 function usage() {
   console.log(`Usage: node tests/cloudcli_auth_session_runtime.mjs
 
 Runs inside a disposable HolyClaude container against a fresh,
-already-running CloudCLI 1.37.3 instance.
+already-running CloudCLI 1.37.11 instance.
 
 Environment:
   CLOUDCLI_BASE_URL              HTTP origin (default http://127.0.0.1:3001/)
@@ -41,6 +41,7 @@ if (process.argv.length !== 2) {
   process.exit(2);
 }
 
+const cloudcliRequire = createRequire(realpathSync(path.join(cloudcliRoot, 'package.json')));
 const { WebSocket } = cloudcliRequire('ws');
 const Database = cloudcliRequire('better-sqlite3');
 const { chromium } = globalRequire('playwright');
@@ -286,7 +287,7 @@ async function createBrowserSession(token) {
   });
   try {
     const context = await browser.newContext();
-    await context.addInitScript(({ initialToken }) => {
+    await context.addInitScript(({ initialToken, tokenKey }) => {
       const NativeWebSocket = window.WebSocket;
       window.__holyclaudeAuthSockets = { attempts: [], opens: [], closes: [] };
       window.WebSocket = class InstrumentedWebSocket extends NativeWebSocket {
@@ -302,8 +303,11 @@ async function createBrowserSession(token) {
           });
         }
       };
-      localStorage.setItem('auth-token', initialToken);
-    }, { initialToken: token });
+      if (!sessionStorage.getItem(tokenKey + ':runtime-seeded')) {
+        localStorage.setItem(tokenKey, initialToken);
+        sessionStorage.setItem(tokenKey + ':runtime-seeded', '1');
+      }
+    }, { initialToken: token, tokenKey: baseUrl.pathname === '/' ? 'auth-token' : baseUrl.pathname.replace(/\/$/, '') + ':auth-token' });
 
     const firstPage = await context.newPage();
     const secondPage = await context.newPage();
@@ -346,7 +350,7 @@ async function submitPasswordChange(page, currentPassword, newPassword) {
   const currentPasswordInput = page.locator('#account-current-password');
   if (!await currentPasswordInput.isVisible()) {
     await page.getByRole('button', { name: 'Settings', exact: true }).click();
-    await page.getByRole('button', { name: 'Account', exact: true }).click();
+    await page.getByRole('button', { name: 'HolyClaude account', exact: true }).click();
     await currentPasswordInput.waitFor({ state: 'visible' });
   }
 
@@ -359,7 +363,7 @@ async function submitPasswordChange(page, currentPassword, newPassword) {
   ));
   await page.getByRole('button', { name: 'Change Password', exact: true }).click();
   const response = await responsePromise;
-  return { status: response.status(), text: await response.text() };
+  return { status: response.status(), text: response.ok() ? '' : await response.text() };
 }
 
 async function main() {
@@ -371,7 +375,7 @@ async function main() {
   let sockets;
 
   try {
-    assert.equal(cloudcliPackage.version, '1.37.3');
+    assert.equal(cloudcliPackage.version, '1.37.11');
     const status = await waitForCloudCliReadiness();
     assert.equal(status.json?.needsSetup, true, 'runtime harness requires a fresh disposable CloudCLI database');
     database = new Database(databasePath);
@@ -442,7 +446,7 @@ async function main() {
     assert.equal(currentLogin.json?.success, true, currentLogin.text);
 
     console.log(JSON.stringify({
-      cloudcli: '1.37.3',
+      cloudcli: '1.37.11',
       authenticatedSockets: [...sockets.keys()],
       rollback: 'old-jwt-password-sockets-preserved',
       rotationCloseCode: 4001,

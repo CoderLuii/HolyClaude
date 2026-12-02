@@ -137,7 +137,7 @@ That profile uses `userns_mode: "keep-id:uid=1000,gid=1000"` and `:Z` volume lab
 
 ### Optional Docker client
 
-The stock Full and Slim images do not include Docker CLI or Docker Compose. If your agent needs to manage a separate Docker host, build the opt-in Full-derived recipe at [`examples/docker-client/Dockerfile`](../examples/docker-client/Dockerfile). It installs Docker CLI 29.9.2 and Compose 5.6.1 without Docker Engine, containerd, Buildx, or recommended packages.
+The stock Full and Slim images do not include Docker CLI or Docker Compose. If your agent needs to manage a separate Docker host, build the opt-in Full-derived recipe at [`examples/docker-client/Dockerfile`](../examples/docker-client/Dockerfile). It installs Docker CLI 29.10.1 and Compose 5.8.1 without Docker Engine, containerd, Buildx, or recommended packages.
 
 Pull the released Full image, resolve its immutable `RepoDigests` value, then pass that digest to the recipe:
 
@@ -324,7 +324,8 @@ If you opt in, put its configuration and data beneath a persistent directory, su
 
 | Port | Service | Default State |
 |------|---------|--------------|
-| `127.0.0.1:3001` | CloudCLI web UI | Exposed on the Docker host only |
+| `127.0.0.1:3001` | HolyClaude gateway for the CloudCLI web UI | Exposed on the Docker host only |
+| `3002` | CloudCLI backend | Bound to loopback inside the container |
 | `127.0.0.1:2222 -> 22` | Optional SSH | Commented out |
 | `127.0.0.1:60000-60010/udp` | Optional Mosh UDP range | Commented out |
 | `3000` | Dev server (Next.js, Express) | Commented out |

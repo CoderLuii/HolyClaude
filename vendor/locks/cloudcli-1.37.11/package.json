@@ -1,0 +1,13 @@
+{
+  "name": "holyclaude-cloudcli-runtime",
+  "private": true,
+  "dependencies": {
+    "@cloudcli-ai/cloudcli": "1.37.11"
+  },
+  "allowScripts": {
+    "@cloudcli-ai/cloudcli@1.37.11": true,
+    "bcrypt@6.0.0": true,
+    "better-sqlite3@12.11.1": true,
+    "node-pty@1.2.0-beta.19": true
+  }
+}

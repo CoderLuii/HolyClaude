@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "release": "v1.7.0",
+  "release": "v1.7.1",
   "scope": "third_party_dependencies_only",
   "disposition": "accepted_upstream_vulnerability_not_fixed",
   "approvedBy": "CoderLuii",
@@ -9,7 +9,20 @@
   "retainedBaselineCommit": "20e9e10681aec9b091bb54da8755f8a1c59f69bb",
   "retainedBaselineEvidence": "security/retained-modified-third-party-baseline.json",
   "retainedBaselineOnlyInventoryAnchors": [
-    "Full-image js-yaml nested package"
+    "Cursor CLI",
+    "Full-image js-yaml nested package",
+    "CloudCLI HolyClaude account-management artifact",
+    "CloudCLI ripgrep prebuilt archive",
+    "CloudCLI nanoid nested package",
+    "CloudCLI ip-address nested package",
+    "CloudCLI fast-uri nested package",
+    "CloudCLI js-yaml nested package",
+    "Go esbuild builder",
+    "Full-image undici 8 nested package",
+    "node-tar npm package",
+    "Netlify sharp nested package",
+    "Full-image nanoid nested package",
+    "EAS CLI Joi security package"
   ],
   "targets": [
     {
@@ -58,7 +71,7 @@
       "locationPaths": []
     },
     {
-      "origin": "Python package indexes and distribution packages",
+      "origin": "Python package indexes, distribution packages, and wheels built from official release source",
       "types": [
         "python"
       ],
@@ -82,7 +95,7 @@
       ],
       "locationPrefixes": [],
       "locationPaths": [
-        "/usr/local/lib/python3.14/site-packages/playwright/driver/node"
+        "/usr/local/lib/python3.15/site-packages/playwright/driver/node"
       ]
     },
     {
@@ -130,6 +143,75 @@
         "/usr/local/lib/libpython"
       ],
       "locationPaths": []
+    },
+    {
+      "origin": "Cursor official archive bundled Piscina",
+      "types": [
+        "npm"
+      ],
+      "purlPrefixes": [
+        "pkg:npm/piscina@"
+      ],
+      "locationPrefixes": [
+        "/home/claude/.local/share/cursor-agent/versions/2026.12.01-2cce722/node_modules/piscina/"
+      ],
+      "locationPaths": []
+    },
+    {
+      "origin": "official CloudCLI registry graph and native builds",
+      "types": [
+        "npm",
+        "binary",
+        "go-module"
+      ],
+      "purlPrefixes": [
+        "pkg:npm/",
+        "pkg:generic/",
+        "pkg:golang/"
+      ],
+      "locationPrefixes": [
+        "/opt/holyclaude/cloudcli/node_modules/"
+      ],
+      "locationPaths": []
+    },
+    {
+      "origin": "official FFmpeg 9.1 source build",
+      "types": [
+        "binary"
+      ],
+      "purlPrefixes": [
+        "pkg:generic/ffmpeg@"
+      ],
+      "purls": [
+        "pkg:generic/ffmpeg@9.1"
+      ],
+      "locationPrefixes": [],
+      "locationPaths": [
+        "/opt/ffmpeg/9.1/lib/libavcodec.so.63.24.100",
+        "/opt/ffmpeg/9.1/lib/libavdevice.so.63.5.100",
+        "/opt/ffmpeg/9.1/lib/libavfilter.so.12.8.100",
+        "/opt/ffmpeg/9.1/lib/libavformat.so.63.16.100",
+        "/opt/ffmpeg/9.1/lib/libavutil.so.61.19.100",
+        "/opt/ffmpeg/9.1/lib/libswresample.so.7.6.100"
+      ]
+    },
+    {
+      "origin": "official Go 1.27.4 standard library in rebuilt Web Terminal esbuild",
+      "types": [
+        "go-module"
+      ],
+      "purlPrefixes": [
+        "pkg:golang/stdlib@"
+      ],
+      "purls": [
+        "pkg:golang/stdlib@1.27.4"
+      ],
+      "locationPrefixes": [],
+      "locationPaths": [
+        "/home/claude/.claude-code-ui/plugins/web-terminal/node_modules/esbuild/bin/esbuild",
+        "/home/claude/.claude-code-ui/plugins/web-terminal/node_modules/@esbuild/linux-x64/bin/esbuild",
+        "/home/claude/.claude-code-ui/plugins/web-terminal/node_modules/@esbuild/linux-arm64/bin/esbuild"
+      ]
     }
   ],
   "retainedModifiedInputs": [
@@ -157,31 +239,6 @@
       ]
     },
     {
-      "origin": "retained_modified_third_party: CloudCLI account-management artifact and overlays",
-      "types": [
-        "npm",
-        "binary",
-        "go-module"
-      ],
-      "purlPrefixes": [
-        "pkg:npm/",
-        "pkg:generic/",
-        "pkg:golang/"
-      ],
-      "locationPrefixes": [
-        "/usr/local/lib/node_modules/@cloudcli-ai/cloudcli/package.json"
-      ],
-      "versionContains": [],
-      "inventoryAnchors": [
-        "CloudCLI HolyClaude account-management artifact",
-        "CloudCLI ripgrep prebuilt archive",
-        "CloudCLI nanoid nested package",
-        "CloudCLI ip-address nested package",
-        "CloudCLI fast-uri nested package",
-        "CloudCLI js-yaml nested package"
-      ]
-    },
-    {
       "origin": "retained_modified_third_party: checksum-bound global dependency overlays",
       "types": [
         "npm"
@@ -190,22 +247,12 @@
         "pkg:npm/"
       ],
       "locationPrefixes": [
-        "/usr/local/lib/node_modules/@cloudcli-ai/cloudcli/node_modules/nanoid/",
-        "/usr/local/lib/node_modules/@cloudcli-ai/cloudcli/node_modules/ip-address/",
-        "/usr/local/lib/node_modules/@cloudcli-ai/cloudcli/node_modules/fast-uri/",
-        "/usr/local/lib/node_modules/@cloudcli-ai/cloudcli/node_modules/js-yaml/",
-        "/usr/local/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/undici/",
         "/usr/local/lib/node_modules/@cloudflare/next-on-pages/node_modules/ws/",
         "/usr/local/lib/node_modules/@marp-team/marp-cli/node_modules/@xmldom/xmldom/"
       ],
       "versionContains": [],
       "inventoryAnchors": [
-        "Full-image undici 8 nested package",
-        "Full-image xmldom nested package",
-        "node-tar npm package",
-        "Netlify sharp nested package",
-        "Full-image nanoid nested package",
-        "EAS CLI Joi security package"
+        "Full-image xmldom nested package"
       ]
     },
     {
@@ -218,7 +265,8 @@
       "purlPrefixes": [
         "pkg:npm/",
         "pkg:generic/",
-        "pkg:golang/"
+        "pkg:golang/github.com/evanw/esbuild@",
+        "pkg:golang/golang.org/x/sys@"
       ],
       "locationPrefixes": [
         "/usr/local/lib/node_modules/@cloudflare/next-on-pages/node_modules/esbuild/",
@@ -232,25 +280,8 @@
       ],
       "versionContains": [],
       "inventoryAnchors": [
-        "Go esbuild builder",
         "Project Stats",
         "Web Terminal"
-      ]
-    },
-    {
-      "origin": "retained_modified_third_party: Cursor piscina overlay beside runtime Node symlink",
-      "types": [
-        "npm"
-      ],
-      "purlPrefixes": [
-        "pkg:npm/piscina@"
-      ],
-      "locationPrefixes": [
-        "/home/claude/.local/share/cursor-agent/versions/2026.09.15-d2fe57e/node_modules/piscina/"
-      ],
-      "versionContains": [],
-      "inventoryAnchors": [
-        "Cursor CLI"
       ]
     }
   ],
@@ -261,7 +292,8 @@
       "pkg:pypi/holyclaude@"
     ],
     "normalizedNames": [
-      "holyclaude"
+      "holyclaude",
+      "holyclaudecloudcliruntime"
     ],
     "namePrefixes": [
       "@holyclaude/"
@@ -272,7 +304,8 @@
     "locationPrefixes": [
       "/usr/local/bin/holyclaude-",
       "/usr/local/lib/holyclaude/",
-      "/etc/s6-overlay/s6-rc.d/"
+      "/etc/s6-overlay/s6-rc.d/",
+      "/opt/holyclaude/service/holyclaude-"
     ]
   },
   "rationale": "Record every valid third-party dependency finding without changing its raw severity or fix data. This standing authorization includes exact unchanged retained modified third-party artifacts bound to the immutable input inventory. It is not remediation and does not apply to HolyClaude-owned code, new or extended modifications, or unknown and unbound components.",

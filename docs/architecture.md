@@ -113,6 +113,10 @@ exec cloudcli --port 3001
 - `NODE_OPTIONS` preserves the Compose or caller value and adds `--no-deprecation` to suppress noisy warnings
 - Managed as a `longrun` service — auto-restarts on crash
 
+The HolyClaude launcher serves the web UI on port 3001. It starts CloudCLI on container loopback port 3002 and waits for that listener before accepting public requests. The gateway handles mounted HTTP and WebSocket requests, logout, password changes and session revocation. CloudCLI validates the account password. Both use the account database at `/home/claude/.cloudcli/auth.db`, or the configured `DATABASE_PATH`.
+
+The launcher handles `cloudcli update` by printing the Docker Compose update command. Native commands such as `cloudcli status` and `cloudcli browser-use-mcp` receive the original arguments.
+
 ### Claude Session Persistence Service
 
 ```sh
@@ -143,18 +147,18 @@ exec Xvfb :99 -screen 0 1920x1080x24 -nolisten tcp
 
 v1.6.9 keeps the browser stack baked at build time:
 
-- Node Playwright 1.64.1 and Python Playwright 1.64.1 are installed in both image variants
+- Node Playwright 1.65.1 and Python Playwright 1.65.2 are installed in both image variants
 - Debian Chromium 156.0.8078 from Bookworm security is pinned in both image variants, using the current architecture-specific package revisions for `amd64` and `arm64`
 - `/usr/bin/chromium` remains the supported wrapper, and `CHROME_PATH` / `PUPPETEER_EXECUTABLE_PATH` still point there
 - Node Playwright, Python Playwright, and CloudCLI Browser Use launch that same wrapper instead of downloading a separate browser
 - There is no runtime browser download
 - Lighthouse ships in the full image only
 
-Release inputs that do not have a package-manager lock are checked during the Docker build. Claude Code and Junie use exact supported versions. Cursor is bound to architecture-specific build archives and verified launcher and bundled Node input hashes, then its bundled Node is removed and linked to HolyClaude's Node 26.13.0 runtime. s6-overlay and fzf are checked against upstream release checksums. Azure CLI and GitHub CLI also have pinned bootstrap inputs and installed package assertions. Azure CLI 2.91.0 keeps strict checks for its embedded Python, cryptography, PyJWT, urllib3, package consistency and command runtime. The full image rebuilds the Bookworm FFmpeg package set with the retained upstream security patches. Netlify CLI 27.16.2 no longer carries the image-size target that required a downstream patch. The release inventory in `security/immutable-inputs.yml` binds these values to v1.6.9 and expires the review instead of letting it silently age.
+Release inputs that do not have a package-manager lock are checked during the Docker build. Claude Code and Junie use exact supported versions. Cursor is bound to architecture-specific build archives and verified launcher and bundled Node input hashes, then its bundled Node is removed and linked to HolyClaude's Node 26.14.0 runtime. s6-overlay and fzf are checked against upstream release checksums. Azure CLI and GitHub CLI install architecture-specific Debian packages with pinned checksums and verify the installed versions. Azure CLI 2.94.0 keeps strict checks for its embedded Python, cryptography, PyJWT, urllib3, package consistency and command runtime. The full image selects the official FFmpeg 9.1 commands in /opt/ffmpeg/9.1 and retains the patched Bookworm package set under /usr for legacy commands and ABI consumers. Netlify CLI 27.22.0 no longer carries the image-size target that required a downstream patch. The release inventory in `security/immutable-inputs.yml` binds these values to the selected release and expires the review instead of letting it silently age.
 
-CloudCLI 1.37.3 retains the existing checksum-bound source-release artifact; that artifact is not rebuilt for this maintenance. Its original independent-build manifest remains the artifact provenance. Its unchanged locked dependencies must install and load under Node 26.13.0, then pass the account/browser tests. Project Stats, Web Terminal and the existing FFmpeg/esbuild modifications remain deferred third-party replacements. Their retained build recipes and modification notices stay available. New tool upgrades use official upstream packages without adding downstream overlays. See [official dependency updates](official-dependency-updates.md) for the preserved features and replacement conditions.
+The CloudCLI 1.37.11 candidate installs the official npm package from a locked dependency graph. The image verifies both lock inputs, checks native modules and keeps the HolyClaude launcher and gateway under `/opt/holyclaude/service`. Project Stats and Web Terminal use their separate pinned plugin builds. See [official dependency updates](official-dependency-updates.md).
 
-Netlify CLI 27.16.2 remains available with its official dependency tree, including the optional architecture-specific local functions proxy.
+Netlify CLI 27.22.0 remains available with its official dependency tree, including the optional architecture-specific local functions proxy.
 
 Each Full/Slim and `amd64`/`arm64` candidate produces digest-bound CycloneDX, SPDX and Grype files. The raw Syft CycloneDX file is retained alongside the schema-compatible normalized file. The recorded license conversion moves `Artistic-dist` from `license.id` to `license.name`; unrelated schema errors still fail. The upstream dependency evaluator binds the image digest, scanner report, normalized SBOM, database evidence, committed policy and immutable input inventory. It retains every finding's raw severity and fix metadata as `accepted_upstream_vulnerability_not_fixed`. Existing modified third-party components are labeled separately from official releases. HolyClaude-owned or unclassified components, malformed evidence and integrity failures still block delivery. Historical v1.6.4 approvals remain unchanged and cannot authorize a new release.
 

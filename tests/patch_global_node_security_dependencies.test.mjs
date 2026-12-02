@@ -16,16 +16,10 @@ test('does not patch dependency trees already fixed by their upstream owners', (
 
 const packages = [
   [
-    'home/claude/.local/share/cursor-agent/versions/2026.09.15-d2fe57e/node_modules/piscina/package.json',
+    'home/claude/.local/share/cursor-agent/versions/2026.12.01-2cce722/node_modules/piscina/package.json',
     'piscina',
-    '4.9.3',
     '4.9.4',
-  ],
-  [
-    'usr/local/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/undici/package.json',
-    'undici',
-    '8.9.0',
-    '8.10.2',
+    '4.9.4',
   ],
   [
     'usr/local/lib/node_modules/@marp-team/marp-cli/node_modules/@xmldom/xmldom/package.json',
@@ -44,14 +38,6 @@ const dependencies = [
     '@xmldom/xmldom',
     '0.9.10',
     '0.9.12',
-  ],
-  [
-    'usr/local/lib/node_modules/@earendil-works/pi-coding-agent/package.json',
-    '@earendil-works/pi-coding-agent',
-    '0.85.1',
-    'undici',
-    '8.9.0',
-    '8.10.2',
   ],
   [
     'usr/local/lib/node_modules/@cloudflare/next-on-pages/node_modules/miniflare/package.json',
@@ -179,7 +165,7 @@ test('fails closed when an installed package drifts', () => {
   writeJson(join(root, path), { name, version: '4.9.2' });
   const result = run(root, true);
   assert.notEqual(result.status, 0);
-  assert.match(result.stderr, /expected piscina@4\.9\.3/);
+  assert.match(result.stderr, /expected piscina@4\.9\.4/);
 });
 
 test('fails closed when the raw Cursor piscina baseline drifts', () => {
@@ -188,23 +174,22 @@ test('fails closed when the raw Cursor piscina baseline drifts', () => {
   writeJson(join(root, path), { name, version: '4.9.2' });
   const result = run(root, true);
   assert.notEqual(result.status, 0);
-  assert.match(result.stderr, /expected piscina@4\.9\.3/);
+  assert.match(result.stderr, /expected piscina@4\.9\.4/);
 });
 
 test('fails closed when a dependency specification drifts', () => {
   const root = fixture();
-  const [path] = dependencies.find(([path]) => path.endsWith('/pi-coding-agent/package.json'));
+  const [path] = dependencies.find(([path]) => path.endsWith('/next-on-pages/node_modules/miniflare/package.json'));
   const value = JSON.parse(readFileSync(join(root, path)));
-  value.dependencies.undici = 'unexpected';
+  value.dependencies.ws = 'unexpected';
   writeJson(join(root, path), value);
   const result = run(root, true);
   assert.notEqual(result.status, 0);
-  assert.match(result.stderr, /unexpected undici dependency/);
+  assert.match(result.stderr, /unexpected ws dependency/);
 });
 
 test('fails closed when a reviewed full-image package baseline drifts', () => {
   for (const [path, name, baseline] of [
-    packages.find(([path]) => path.endsWith('/pi-coding-agent/node_modules/undici/package.json')),
     packages.find(([path]) => path.endsWith('/marp-cli/node_modules/@xmldom/xmldom/package.json')),
     packages.find(([path]) => path.endsWith('/next-on-pages/node_modules/ws/package.json')),
   ]) {
@@ -218,7 +203,6 @@ test('fails closed when a reviewed full-image package baseline drifts', () => {
 
 test('fails closed when a reviewed dependency owner version drifts', () => {
   for (const [path, name, version] of [
-    dependencies.find(([path]) => path.endsWith('/pi-coding-agent/package.json')),
     dependencies.find(([path]) => path.endsWith('/marp-cli/node_modules/speech-rule-engine/package.json')),
   ]) {
     const root = fixture();
@@ -234,7 +218,6 @@ test('fails closed when a reviewed dependency owner version drifts', () => {
 
 test('fails closed when a reviewed owner dependency baseline drifts', () => {
   for (const [path, , , dependency, , , dependencyGroup = 'dependencies'] of [
-    dependencies.find(([path]) => path.endsWith('/pi-coding-agent/package.json')),
     dependencies.find(([path]) => path.endsWith('/marp-cli/node_modules/speech-rule-engine/package.json')),
   ]) {
     const root = fixture();

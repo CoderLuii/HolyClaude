@@ -13,20 +13,20 @@ const securityPatch = readFileSync('scripts/patch-global-node-security-dependenc
 const upstreamPolicy = JSON.parse(readFileSync('security/upstream-dependency-policy.json', 'utf8'));
 
 test('Netlify CLI uses the checksum-bound upstream TOML security release', () => {
-  assert.match(dockerfile, /netlify-cli@27\.16\.2/);
+  assert.match(dockerfile, /netlify-cli@27\.22\.0/);
   assert.doesNotMatch(dockerfile, /netlify-cli@27\.5\.2/);
   assert.match(
     immutableInputs,
-    /name: Netlify CLI[\s\S]*?version: 27\.16\.2[\s\S]*?archive-sha256: e96fd5fc99c2d2754c3d42817ede895ab54512209506ea8d7af7821f99eed0f5[\s\S]*?npm-integrity: "sha512-rRy3qR18LW\/bn6DGaw\/QPr7MvOGv3tx6SN2dw2OLKukToggOcooH1M13rCigGE\/EW31VhAS7GYAH9mS6suo0\/Q=="/,
+    /name: Netlify CLI[\s\S]*?version: 27\.22\.0[\s\S]*?archive-sha256: 3a0fe546d2f15205b95911780f5b5feb76979697b29070563ad7b5448eaf291f[\s\S]*?npm-integrity: "sha512-9PmH\/xOPNgyXgrW86T8yy5\/jPAy0i6qxRBhezA61fPpM1gp9XS7tmTCfI0jLP9yIzDJqfnxGQmbrxj\+0MV9rxA=="/,
   );
-  assert.match(releaseInputs, /'netlify-cli@27\.16\.2'/);
+  assert.match(releaseInputs, /'netlify-cli@27\.22\.0'/);
   assert.doesNotMatch(dockerfile, /rm -f[^\n]*local-functions-proxy/);
   assert.match(runtimeChecks, /test -x .*local-functions-proxy/);
 });
 
 test('full-image runtime validates Netlify parser upgrades and real Rust TOML reachability', () => {
   for (const expected of [
-    "'netlify-cli': '27.16.2'",
+    "'netlify-cli': '27.22.0'",
     'const expectedRanges = {',
     'manifest.dependencies[name]',
     'semver.satisfies(installedVersion, declaredRange)',
@@ -69,7 +69,7 @@ test('Netlify Sharp keeps the official dependency tree and runtime checks', () =
   assert.doesNotMatch(securityPatch, /netlify-cli/);
   assert.doesNotMatch(dockerfile, /replace_(?:scoped_)?node_module[^\n]*netlify-cli/);
   assert.match(dockerfile, /netlify-cli\/node_modules\/sharp/);
-  assert.match(immutableInputs, /name: Netlify sharp nested package/);
+  assert.doesNotMatch(immutableInputs, /name: Netlify sharp (?:nested package|(?:libvips )?Linux .* payload)/);
   assert.equal(
     upstreamPolicy.officialInputs.some((input) =>
       input.locationPrefixes?.some((prefix) => prefix.includes('/netlify-cli/'))),
@@ -77,10 +77,10 @@ test('Netlify Sharp keeps the official dependency tree and runtime checks', () =
   );
   assert.match(runtimeChecks, /Netlify ipx sharp dependency[\s\S]{0,180}\^0\.35\.5/);
   assert.ok(
-    dockerfile.includes("netlify-cli/node_modules/sharp/package.json').version\")\" = \"0.35.5\""),
+    dockerfile.includes("netlify-cli/node_modules/sharp/package.json').version\")\" = \"0.35.6\""),
     'Dockerfile should enforce the resolved Netlify Sharp version',
   );
-  assert.match(runtimeChecks, /Netlify sharp package version[\s\S]{0,180}0\.35\.5/);
+  assert.match(runtimeChecks, /Netlify sharp package version[\s\S]{0,180}0\.35\.6/);
 });
 
 test('Netlify Sharp runtime assertion accepts the official ipx manifest and rejects changed ranges', () => {

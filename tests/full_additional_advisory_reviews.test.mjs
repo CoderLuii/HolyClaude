@@ -207,3 +207,33 @@ printf 'BIND guards passed\\n'
     }
   }
 });
+
+test('zlib accepts only canonical Bookworm security revisions on the requested architecture', {
+  skip: process.platform !== 'linux',
+}, () => {
+  const base = '1:1.2.13.dfsg-1+deb12u';
+  const cases = [
+    [base + '1', true], [base + '2', true], [base + '10', true],
+    ['1:1.2.13.dfsg-1', false], [base + '0', false], [base + '01', false],
+    [base, false], [base + '1~rc1', false], [base + '1+b1', false],
+    ['2:1.2.13.dfsg-1+deb12u1', false], ['1.2.13.dfsg-1+deb12u1', false],
+    ['1:1.2.14.dfsg-1+deb12u1', false], ['1:1.2.13.dfsg-2+deb12u1', false],
+    ['1:1.2.13.dfsg-1~deb12u1', false], ['1:1.2.13.dfsg-1+deb13u1', false],
+    [base + '1', false, 'arm64'],
+  ];
+  for (const [version, accepted, arch = 'amd64'] of cases) {
+    const result = spawnSync('bash', ['-c', `
+      dpkg-query() {
+        case "$2" in
+          '-f=\${Version}') printf '%s' "$TEST_VERSION" ;;
+          '-f=\${Architecture}') printf '%s' "$TEST_ARCH" ;;
+          *) return 1 ;;
+        esac
+      }
+      source tests/bookworm_zlib_package_check.sh zlib1g amd64
+    `], { encoding: 'utf8', env: { ...process.env, TEST_VERSION: version, TEST_ARCH: arch } });
+    assert.ifError(result.error);
+    assert.equal(result.status, accepted ? 0 : 1, JSON.stringify({ version, arch, stderr: result.stderr }));
+    if (accepted) assert.match(result.stdout, /zlib1g version=.* architecture=amd64/);
+  }
+});

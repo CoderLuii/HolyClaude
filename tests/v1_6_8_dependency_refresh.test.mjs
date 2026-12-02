@@ -10,31 +10,31 @@ const sourceWorkflow = readFileSync('.github/workflows/source-security.yml', 'ut
 const browserRuntimeChecks = readFileSync('tests/browser_runtime_container_checks.sh', 'utf8');
 const nodeSecurityOverlay = readFileSync('scripts/patch-global-node-security-dependencies.mjs', 'utf8');
 
-test('v1.7.0 pins the qualified runtime, browser, scanner, and tool refresh', () => {
+test('v1.7.1 pins the qualified runtime, browser, scanner, and tool refresh', () => {
   for (const value of [
-    'golang:1.27.1-bookworm@sha256:69a7b9788769bec032d238959b61854e9ae87f57be9029ec04e9885fabf99195',
-    'node:26.13.1-bookworm-slim@sha256:5df79989ed685e09f0a98019db4cebfb22fb9df1a53c0161664a011f7ff6b0f1',
-    'python:3.14.10-slim-bookworm@sha256:516b51cb9db2ef061e465c803e50f64361b82cefd91e525b889b967b83e83527',
-    'ARG HOLYCLAUDE_VERSION=1.7.0',
-    'ARG CHROMIUM_DEBIAN_VERSION_AMD64=156.0.8078.79-1~deb12u1',
-    'ARG CHROMIUM_DEBIAN_VERSION_ARM64=156.0.8078.79-1~deb12u1',
-    'ARG CLAUDE_CODE_VERSION=2.1.325',
-    'ARG JUNIE_VERSION=4011.1',
-    'ARG GITHUB_CLI_VERSION=2.103.3',
-    'ARG ATUIN_VERSION=18.24.5',
-    'npm@12.2.2',
-    'pnpm@12.16.1',
-    'vite@8.3.5',
-    'eslint@10.14.0',
-    'wrangler@4.157.0',
-    'netlify-cli@27.16.2',
+    'golang:1.27.4-bookworm@sha256:ce59b41415e2524ae99926fe1f37ce48ba8c194dcbd2a56a65436cdcefa2bd34',
+    'node:26.14.0-bookworm-slim@sha256:c54438ba7af5c051f986abcbd084d07111a0c442343f3c27941806a4dddcb57c',
+    'python:3.15.2-slim-bookworm@sha256:498829c717b1e59fc42f0e7865eafe4e04ca0f70a3769d4ae70ba218df54507c',
+    'ARG HOLYCLAUDE_VERSION=1.7.1',
+    'ARG CHROMIUM_DEBIAN_VERSION_AMD64=156.0.8078.114-1~deb12u1',
+    'ARG CHROMIUM_DEBIAN_VERSION_ARM64=156.0.8078.114-1~deb12u1',
+    'ARG CLAUDE_CODE_VERSION=2.1.334',
+    'ARG JUNIE_VERSION=4269.1',
+    'ARG GITHUB_CLI_VERSION=2.106.0',
+    'ARG ATUIN_VERSION=18.25.1',
+    'npm@12.2.3',
+    'pnpm@12.25.1',
+    'vite@8.4.0',
+    'eslint@10.16.0',
+    'wrangler@4.170.0',
+    'netlify-cli@27.22.0',
     'pm2@7.1.2',
     'prisma@7.10.1',
-    '@google/gemini-cli@0.68.0',
-    '@openai/codex@0.169.0',
-    'opencode-ai@1.19.5',
-    'markdown==3.11.2',
-    'xlsxwriter==3.3.1',
+    '@google/gemini-cli@0.71.1',
+    '@openai/codex@0.172.0',
+    'opencode-ai@1.19.6',
+    'markdown==3.11.4',
+    'xlsxwriter==3.3.5',
     'SETUPTOOLS_VERSION=84.2.1',
   ]) assert.match(dockerfile, new RegExp(value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
 
@@ -42,13 +42,13 @@ test('v1.7.0 pins the qualified runtime, browser, scanner, and tool refresh', ()
 
   assert.doesNotMatch(dockerfile, /golang:1\.27\.3-bookworm/);
 
-  assert.equal(facts.release.tag, 'v1.7.0');
-  assert.equal(facts.release.dockerVersion, '1.7.0');
-  assert.match(immutableInputs, /^release: v1\.7\.0$/m);
-  assert.match(publishWorkflow, /SYFT_VERSION: 1\.56\.0/);
-  assert.match(publishWorkflow, /GRYPE_VERSION: 0\.121\.1/);
-  assert.match(sourceWorkflow, /SYFT_VERSION: 1\.56\.0/);
-  assert.match(sourceWorkflow, /GRYPE_VERSION: 0\.121\.1/);
+  assert.equal(facts.release.tag, 'v1.7.1');
+  assert.equal(facts.release.dockerVersion, '1.7.1');
+  assert.match(immutableInputs, /^release: v1\.7\.1$/m);
+  assert.match(publishWorkflow, /SYFT_VERSION: 1\.57\.2/);
+  assert.match(publishWorkflow, /GRYPE_VERSION: 0\.122\.1/);
+  assert.match(sourceWorkflow, /SYFT_VERSION: 1\.57\.2/);
+  assert.match(sourceWorkflow, /GRYPE_VERSION: 0\.122\.1/);
 });
 
 test('Prisma and PM2 use their fixed official dependency trees without overlays', () => {
@@ -62,10 +62,10 @@ test('Prisma and PM2 use their fixed official dependency trees without overlays'
   assert.doesNotMatch(immutableInputs, /name: Full-image js-yaml nested package/);
 });
 
-test('the release preserves pinned Playwright, vendored CloudCLI, and existing patch boundaries', () => {
-  assert.match(dockerfile, /playwright@1\.64\.1/);
-  assert.match(dockerfile, /playwright==1\.64\.1/);
-  assert.match(dockerfile, /ARG CLOUDCLI_VERSION=1\.37\.3/);
+test('the release preserves pinned Playwright, official CloudCLI, and existing patch boundaries', () => {
+  assert.match(dockerfile, /playwright@1\.65\.1/);
+  assert.match(dockerfile, /playwright==1\.65\.2/);
+  assert.match(dockerfile, /ARG CLOUDCLI_VERSION=1\.37\.11/);
   assert.doesNotMatch(dockerfile, /patch-cloudcli-minimax-models/);
   assert.match(dockerfile, /FFMPEG_BACKPORT_VERSION=7:5\.1\.9-0\+deb12u1\+holyclaude2/);
 });
@@ -87,8 +87,8 @@ test('the full runtime smoke follows Debian Bookworm libssh u3 and verifies the 
   );
 });
 
-test('the full runtime smoke expects the existing Pi Undici security overlay', () => {
-  assert.match(nodeSecurityOverlay, /'8\.9\.0',\s*'8\.10\.2'/);
-  assert.match(browserRuntimeChecks, /require_eq "Pi undici dependency"[^\n]+"8\.10\.2"/);
-  assert.match(browserRuntimeChecks, /require_eq "Pi undici package version"[^\n]+"8\.10\.2"/);
+test('the full runtime smoke checks the official Pi Undici dependency', () => {
+  assert.doesNotMatch(nodeSecurityOverlay, /pi-coding-agent/);
+  assert.match(browserRuntimeChecks, /require_eq "Pi undici dependency"[^\n]+"8\.12\.4"/);
+  assert.match(browserRuntimeChecks, /require_eq "Pi undici package version"[^\n]+"8\.12\.4"/);
 });

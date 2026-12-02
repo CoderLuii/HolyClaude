@@ -6,8 +6,8 @@ const dockerfile = readFileSync('Dockerfile', 'utf8');
 const wrapper = readFileSync('scripts/holyclaude-chromium', 'utf8');
 
 test('Dockerfile uses pinned Playwright bindings and the canonical browser path', () => {
-  assert.match(dockerfile, /playwright@1\.64\.1/);
-  assert.match(dockerfile, /playwright==1\.64\.1/);
+  assert.match(dockerfile, /playwright@1\.65\.1/);
+  assert.match(dockerfile, /playwright==1\.65\.2/);
   assert.doesNotMatch(dockerfile, /PLAYWRIGHT_BROWSERS_PATH=/);
   assert.match(dockerfile, /NODE_PATH=\/usr\/local\/lib\/node_modules/);
   assert.match(dockerfile, /CHROME_PATH=\/usr\/bin\/chromium/);
@@ -15,8 +15,8 @@ test('Dockerfile uses pinned Playwright bindings and the canonical browser path'
 });
 
 test('Dockerfile pins the Bookworm security Chromium packages', () => {
-  assert.match(dockerfile, /ARG CHROMIUM_DEBIAN_VERSION_AMD64=156\.0\.8078\.79-1~deb12u1/);
-  assert.match(dockerfile, /ARG CHROMIUM_DEBIAN_VERSION_ARM64=156\.0\.8078\.79-1~deb12u1/);
+  assert.match(dockerfile, /ARG CHROMIUM_DEBIAN_VERSION_AMD64=156\.0\.8078\.114-1~deb12u1/);
+  assert.match(dockerfile, /ARG CHROMIUM_DEBIAN_VERSION_ARM64=156\.0\.8078\.114-1~deb12u1/);
   for (const packageName of ['CHROMIUM_PACKAGE', 'CHROMIUM_COMMON_PACKAGE', 'CHROMIUM_SANDBOX_PACKAGE']) {
     assert.match(dockerfile, new RegExp(`ARG ${packageName}_SHA256_AMD64=[0-9a-f]{64}`));
     assert.match(dockerfile, new RegExp(`ARG ${packageName}_SHA256_ARM64=[0-9a-f]{64}`));
@@ -39,13 +39,11 @@ test('Dockerfile does not download a separate Playwright browser', () => {
 test('Dockerfile verifies both Playwright bindings and CloudCLI use the system browser contract', () => {
   assert.match(dockerfile, /require\('\/usr\/local\/lib\/node_modules\/playwright\/package\.json'\)\.version/);
   assert.match(dockerfile, /importlib\.metadata\.version\('playwright'\)/);
-  assert.match(dockerfile, /createRequire\('file:\/\/\/usr\/local\/lib\/node_modules\/@cloudcli-ai\/cloudcli\/dist-server\/server\/index\.js'\)/);
-  const cloudCliPlaywrightContract = dockerfile.split('\n').find((line) =>
-    line.startsWith('RUN node --input-type=module') && line.includes("require.resolve('playwright/package.json')"));
-  assert.ok(cloudCliPlaywrightContract, 'missing CloudCLI Playwright resolution contract');
-  assert.match(cloudCliPlaywrightContract, /packagePath !== '\/usr\/local\/lib\/node_modules\/playwright\/package\.json'/);
-  assert.match(cloudCliPlaywrightContract, /version !== '1\.64\.1'/);
-  assert.doesNotMatch(cloudCliPlaywrightContract, /1\.63\.0/);
+  const cloudcliLock = JSON.parse(readFileSync('vendor/locks/cloudcli-1.37.11/package-lock.json', 'utf8'));
+  const browserAdapter = readFileSync('scripts/holyclaude-cloudcli-browser.cjs', 'utf8');
+  assert.equal(cloudcliLock.packages['node_modules/playwright-core'].version, '1.65.1');
+  assert.match(dockerfile, /CHROME_PATH=\/usr\/bin\/chromium/);
+  assert.match(browserAdapter, /driver\('playwright-core\/package\.json'\)\.version/);
   assert.match(dockerfile, /test -x \/usr\/bin\/chromium/);
 });
 

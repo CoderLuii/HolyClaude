@@ -21,7 +21,7 @@ on:
       published_version:
         description: "Published HolyClaude version to smoke-test"
         required: true
-        default: "1.7.0"
+        default: "1.7.1"
         type: string
   push:
     branches:
@@ -39,12 +39,12 @@ permissions:
 env:
   DOCKERHUB_IMAGE: coderluii/holyclaude
   GHCR_IMAGE: ghcr.io/coderluii/holyclaude
-  SYFT_VERSION: 1.56.0
-  GRYPE_VERSION: 0.121.1
-  SYFT_SHA256_AMD64: 1c2493cfcf52d3367d6cb25780d9190c111c2219c34c820574c43e8bae15c528
-  SYFT_SHA256_ARM64: ace61b9397ae28189c674ae332d67a8074dafd71e87724dfb8b22412d8253bb5
-  GRYPE_SHA256_AMD64: bc3ea3f9e6fd56ac781c08c6c5e614271b79f438200757f6932085c19b0a4657
-  GRYPE_SHA256_ARM64: 33670612aad351c48cf3c37f4a85d8b043d1b64b21e6034e675bb00b956d78c1
+  SYFT_VERSION: 1.57.2
+  GRYPE_VERSION: 0.122.1
+  SYFT_SHA256_AMD64: ad92bd3ec1b94a3df01d4d0aec199afa9c42b72e86da436ff5f837914d32706b
+  SYFT_SHA256_ARM64: 8efe605309c98798e1ee0cffdcf8c05ca26819b4cd44c0b03650f1e963e9bdb6
+  GRYPE_SHA256_AMD64: f1ba7e2917ee1395618de20a98da0aa7c0fb1788927797651047c50502a37538
+  GRYPE_SHA256_ARM64: 819e5be3d9516432fedb7b6b56df7306c3a16607606dfc05826eefbb00e471da
   SBOM_UTILITY_VERSION: 0.19.2
   SBOM_UTILITY_SHA256_AMD64: e0cd37e6e67b1d0e44dbb7b38e055a4e2ee66db590bb8e7f89e2d9b650f4490b
   SBOM_UTILITY_SHA256_ARM64: e508ebd95414887551c241cdfff4f5abbc2fd108b8c16abfdadbd2c51d2d3a0c
@@ -107,10 +107,10 @@ jobs:
           grep -Eq "^## \[${release#v}\] - [0-9]{2}/[0-9]{2}/[0-9]{4}$" docs/CHANGELOG.md
           grep -Fq "release: ${release}" security/immutable-inputs.yml
           test "$(jq -r .release security/upstream-dependency-policy.json)" = "${release}"
-          baseline="c24271654121cf9f34a24728e9aa2850a43cce55"
+          baseline="4c6e1ac32598578075603dbe6c100f766e824a25"
           test "$(git cat-file -p HEAD | grep -c '^parent ')" -eq 1
           test "$(git rev-parse HEAD^)" = "${baseline}"
-          test "$(git rev-parse 'v1.6.9^{commit}')" = "c87a6587d7ccdadd04a7b1c1d2dd1215c1d4e908"
+          test "$(git rev-parse 'v1.7.0^{commit}')" = "19a63d11951e6d87e1a92ebbdcf855ce76dbd1be"
           if [[ "${GITHUB_REF_TYPE}" == "tag" ]]; then
             git fetch --no-tags origin master
             test "$(git rev-parse origin/master)" = "${GITHUB_SHA}"
@@ -150,7 +150,7 @@ jobs:
           PYTHONPYCACHEPREFIX="${RUNNER_TEMP}/pycache" python3 -m py_compile scripts/secure-cli-persistence.py
           node scripts/verify-product-facts.mjs --release "${{ steps.source.outputs.release }}"
           node --test tests/*.test.mjs
-          python3 -m unittest tests/test_notify.py tests/junie_applicability_guard_unit.py tests/libxml2_python_binding_guard_unit.py
+          python3 -m unittest tests/test_notify.py tests/junie_applicability_guard_unit.py tests/libxml2_python_binding_guard_unit.py tests/test_pi_profile_migration.py
           git diff --check HEAD^ HEAD
           docker run --rm \
             -v "${GITHUB_WORKSPACE}:/repo" \
@@ -213,50 +213,7 @@ jobs:
             echo "Retained CloudCLI artifact, builder, patch, lock, or verification input changed" >&2
             exit 1
           fi
-          git show "${baseline}:Dockerfile" | grep '^ARG CLOUDCLI_' > "${RUNNER_TEMP}/cloudcli-args.baseline"
-          grep '^ARG CLOUDCLI_' Dockerfile > "${RUNNER_TEMP}/cloudcli-args.current"
-          cmp "${RUNNER_TEMP}/cloudcli-args.baseline" "${RUNNER_TEMP}/cloudcli-args.current"
-          extract_cloudcli() {
-            awk '/^ARG CLOUDCLI_VERSION=/{capture=1} capture && /^# ---------- Store variant/{exit} capture{print}' "$1"
-          }
-          git show "${baseline}:Dockerfile" > "${RUNNER_TEMP}/Dockerfile.baseline"
-          extract_cloudcli "${RUNNER_TEMP}/Dockerfile.baseline" > "${RUNNER_TEMP}/cloudcli-section.baseline"
-          extract_cloudcli Dockerfile > "${RUNNER_TEMP}/cloudcli-section.current"
-          python3 - "${RUNNER_TEMP}/cloudcli-section.baseline" "${RUNNER_TEMP}/cloudcli-section.current" <<'PY'
-          from pathlib import Path
-          import sys
-
-          baseline_path, current_path = map(Path, sys.argv[1:3])
-          baseline = baseline_path.read_text(encoding="utf-8")
-          current = current_path.read_text(encoding="utf-8")
-          backslash = chr(92)
-          deltas = (
-              (
-                  f'    test "$(npm --version)" = "12.0.2" && {backslash}\n',
-                  f'    test "$(npm --version)" = "12.2.2" && {backslash}\n',
-                  "npm version assertion",
-              ),
-              (
-                  f"      /usr/local/lib/node_modules/@cloudcli-ai/cloudcli/node_modules/ip-address {backslash}\n"
-                  f"      /usr/local/lib/node_modules/npm/node_modules/ip-address; {backslash}\n",
-                  f"      /usr/local/lib/node_modules/@cloudcli-ai/cloudcli/node_modules/ip-address; {backslash}\n",
-                  "npm ip-address overlay removal",
-              ),
-              (
-                  f'''RUN test "$(node --input-type=module -e "import {{ createRequire }} from 'node:module'; const require = createRequire('file:///usr/local/lib/node_modules/@cloudcli-ai/cloudcli/dist-server/server/index.js'); process.stdout.write(require('playwright/package.json').version);")" = "1.63.0" && {backslash}\n''',
-                  f'''RUN node --input-type=module -e "import {{ createRequire }} from 'node:module'; const require = createRequire('file:///usr/local/lib/node_modules/@cloudcli-ai/cloudcli/dist-server/server/index.js'); const packagePath = require.resolve('playwright/package.json'); if (packagePath !== '/usr/local/lib/node_modules/playwright/package.json') throw new Error('CloudCLI resolved unexpected Playwright package: ' + packagePath); const {{ version }} = require(packagePath); if (version !== '1.64.1') throw new Error('CloudCLI resolved unexpected Playwright version: ' + version);" && {backslash}\n''',
-                  "HolyClaude-owned CloudCLI Playwright integration assertion",
-              ),
-          )
-          for old, new, name in deltas:
-              if baseline.count(old) != 1 or current.count(new) != 1:
-                  raise SystemExit(f"expected exactly one reviewed {name} delta")
-              if baseline.count(new) != 0 or current.count(old) != 0:
-                  raise SystemExit(f"unexpected mixed {name} state")
-              baseline = baseline.replace(old, new)
-          baseline_path.write_text(baseline, encoding="utf-8")
-          PY
-          cmp "${RUNNER_TEMP}/cloudcli-section.baseline" "${RUNNER_TEMP}/cloudcli-section.current"
+          node scripts/verify-cloudcli-official-inputs.mjs
           artifact_sha256="$(sha256sum vendor/artifacts/cloudcli-ai-cloudcli-1.37.3-holyclaude-account-management.tgz | cut -d' ' -f1)"
           test "${artifact_sha256}" = "$(jq -r .artifact.sha256 vendor/artifacts/cloudcli-account-management.manifest.json)"
 
@@ -272,7 +229,12 @@ jobs:
             exit 1
           fi
           extract_ffmpeg_stage() {
-            awk '/^FROM .* AS ffmpeg-security-builder$/{capture=1} capture && /^FROM / && $0 !~ /ffmpeg-security-builder$/{exit} capture{print}' "$1"
+            local stage_header runtime_header
+            stage_header="$(awk '/^FROM .* AS ffmpeg-security-builder$/{print}' "$1")"
+            runtime_header="$(awk '/^FROM node:[^[:space:]]+$/{print}' "$1")"
+            test -n "$runtime_header" || return 1
+            test "$stage_header" = "$runtime_header AS ffmpeg-security-builder" || return 1
+            awk '/^FROM .* AS ffmpeg-security-builder$/{capture=1; next} capture && /^FROM /{exit} capture && $0 !~ /^[[:space:]]*(#.*)?$/{print}' "$1"
           }
           git show "${baseline}:Dockerfile" > "${RUNNER_TEMP}/Dockerfile.baseline"
           extract_ffmpeg_stage "${RUNNER_TEMP}/Dockerfile.baseline" > "${RUNNER_TEMP}/ffmpeg-stage.baseline"

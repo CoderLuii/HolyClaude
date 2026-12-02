@@ -38,9 +38,9 @@ case "$architecture:$multiarch" in
     ;;
 esac
 
-require_package gh '2.103.3' "$architecture"
+require_package gh '2.106.0' "$architecture"
 gh_version="$(gh --version)"
-grep -Fq 'gh version 2.103.3' <<<"$gh_version"
+grep -Fq 'gh version 2.106.0' <<<"$gh_version"
 
 for package in libaom3 libaom-dev; do
   require_package "$package" '3.6.0-1+deb12u3' "$architecture"
@@ -54,7 +54,7 @@ for package in \
 done
 
 for package in zlib1g zlib1g-dev; do
-  require_package "$package" '1:1.2.13.dfsg-1' "$architecture"
+  bash "$(dirname "${BASH_SOURCE[0]}")/bookworm_zlib_package_check.sh" "$package" "$architecture"
 done
 
 for package in bind9-dnsutils bind9-host bind9-libs; do
@@ -65,14 +65,14 @@ require_package dnsutils '1:9.18.49-1~deb12u3' all
 case "$architecture" in
   amd64)
     junie_platform=amd64
-    junie_jar_sha256=56b780b39c8b2446e6bf3bda952221583194f1081fb536efd82f0e991d42f5f8
+    junie_jar_sha256=0f297b950851dfda109f6efc31f6b20f8a9eb8b6e69f8e638340aca31d98e52a
     ;;
   arm64)
     junie_platform=aarch64
-    junie_jar_sha256=0acfc83dfe85f011fcc486ca011b5a52cdda723e089f086ea2b524c96dfad1b0
+    junie_jar_sha256=87e65430d85ef88edcfaeeffb2729dd608a8d247829c676fb5aaa67d7cbb830b
     ;;
 esac
-junie_jar_path="/home/claude/.local/share/junie/current/lib/app/junie-nightly-4011.1-linux-${junie_platform}.jar"
+junie_jar_path="/home/claude/.local/share/junie/current/lib/app/junie-nightly-4269.1-linux-${junie_platform}.jar"
 echo "$junie_jar_sha256  $junie_jar_path" | sha256sum -c -
 junie_version_stderr="$(mktemp)"
 set +e
@@ -84,7 +84,7 @@ if [ "$junie_version_status" -ne 0 ]; then
   rm -f "$junie_version_stderr"
   exit "$junie_version_status"
 fi
-if [ "$junie_version" != 'Junie version: build 4011.1 nightly' ]; then
+if [ "$junie_version" != 'Junie version: build 4269.1 nightly' ]; then
   cat "$junie_version_stderr" >&2
   rm -f "$junie_version_stderr"
   echo "unexpected Junie version output: $junie_version" >&2

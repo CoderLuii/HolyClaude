@@ -6,20 +6,14 @@ const MARP_OWNER_PATH = 'usr/local/lib/node_modules/@marp-team/marp-cli/node_mod
 
 const COMMON_PACKAGES = [
   [
-    'home/claude/.local/share/cursor-agent/versions/2026.09.15-d2fe57e/node_modules/piscina/package.json',
+    'home/claude/.local/share/cursor-agent/versions/2026.12.01-2cce722/node_modules/piscina/package.json',
     'piscina',
-    '4.9.3',
+    '4.9.4',
     '4.9.4',
   ],
 ];
 
 const FULL_PACKAGES = [
-  [
-    'usr/local/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/undici/package.json',
-    'undici',
-    '8.9.0',
-    '8.10.2',
-  ],
   [
     MARP_XMLDOM_PATH,
     '@xmldom/xmldom',
@@ -37,14 +31,6 @@ const FULL_DEPENDENCIES = [
     '@xmldom/xmldom',
     '0.9.10',
     '0.9.12',
-  ],
-  [
-    'usr/local/lib/node_modules/@earendil-works/pi-coding-agent/package.json',
-    '@earendil-works/pi-coding-agent',
-    '0.85.1',
-    'undici',
-    '8.9.0',
-    '8.10.2',
   ],
   [
     'usr/local/lib/node_modules/@cloudflare/next-on-pages/node_modules/miniflare/package.json',

@@ -14,7 +14,7 @@ test('Web Terminal replaces both locked esbuild executables with the pinned Go r
   assert.equal(lock.packages['node_modules/@esbuild/linux-x64'].version, '0.25.12');
   assert.equal(lock.packages['node_modules/@esbuild/linux-arm64'].version, '0.25.12');
 
-  assert.match(dockerfile, /^FROM golang:1\.27\.1-bookworm@sha256:69a7b9788769bec032d238959b61854e9ae87f57be9029ec04e9885fabf99195 AS esbuild-builder$/m);
+  assert.match(dockerfile, /^FROM golang:1\.27\.4-bookworm@sha256:ce59b41415e2524ae99926fe1f37ce48ba8c194dcbd2a56a65436cdcefa2bd34 AS esbuild-builder$/m);
   assert.match(dockerfile, /go install "github\.com\/evanw\/esbuild\/cmd\/esbuild@v\$\{ESBUILD_VERSION\}"/);
   assert.match(
     dockerfile,
@@ -49,7 +49,7 @@ test('common runtime checks cover both rebuilt Web Terminal binaries for full an
   assert.match(runtimeChecks, /Web Terminal platform esbuild package version[\s\S]{0,220}"0\.25\.12"/);
   assert.match(runtimeChecks, /Web Terminal esbuild binary version[\s\S]{0,180}"0\.25\.12"/);
   assert.match(runtimeChecks, /Web Terminal platform esbuild binary version[\s\S]{0,240}"0\.25\.12"/);
-  assert.match(runtimeChecks, /web_terminal_esbuild_go=go1\.27\.1/);
+  assert.match(runtimeChecks, /web_terminal_esbuild_go=go1\.27\.4/);
   assert.match(runtimeChecks, /transformSync\('const value: number = 1'/);
   assert.match(runtimeChecks, /web_terminal_esbuild_transform=ok/);
   assert.match(runtimeChecks, /web_terminal_esbuild_sha256=/);

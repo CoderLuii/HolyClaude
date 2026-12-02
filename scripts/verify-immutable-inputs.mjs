@@ -199,6 +199,41 @@ function verifyReferencedHash(category, record, field, path, hashField) {
   }
 }
 
+function verifyRegistryLock(record, dockerfile) {
+  const category = 'vendored-artifacts';
+  const label = `${category} ${record.name}`;
+  requireFields(category, record, [
+    'name', 'version', 'npm-package', 'npm-tarball', 'npm-integrity',
+    'lock', 'lock-sha256', 'manifest', 'manifest-sha256', 'verification', 'status',
+  ]);
+  validateHashes(category, record);
+  const name = record['npm-package'];
+  const version = record.version;
+  const tarball = `https://registry.npmjs.org/${name}/-/${name.split('/').at(-1)}-${version}.tgz`;
+  if (record['npm-tarball'] !== tarball) throw new Error(`${label}: must use the official npm tarball`);
+  if (!/^sha512-[A-Za-z0-9+/]{86}==$/.test(record['npm-integrity'])) {
+    throw new Error(`${label}: npm integrity must be a SHA-512 SRI`);
+  }
+  for (const key of ['lock', 'manifest']) {
+    const path = resolveReferencedFile(category, record, key);
+    verifyReferencedHash(category, record, key, path, `${key}-sha256`);
+    validateJsonFile(category, record, key, path);
+  }
+  const lock = JSON.parse(readFileSync(resolve(record.lock), 'utf8'));
+  const manifest = JSON.parse(readFileSync(resolve(record.manifest), 'utf8'));
+  const pkg = lock.packages?.[`node_modules/${name}`];
+  if (manifest.dependencies?.[name] !== version || lock.packages?.['']?.dependencies?.[name] !== version ||
+      pkg?.version !== version || pkg.resolved !== tarball || pkg.integrity !== record['npm-integrity']) {
+    throw new Error(`${label}: package identity does not match the npm lock`);
+  }
+  const lockDirectory = record.lock.slice(0, -'package-lock.json'.length);
+  if (record.lock !== `${lockDirectory}package-lock.json` || record.manifest !== `${lockDirectory}package.json` ||
+      !dockerfile.includes(`COPY ${lockDirectory} `) ||
+      ![record['lock-sha256'], record['manifest-sha256'], pkg.integrity].every((value) => dockerfile.includes(value))) {
+    throw new Error(`${label}: registry lock and manifest are not bound to the Docker build`);
+  }
+}
+
 function readWorkflowSource() {
   const workflowDirectory = resolve('.github/workflows');
   return readdirSync(workflowDirectory, { withFileTypes: true })
@@ -306,11 +341,21 @@ function collectWorkflowActions(source) {
 
 function collectDockerfileImages(source) {
   const images = new Map();
+  const stages = new Set();
   for (const line of source.split(/\r?\n/)) {
     if (!/^\s*FROM\b/i.test(line)) continue;
-    const match = /^\s*FROM(?:\s+--platform=\S+)?\s+(\S+)@(sha256:[a-f0-9]{64})(?:\s+AS\s+\S+)?\s*$/i.exec(line);
-    if (!match) throw new Error(`base-images source has unsupported or unpinned FROM instruction: ${line.trim()}`);
-    const [, reference, digest] = match;
+    const instruction = /^\s*FROM(?:\s+--platform=\S+)?\s+(\S+)(?:\s+AS\s+([a-z][a-z0-9_.-]*))?\s*$/i.exec(line);
+    const base = instruction?.[1];
+    const stage = instruction?.[2]?.toLowerCase();
+    const wheelSelector = base === 'onnxruntime-wheels-${VARIANT}' && stage === 'onnxruntime-builder'
+      && stages.has('onnxruntime-wheels-full') && stages.has('onnxruntime-wheels-slim');
+    const local = wheelSelector || (base && stages.has(base.toLowerCase()));
+    const pinned = base && /^([^@]+)@(sha256:[a-f0-9]{64})$/.exec(base);
+    if (!local && !pinned) throw new Error(`base-images source has unsupported or unpinned FROM instruction: ${line.trim()}`);
+    if (stage && stages.has(stage)) throw new Error(`base-images source has duplicate stage name: ${stage}`);
+    if (stage) stages.add(stage);
+    if (local) continue;
+    const [, reference, digest] = pinned;
     if (!images.has(reference)) images.set(reference, new Set());
     const digests = images.get(reference);
     digests.add(digest);
@@ -421,6 +466,10 @@ function validateDocument(document, args) {
     validateHashes('installers', record);
   }
   for (const record of document['vendored-artifacts']) {
+    if (record['verification-mode'] === 'npm-registry-lock') {
+      verifyRegistryLock(record, dockerfile);
+      continue;
+    }
     requireFields('vendored-artifacts', record, [
       'name',
       'version',

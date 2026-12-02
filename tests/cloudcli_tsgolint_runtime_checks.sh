@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
-cloudcli_root=/usr/local/lib/node_modules/@cloudcli-ai/cloudcli
+runtime_modules="${1:-/opt/holyclaude/cloudcli/node_modules}"
+cloudcli_root="$runtime_modules/@cloudcli-ai/cloudcli"
 
 reject_path() {
   local path="$1"
@@ -11,15 +12,15 @@ reject_path() {
   fi
 }
 
-reject_path "$cloudcli_root/node_modules/oxlint-tsgolint"
-reject_path "$cloudcli_root/node_modules/@oxlint-tsgolint"
-reject_path "$cloudcli_root/node_modules/.bin/tsgolint"
-test "$(cloudcli --version)" = '1.37.3'
+reject_path "$runtime_modules/oxlint-tsgolint"
+reject_path "$runtime_modules/@oxlint-tsgolint"
+reject_path "$runtime_modules/.bin/tsgolint"
+test "$(cloudcli --version)" = '1.37.11'
 
 report_path="$(mktemp)"
 trap 'rm -f "$report_path"' EXIT
 timeout --signal=TERM --kill-after=5s 60s env REACT_DOCTOR_PARALLEL=1 \
-  "$cloudcli_root/node_modules/.bin/react-doctor" \
+  "$runtime_modules/.bin/react-doctor" \
   "$cloudcli_root/server" \
   --lint \
   --no-dead-code \
@@ -32,13 +33,13 @@ timeout --signal=TERM --kill-after=5s 60s env REACT_DOCTOR_PARALLEL=1 \
   --json \
   --json-compact \
   --json-out "$report_path"
-node --input-type=module - "$report_path" <<'NODE'
+node --input-type=module - "$report_path" "$cloudcli_root/server" <<'NODE'
 // BEGIN_REPORT_VALIDATOR
 import { readFileSync } from 'node:fs';
 
 const report = JSON.parse(readFileSync(process.argv[2], 'utf8'));
 if (report.ok !== true) throw new Error('React Doctor lint did not complete successfully');
-if (report.version !== '0.9.12') throw new Error(`unexpected React Doctor version: ${report.version}`);
+if (report.version !== '0.9.23') throw new Error(`unexpected React Doctor version: ${report.version}`);
 if ('skippedProjects' in report && (!Array.isArray(report.skippedProjects) || report.skippedProjects.length !== 0)) {
   throw new Error('React Doctor skipped one or more projects');
 }
@@ -46,7 +47,7 @@ if (!Array.isArray(report.projects) || report.projects.length !== 1) {
   throw new Error(`expected exactly one React Doctor project, got ${report.projects?.length ?? 'invalid'}`);
 }
 const [project] = report.projects;
-if (project.directory !== '/usr/local/lib/node_modules/@cloudcli-ai/cloudcli/server') {
+if (project.directory !== process.argv[3]) {
   throw new Error(`unexpected React Doctor project directory: ${project.directory}`);
 }
 if (project.complete !== true) throw new Error('React Doctor project scan was partial');

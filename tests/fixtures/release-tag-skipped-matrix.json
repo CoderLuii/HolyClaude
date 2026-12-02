@@ -1,0 +1,326 @@
+{
+  "run": {
+    "conclusion": "success",
+    "created_at": "2026-11-16T17:52:41Z",
+    "head_sha": "19a63d11951e6d87e1a92ebbdcf855ce76dbd1be",
+    "id": 43922950450,
+    "path": ".github/workflows/docker-publish.yml",
+    "run_attempt": 1,
+    "status": "completed",
+    "updated_at": "2026-11-16T17:59:13Z"
+  },
+  "jobs": [
+    {
+      "completed_at": "2026-11-16T17:53:05Z",
+      "conclusion": "success",
+      "created_at": "2026-11-16T17:52:42Z",
+      "head_sha": "19a63d11951e6d87e1a92ebbdcf855ce76dbd1be",
+      "id": 133494762739,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "name": "validate release source",
+      "run_attempt": 1,
+      "run_id": 43922950450,
+      "started_at": "2026-11-16T17:52:45Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-11-16T17:52:42Z",
+      "conclusion": "skipped",
+      "created_at": "2026-11-16T17:52:43Z",
+      "head_sha": "19a63d11951e6d87e1a92ebbdcf855ce76dbd1be",
+      "id": 133494765606,
+      "labels": [],
+      "name": "published smoke (${{ matrix.variant }}, ${{ matrix.arch }})",
+      "run_attempt": 1,
+      "run_id": 43922950450,
+      "started_at": "2026-11-16T17:52:43Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-11-16T17:53:11Z",
+      "conclusion": "success",
+      "created_at": "2026-11-16T17:53:06Z",
+      "head_sha": "19a63d11951e6d87e1a92ebbdcf855ce76dbd1be",
+      "id": 133494995789,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "name": "resolve tested candidate run",
+      "run_attempt": 1,
+      "run_id": 43922950450,
+      "started_at": "2026-11-16T17:53:08Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-11-16T17:53:06Z",
+      "conclusion": "skipped",
+      "created_at": "2026-11-16T17:53:06Z",
+      "head_sha": "19a63d11951e6d87e1a92ebbdcf855ce76dbd1be",
+      "id": 133494998258,
+      "labels": [],
+      "name": "candidate (${{ matrix.variant }}, ${{ matrix.arch }})",
+      "run_attempt": 1,
+      "run_id": 43922950450,
+      "started_at": "2026-11-16T17:53:06Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-11-16T17:53:06Z",
+      "conclusion": "skipped",
+      "created_at": "2026-11-16T17:53:06Z",
+      "head_sha": "19a63d11951e6d87e1a92ebbdcf855ce76dbd1be",
+      "id": 133494998828,
+      "labels": [],
+      "name": "candidate (${{ matrix.variant }}, ${{ matrix.arch }})",
+      "run_attempt": 1,
+      "run_id": 43922950450,
+      "started_at": "2026-11-16T17:53:06Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-11-16T17:53:06Z",
+      "conclusion": "skipped",
+      "created_at": "2026-11-16T17:53:06Z",
+      "head_sha": "19a63d11951e6d87e1a92ebbdcf855ce76dbd1be",
+      "id": 133494999045,
+      "labels": [],
+      "name": "candidate (${{ matrix.variant }}, ${{ matrix.arch }})",
+      "run_attempt": 1,
+      "run_id": 43922950450,
+      "started_at": "2026-11-16T17:53:06Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-11-16T17:53:06Z",
+      "conclusion": "skipped",
+      "created_at": "2026-11-16T17:53:06Z",
+      "head_sha": "19a63d11951e6d87e1a92ebbdcf855ce76dbd1be",
+      "id": 133494999513,
+      "labels": [],
+      "name": "qualify (${{ matrix.variant }}, ${{ matrix.arch }})",
+      "run_attempt": 1,
+      "run_id": 43922950450,
+      "started_at": "2026-11-16T17:53:06Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-11-16T17:53:06Z",
+      "conclusion": "skipped",
+      "created_at": "2026-11-16T17:53:06Z",
+      "head_sha": "19a63d11951e6d87e1a92ebbdcf855ce76dbd1be",
+      "id": 133494999712,
+      "labels": [],
+      "name": "qualify (${{ matrix.variant }}, ${{ matrix.arch }})",
+      "run_attempt": 1,
+      "run_id": 43922950450,
+      "started_at": "2026-11-16T17:53:06Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-11-16T17:53:06Z",
+      "conclusion": "skipped",
+      "created_at": "2026-11-16T17:53:06Z",
+      "head_sha": "19a63d11951e6d87e1a92ebbdcf855ce76dbd1be",
+      "id": 133495000057,
+      "labels": [],
+      "name": "candidate (${{ matrix.variant }}, ${{ matrix.arch }})",
+      "run_attempt": 1,
+      "run_id": 43922950450,
+      "started_at": "2026-11-16T17:53:06Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-11-16T17:53:06Z",
+      "conclusion": "skipped",
+      "created_at": "2026-11-16T17:53:06Z",
+      "head_sha": "19a63d11951e6d87e1a92ebbdcf855ce76dbd1be",
+      "id": 133495000229,
+      "labels": [],
+      "name": "qualify (${{ matrix.variant }}, ${{ matrix.arch }})",
+      "run_attempt": 1,
+      "run_id": 43922950450,
+      "started_at": "2026-11-16T17:53:06Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-11-16T17:53:06Z",
+      "conclusion": "skipped",
+      "created_at": "2026-11-16T17:53:06Z",
+      "head_sha": "19a63d11951e6d87e1a92ebbdcf855ce76dbd1be",
+      "id": 133495000800,
+      "labels": [],
+      "name": "qualify (${{ matrix.variant }}, ${{ matrix.arch }})",
+      "run_attempt": 1,
+      "run_id": 43922950450,
+      "started_at": "2026-11-16T17:53:06Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-11-16T17:55:04Z",
+      "conclusion": "success",
+      "created_at": "2026-11-16T17:53:12Z",
+      "head_sha": "19a63d11951e6d87e1a92ebbdcf855ce76dbd1be",
+      "id": 133495053244,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "name": "promote tested manifests",
+      "run_attempt": 1,
+      "run_id": 43922950450,
+      "started_at": "2026-11-16T17:53:13Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-11-16T17:58:22Z",
+      "conclusion": "success",
+      "created_at": "2026-11-16T17:55:04Z",
+      "head_sha": "19a63d11951e6d87e1a92ebbdcf855ce76dbd1be",
+      "id": 133496167012,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "name": "final smoke (ghcr, full, amd64)",
+      "run_attempt": 1,
+      "run_id": 43922950450,
+      "started_at": "2026-11-16T17:55:06Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-11-16T17:57:04Z",
+      "conclusion": "success",
+      "created_at": "2026-11-16T17:55:04Z",
+      "head_sha": "19a63d11951e6d87e1a92ebbdcf855ce76dbd1be",
+      "id": 133496167019,
+      "labels": [
+        "ubuntu-24.04-arm"
+      ],
+      "name": "final smoke (dockerhub, slim, arm64)",
+      "run_attempt": 1,
+      "run_id": 43922950450,
+      "started_at": "2026-11-16T17:55:08Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-11-16T17:58:37Z",
+      "conclusion": "success",
+      "created_at": "2026-11-16T17:55:04Z",
+      "head_sha": "19a63d11951e6d87e1a92ebbdcf855ce76dbd1be",
+      "id": 133496167028,
+      "labels": [
+        "ubuntu-24.04-arm"
+      ],
+      "name": "final smoke (dockerhub, full, arm64)",
+      "run_attempt": 1,
+      "run_id": 43922950450,
+      "started_at": "2026-11-16T17:55:08Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-11-16T17:57:20Z",
+      "conclusion": "success",
+      "created_at": "2026-11-16T17:55:04Z",
+      "head_sha": "19a63d11951e6d87e1a92ebbdcf855ce76dbd1be",
+      "id": 133496167071,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "name": "final smoke (dockerhub, slim, amd64)",
+      "run_attempt": 1,
+      "run_id": 43922950450,
+      "started_at": "2026-11-16T17:55:06Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-11-16T17:58:20Z",
+      "conclusion": "success",
+      "created_at": "2026-11-16T17:55:04Z",
+      "head_sha": "19a63d11951e6d87e1a92ebbdcf855ce76dbd1be",
+      "id": 133496167076,
+      "labels": [
+        "ubuntu-24.04-arm"
+      ],
+      "name": "final smoke (ghcr, full, arm64)",
+      "run_attempt": 1,
+      "run_id": 43922950450,
+      "started_at": "2026-11-16T17:55:08Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-11-16T17:57:58Z",
+      "conclusion": "success",
+      "created_at": "2026-11-16T17:55:04Z",
+      "head_sha": "19a63d11951e6d87e1a92ebbdcf855ce76dbd1be",
+      "id": 133496167122,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "name": "final smoke (ghcr, slim, amd64)",
+      "run_attempt": 1,
+      "run_id": 43922950450,
+      "started_at": "2026-11-16T17:55:06Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-11-16T17:58:56Z",
+      "conclusion": "success",
+      "created_at": "2026-11-16T17:55:04Z",
+      "head_sha": "19a63d11951e6d87e1a92ebbdcf855ce76dbd1be",
+      "id": 133496167194,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "name": "final smoke (dockerhub, full, amd64)",
+      "run_attempt": 1,
+      "run_id": 43922950450,
+      "started_at": "2026-11-16T17:55:06Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-11-16T17:57:14Z",
+      "conclusion": "success",
+      "created_at": "2026-11-16T17:55:04Z",
+      "head_sha": "19a63d11951e6d87e1a92ebbdcf855ce76dbd1be",
+      "id": 133496167209,
+      "labels": [
+        "ubuntu-24.04-arm"
+      ],
+      "name": "final smoke (ghcr, slim, arm64)",
+      "run_attempt": 1,
+      "run_id": 43922950450,
+      "started_at": "2026-11-16T17:55:09Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-11-16T17:59:13Z",
+      "conclusion": "success",
+      "created_at": "2026-11-16T17:58:57Z",
+      "head_sha": "19a63d11951e6d87e1a92ebbdcf855ce76dbd1be",
+      "id": 133498523314,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "name": "update-dockerhub-description",
+      "run_attempt": 1,
+      "run_id": 43922950450,
+      "started_at": "2026-11-16T17:58:59Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-11-16T17:58:56Z",
+      "conclusion": "skipped",
+      "created_at": "2026-11-16T17:58:57Z",
+      "head_sha": "19a63d11951e6d87e1a92ebbdcf855ce76dbd1be",
+      "id": 133498526346,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "name": "Roll back mutable aliases after failed final smoke",
+      "run_attempt": 1,
+      "run_id": 43922950450,
+      "started_at": "2026-11-16T17:58:57Z",
+      "status": "completed"
+    }
+  ]
+}

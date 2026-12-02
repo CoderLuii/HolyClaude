@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 import test from 'node:test';
 
 const workflow = readFileSync('.github/workflows/docker-publish.yml', 'utf8');
@@ -83,31 +83,6 @@ function runWorkflowVersionParser(command, output) {
     encoding: 'utf8',
     env: { ...process.env, VERSION_COMMAND: command, VERSION_OUTPUT: output },
   });
-}
-
-function cloudcliSection(dockerfile) {
-  const start = dockerfile.indexOf('ARG CLOUDCLI_VERSION=');
-  const end = dockerfile.indexOf('# ---------- Store variant', start);
-  assert.ok(start >= 0 && end > start, 'CloudCLI Dockerfile section must exist');
-  return dockerfile.slice(start, end);
-}
-
-function runCloudcliGuardNormalization(baseline, current) {
-  const commandMarker = '          python3 - "${RUNNER_TEMP}/cloudcli-section.baseline"';
-  const commandStart = candidate.indexOf(commandMarker);
-  const start = candidate.indexOf('\n', commandStart) + 1;
-  const end = candidate.indexOf('\n          PY', start);
-  assert.ok(commandStart >= 0 && start > commandStart && end > start, 'CloudCLI guard normalizer must exist');
-  const script = candidate.slice(start, end).replace(/^ {10}/gm, '');
-  const root = mkdtempSync(join(tmpdir(), 'holyclaude-cloudcli-guard-'));
-  const baselinePath = join(root, 'baseline');
-  const currentPath = join(root, 'current');
-  writeFileSync(baselinePath, baseline);
-  writeFileSync(currentPath, current);
-  const result = spawnSync(process.platform === 'win32' ? 'python' : 'python3', ['-', baselinePath, currentPath], { input: script, encoding: 'utf8' });
-  const normalized = readFileSync(baselinePath, 'utf8').replaceAll('\r\n', '\n');
-  rmSync(root, { recursive: true, force: true });
-  return { result, normalized };
 }
 
 test('candidate matrix has exactly the four native full and slim targets', () => {
@@ -205,55 +180,42 @@ test('published cross-registry readback rejects changed config or ordered layers
   }
 });
 
-test('CloudCLI retained artifact gate blocks any extension of its builder or overlay inputs', () => {
+test('CloudCLI verifies the official install and guards the historical source artifacts', () => {
   assert.match(candidate, /Require retained CloudCLI artifact and overlay inputs to remain unchanged/);
   assert.match(candidate, /git diff --quiet "\$\{baseline\}" --[\s\S]+vendor\/artifacts\/cloudcli-ai-cloudcli-1\.37\.3-holyclaude-account-management\.tgz/);
-  assert.match(candidate, /expected exactly one reviewed \{name\} delta/);
-  assert.match(candidate, /cmp "\$\{RUNNER_TEMP\}\/cloudcli-section\.baseline" "\$\{RUNNER_TEMP\}\/cloudcli-section\.current"/);
   assert.match(candidate, /artifact_sha256=.*sha256sum vendor\/artifacts\/cloudcli-ai-cloudcli/);
-  assert.doesNotMatch(candidate, /Verify CloudCLI artifact reproducibility/);
+  assert.match(candidate, /node scripts\/verify-cloudcli-official-inputs\.mjs/);
+  assert.doesNotMatch(candidate, /cloudcli-section\.baseline|Verify CloudCLI artifact reproducibility/);
 });
 
-test('CloudCLI retained section allows only the three exact reviewed release deltas', () => {
-  const baselineDockerfile = spawnSync(
-    'git',
-    ['show', '20e9e10681aec9b091bb54da8755f8a1c59f69bb:Dockerfile'],
-    { encoding: 'utf8' },
-  );
-  assert.equal(baselineDockerfile.status, 0, baselineDockerfile.stderr);
-  const baseline = cloudcliSection(baselineDockerfile.stdout);
-  const current = cloudcliSection(readFileSync('Dockerfile', 'utf8'));
-  const accepted = runCloudcliGuardNormalization(baseline, current);
-  assert.equal(accepted.result.status, 0, accepted.result.stderr);
-  assert.equal(accepted.normalized, current.replaceAll('\r\n', '\n'));
-
-  for (const [label, changed] of [
-    ['stale CloudCLI Playwright version', current.replace("version !== '1.64.1'", "version !== '1.64.0'")],
-    ['wrong CloudCLI Playwright version', current.replace("version !== '1.64.1'", "version !== '1.64.2'")],
-    [
-      'wrong CloudCLI Playwright resolution path',
-      current.replace(
-        "packagePath !== '/usr/local/lib/node_modules/playwright/package.json'",
-        "packagePath !== '/usr/local/lib/node_modules/@cloudcli-ai/cloudcli/node_modules/playwright/package.json'",
-      ),
-    ],
-  ]) {
-    assert.notEqual(changed, current, `${label} mutation must change the fixture`);
-    const rejectedReviewedDelta = runCloudcliGuardNormalization(baseline, changed);
-    assert.notEqual(rejectedReviewedDelta.result.status, 0, `${label} must fail normalization`);
+test('CloudCLI candidate guard rejects drift in the install version, tarball integrity, and lock digests', () => {
+  const root = mkdtempSync(join(tmpdir(), 'holyclaude-cloudcli-guard-'));
+  const verifier = resolve('scripts/verify-cloudcli-official-inputs.mjs');
+  const dockerfile = readFileSync('Dockerfile', 'utf8');
+  const version = /^ARG CLOUDCLI_VERSION=([^\r\n]+)$/m.exec(dockerfile)?.[1];
+  const lockRoot = `vendor/locks/cloudcli-${version}`;
+  const lock = JSON.parse(readFileSync(join(lockRoot, 'package-lock.json'), 'utf8'));
+  const integrity = lock.packages['node_modules/@cloudcli-ai/cloudcli'].integrity;
+  try {
+    cpSync(lockRoot, join(root, lockRoot), { recursive: true });
+    const verify = (source) => {
+      writeFileSync(join(root, 'Dockerfile'), source);
+      return spawnSync(process.execPath, [verifier], { cwd: root, encoding: 'utf8' });
+    };
+    const accepted = verify(dockerfile);
+    assert.equal(accepted.status, 0, accepted.stderr);
+    for (const [label, changed] of [
+      ['version', dockerfile.replace(`ARG CLOUDCLI_VERSION=${version}`, 'ARG CLOUDCLI_VERSION=0.0.0')],
+      ['tarball integrity', dockerfile.replace(integrity, 'sha512-invalid')],
+      ['lock checksum', dockerfile.replace(/[a-f0-9]{64}  package-lock\.json/, `${'0'.repeat(64)}  package-lock.json`)],
+      ['manifest checksum', dockerfile.replace(/[a-f0-9]{64}  package\.json/, `${'0'.repeat(64)}  package.json`)],
+    ]) {
+      assert.notEqual(changed, dockerfile, `${label} mutation must change the fixture`);
+      assert.notEqual(verify(changed).status, 0, `${label} drift must fail verification`);
+    }
+  } finally {
+    rmSync(root, { recursive: true, force: true });
   }
-
-  const changed = current.replace(
-    'ARG CLOUDCLI_VERSION=1.37.3',
-    'ARG CLOUDCLI_VERSION=1.37.4',
-  );
-  const rejected = runCloudcliGuardNormalization(baseline, changed);
-  assert.equal(rejected.result.status, 0, rejected.result.stderr);
-  assert.notEqual(
-    rejected.normalized,
-    changed.replaceAll('\r\n', '\n'),
-    'the workflow cmp must reject every other section change',
-  );
 });
 
 test('candidate runtime contract probes versions, architecture, variants, browser, plugins, and entrypoints', () => {

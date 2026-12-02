@@ -8,16 +8,16 @@ const ledger = JSON.parse(readFileSync('security/advisory-reviews.json', 'utf8')
 const immutableInputs = readFileSync('security/immutable-inputs.yml', 'utf8');
 
 const versions = {
-  amd64: '156.0.8078.79-1~deb12u1',
-  arm64: '156.0.8078.79-1~deb12u1',
+  amd64: '156.0.8078.114-1~deb12u1',
+  arm64: '156.0.8078.114-1~deb12u1',
 };
 const packageBindings = [
-  ['CHROMIUM_PACKAGE_SHA256_AMD64', 'amd64-chromium-package-sha256', '8f1f898bd42225ffb0dd2ca0234505ab9e9a2fc1493f996a091afe32218d8996'],
-  ['CHROMIUM_PACKAGE_SHA256_ARM64', 'arm64-chromium-package-sha256', 'ef74b82730d487ef3b3232e6e5c20793ddc7174e3e9d240b58032584c2749adf'],
-  ['CHROMIUM_COMMON_PACKAGE_SHA256_AMD64', 'amd64-chromium-common-package-sha256', '22f8b358b96ee1afca2cefa496b303f29381cea846a3791b23128dee154e3b6b'],
-  ['CHROMIUM_COMMON_PACKAGE_SHA256_ARM64', 'arm64-chromium-common-package-sha256', '853af7690a8ea35a73911c7bf816fe032888099ebb3d6c9ba98e2b94668fa44f'],
-  ['CHROMIUM_SANDBOX_PACKAGE_SHA256_AMD64', 'amd64-chromium-sandbox-package-sha256', '5a8e3b720c9b6867e9747e697556ba4d58eac21d7755a1fd335b2517ce901d00'],
-  ['CHROMIUM_SANDBOX_PACKAGE_SHA256_ARM64', 'arm64-chromium-sandbox-package-sha256', '0bed7fc607e3fdd94963916502f91324eac161566b4379621e04df27d204ae1a'],
+  ['CHROMIUM_PACKAGE_SHA256_AMD64', 'amd64-chromium-package-sha256', '0a8cda4db34125e8cd0cb710c3379538bb94f06eb5cc440d921860bcdc2273e7'],
+  ['CHROMIUM_PACKAGE_SHA256_ARM64', 'arm64-chromium-package-sha256', '8f0d7ee17b7f21cc6a95d90a98fdc1a597728d354546eaaa5fc4d7b3c97f5dbc'],
+  ['CHROMIUM_COMMON_PACKAGE_SHA256_AMD64', 'amd64-chromium-common-package-sha256', 'fe9713b01e8336384848ca9ff4c073d9a36113c71ebf6e1f1e54e8d294b675ae'],
+  ['CHROMIUM_COMMON_PACKAGE_SHA256_ARM64', 'arm64-chromium-common-package-sha256', 'a8e87bd1c04b739f1ae9a17eda1b8a0f1c67a793b020bb742d33b474cb37f501'],
+  ['CHROMIUM_SANDBOX_PACKAGE_SHA256_AMD64', 'amd64-chromium-sandbox-package-sha256', '95cf0fa4de92426ea4d6aa2b84f84696ef989b853129242c966bab4f3b2264ad'],
+  ['CHROMIUM_SANDBOX_PACKAGE_SHA256_ARM64', 'arm64-chromium-sandbox-package-sha256', 'f7cd61ac0a94aec31083cb9085bca827fbe57988649aa094801c6531577c55d1'],
 ];
 const chromiumPackageNames = new Set(['chromium', 'chromium-common', 'chromium-sandbox']);
 const retiredChromiumVersions = new Set([

@@ -42,11 +42,11 @@ That's it. Open your browser, sign in, start building.
 
 ## What's Inside
 
-🤖 **8 AI CLIs** — Claude Code 2.1.325, Gemini CLI 0.68.0, OpenAI Codex 0.169.0, Cursor `2026.09.15-d2fe57e`, TaskMaster AI 0.43.1, Junie 4011.1, OpenCode 1.19.5, Pi Coding Agent 0.85.1
+🤖 **8 AI CLIs** — Claude Code 2.1.334, Gemini CLI 0.71.1, OpenAI Codex 0.172.0, Cursor `2026.12.01-2cce722`, TaskMaster AI 0.43.1, Junie 4269.1, OpenCode 1.19.6, Pi Coding Agent 1.7.0
 
 🌐 **CloudCLI Web UI** — Access your AI coding agents from your Docker host at `127.0.0.1:3001`
 
-🖥️ **Headless Browser** — Debian Chromium 156.0.8078 + Xvfb + Node Playwright 1.64.1 + Python Playwright 1.64.1, pinned at build time for screenshots, testing, and automation
+🖥️ **Headless Browser** — Debian Chromium 156.0.8078 + Xvfb + Node Playwright 1.65.1 + Python Playwright 1.65.2, pinned at build time for screenshots, testing, and automation
 
 📊 **Lighthouse** — Full image only
 

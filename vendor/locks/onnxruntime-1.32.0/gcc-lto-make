@@ -1,0 +1,9 @@
+#!/bin/sh
+# GCC 12 retains CMake's -flto=auto alongside any numeric override. Only bound
+# the generated LTO makefile; other calls retain GNU make's original arguments.
+if [ "$#" -eq 4 ] && [ "$1" = -f ] && [ "$4" = all ]; then
+    case "$2:$3" in
+        */cc*.mk:-j[0-9]*) set -- -f "$2" "-j${ORT_BUILD_JOBS:-2}" all ;;
+    esac
+fi
+exec /usr/bin/make "$@"

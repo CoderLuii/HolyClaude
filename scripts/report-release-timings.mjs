@@ -27,13 +27,10 @@ export function summarizeRun(run, jobs) {
   if (!numeric(run.id) || !numeric(run.run_attempt) || !/^[a-f0-9]{40}$/.test(run.head_sha ?? '') || run.path !== workflow) fail('invalid workflow run identity');
   if (run.status !== 'completed' || !run.conclusion) fail('run is incomplete');
   if (!Array.isArray(jobs) || !jobs.length) fail('missing jobs');
-  const ids = new Set(); const names = new Set();
+  const ids = new Set();
   const rows = jobs.map(job => {
     if (!numeric(job.id) || ids.has(job.id) || String(job.run_id) !== String(run.id) || job.head_sha !== run.head_sha || !numeric(job.run_attempt) || job.run_attempt > run.run_attempt) fail('invalid job identity/source/attempt');
     ids.add(job.id);
-    const identity = `${job.run_attempt}:${job.name}`;
-    if (names.has(identity)) fail('duplicate job name within attempt');
-    names.add(identity);
     if (job.status !== 'completed' || !job.conclusion) fail('job is incomplete');
     const match = /^(candidate|qualify) \((full|slim), (amd64|arm64)\)$/.exec(job.name);
     const active = job.conclusion !== 'skipped';
@@ -51,7 +48,8 @@ export function summarizeRun(run, jobs) {
     return { jobId: job.id, name: job.name, attempt: Number(job.run_attempt), conclusion: job.conclusion, startedAt: job.started_at, completedAt: job.completed_at, runnerSeconds: seconds, kind: match?.[1] === 'candidate' ? 'build' : match?.[1] === 'qualify' ? 'qualification' : 'other', target: match ? `${match[2]}-${match[3]}` : null, architecture, labels: job.labels ?? [], incompletePhases, buildSeconds: active ? phase(job, 'Build and push candidate') : null, qualificationSeconds: !active ? null : match?.[1] === 'qualify' ? seconds : verify ? duration(verify.started_at, job.completed_at) : null, qualificationBasis: match?.[1] === 'qualify' ? 'separate job including setup' : verify ? 'combined-job tail' : null, smokeSeconds: active ? phase(job, 'Run complete candidate smoke matrix') : null, securitySeconds: active ? phase(job, 'Generate digest-bound security evidence') : null };
   });
   if (Math.max(...rows.map(row => row.attempt)) !== Number(run.run_attempt)) fail('latest run attempt has no jobs');
-  const canonical = canonicalizeRetainedJobs(jobs);
+  // GitHub reports skipped matrix entries with repeated, unexpanded names.
+  const canonical = canonicalizeRetainedJobs(jobs.filter(job => job.conclusion !== 'skipped'));
   const carriedJobs = canonical.carriedJobs.map(job => ({ ...job, canonicalJobId: job.originalJobId }));
   for (const row of rows) {
     const carried = carriedJobs.find(job => job.jobId === row.jobId);
@@ -63,9 +61,10 @@ export function summarizeRun(run, jobs) {
     return { attempt, carriedJobs: carriedJobs.filter(job => job.attempt === attempt).length, buildJobs: subset.filter(row => row.kind === 'build').length, qualificationJobs: subset.filter(row => row.kind === 'qualification').length, aggregateRunnerSeconds: subset.reduce((sum, row) => sum + row.runnerSeconds, 0), elapsedSeconds: subset.length ? (Math.max(...subset.map(row => time(row.completedAt))) - Math.min(...subset.map(row => time(row.startedAt)))) / 1000 : 0 };
   });
   const retainedBuilds = [];
-  for (const target of new Set(rows.filter(row => row.target).map(row => row.target))) {
-    const builds = rows.filter(row => row.target === target && row.kind === 'build' && !row.carried).sort((a, b) => b.attempt - a.attempt);
-    const qualifiers = rows.filter(row => row.target === target && row.kind === 'qualification' && !row.carried).sort((a, b) => b.attempt - a.attempt);
+  const executions = rows.filter(row => row.target && row.conclusion !== 'skipped' && !row.carried);
+  for (const target of new Set(executions.map(row => row.target))) {
+    const builds = executions.filter(row => row.target === target && row.kind === 'build').sort((a, b) => b.attempt - a.attempt);
+    const qualifiers = executions.filter(row => row.target === target && row.kind === 'qualification').sort((a, b) => b.attempt - a.attempt);
     const build = builds[0]; const qualifier = qualifiers[0];
     if (build?.conclusion === 'success' && qualifier && build.attempt < qualifier.attempt && time(build.completedAt) <= time(qualifier.startedAt)) retainedBuilds.push({ target, jobId: build.jobId, buildAttempt: build.attempt, qualificationJobId: qualifier.jobId, qualificationAttempt: qualifier.attempt, basis: 'job scheduling evidence; artifact reuse requires separate digest evidence' });
   }

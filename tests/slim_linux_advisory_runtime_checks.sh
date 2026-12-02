@@ -40,7 +40,7 @@ require_package bsdutils '1:2.38.1-5+deb12u3' "$architecture"
 for package in libblkid1 libfdisk1 libmount1 libsmartcols1 libuuid1 mount util-linux util-linux-extra; do
   require_package "$package" '2.38.1-5+deb12u3' "$architecture"
 done
-require_package zlib1g '1:1.2.13.dfsg-1' "$architecture"
+bash "$(dirname "${BASH_SOURCE[0]}")/bookworm_zlib_package_check.sh" zlib1g "$architecture"
 for package in bind9-dnsutils bind9-host bind9-libs; do
   require_package "$package" '1:9.18.49-1~deb12u3' "$architecture"
 done

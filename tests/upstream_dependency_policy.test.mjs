@@ -9,7 +9,7 @@ import test from 'node:test';
 const evaluator = 'scripts/evaluate-upstream-dependency-report.mjs';
 const sourceLabels = {
   'org.opencontainers.image.revision': 'fixture-sha',
-  'org.opencontainers.image.version': 'v1.7.0',
+  'org.opencontainers.image.version': 'v1.7.1',
 };
 const layerId = `sha256:${'4'.repeat(64)}`;
 const configText = JSON.stringify({
@@ -115,7 +115,7 @@ function fixture() {
       ignoredMatches: [],
       source: { type: 'sbom-file', target: 'fixture' },
       distro: { name: 'debian', version: '12.15' },
-      descriptor: { name: 'grype', version: '0.121.1', configuration: {} },
+      descriptor: { name: 'grype', version: '0.122.1', configuration: {} },
     },
     sbom: {
       bomFormat: 'CycloneDX',
@@ -124,7 +124,7 @@ function fixture() {
         component: { 'bom-ref': '5b7642aa89f8ce21', type: 'container', name: 'coderluii/holyclaude', version: 'fixture-image' },
         properties: [
           { name: 'syft:image:labels:org.opencontainers.image.revision', value: 'fixture-sha' },
-          { name: 'syft:image:labels:org.opencontainers.image.version', value: 'v1.7.0' },
+          { name: 'syft:image:labels:org.opencontainers.image.version', value: 'v1.7.1' },
         ],
       },
       components: [fixtureComponent],
@@ -147,7 +147,7 @@ function fixture() {
           imageSize: 123,
         },
       },
-      descriptor: { name: 'syft', version: '1.56.0', configuration: {} },
+      descriptor: { name: 'syft', version: '1.57.2', configuration: {} },
     },
     database: {
       schemaVersion: 'v6.1.10',
@@ -246,7 +246,7 @@ function useCycloneDxImageProjection(data) {
 }
 
 function runFixture(mutate = () => {}, {
-  preflight = false, release = 'v1.7.0', variant = 'full', arch = 'amd64', syncSyft = true,
+  preflight = false, release = 'v1.7.1', variant = 'full', arch = 'amd64', syncSyft = true,
 } = {}) {
   const root = mkdtempSync(join(tmpdir(), 'holyclaude-upstream-policy-'));
   const output = join(root, 'output');
@@ -297,7 +297,7 @@ function rerunRelocated(run, sourceTarget) {
   }
   return spawnSync(process.execPath, [
     evaluator,
-    '--policy', join(relocated, 'policy.json'), '--release', 'v1.7.0',
+    '--policy', join(relocated, 'policy.json'), '--release', 'v1.7.1',
     '--report', join(relocated, 'report.json'), '--sbom', join(relocated, 'sbom.json'),
     '--syft-json', join(relocated, 'syft.json'), '--image-ref', imageRef,
     '--expected-source-target', sourceTarget,
@@ -312,14 +312,12 @@ function cleanup(t, root) {
 }
 
 function usePythonPlaywrightNode(data) {
-  const path = '/usr/local/lib/python3.14/site-packages/playwright/driver/node';
-  const purl = 'pkg:generic/node@24.22.1';
-  const digest = 'b'.repeat(64);
-  data.report.matches[0] = match({ artifactId: `${purl}?package-id=playwright`, purl, name: 'node', version: '24.22.1', type: 'binary', path });
-  data.sbom.components[0] = component({ id: data.report.matches[0].artifact.id, purl, name: 'node', version: '24.22.1', type: 'binary', path });
+  const path = '/usr/local/lib/python3.15/site-packages/playwright/driver/node';
+  const purl = 'pkg:generic/node@26.13.1';
+  const digest = 'd931c649850ffa7155b8ceffb400dc916ef325866e509cc52ae36e33e8fbb9a9';
+  data.report.matches[0] = match({ artifactId: `${purl}?package-id=playwright`, purl, name: 'node', version: '26.13.1', type: 'binary', path });
+  data.sbom.components[0] = component({ id: data.report.matches[0].artifact.id, purl, name: 'node', version: '26.13.1', type: 'binary', path });
   data.syft.files = [{ location: { path, layerID: layerId }, digests: [{ algorithm: 'sha256', value: digest }] }];
-  data.immutableInputs = data.immutableInputs.replace(/^    (?:driver-node-version|(?:amd64|arm64)-driver-node-sha256): .*\n/gm, '')
-    .replace('  - name: Python Playwright\n', `  - name: Python Playwright\n    driver-node-version: 24.22.1\n    amd64-driver-node-sha256: ${digest}\n    arm64-driver-node-sha256: ${digest}\n`);
 }
 
 test('accepts fixable Critical and High upstream findings without calling them fixed', (t) => {
@@ -370,7 +368,7 @@ test('accepts the exact Grype image projection emitted from a Syft CycloneDX SBO
   const run = runFixture((data) => {
     useCycloneDxImageProjection(data);
     data.syft.source.metadata.labels = {
-      'org.opencontainers.image.version': 'v1.7.0',
+      'org.opencontainers.image.version': 'v1.7.1',
       'org.opencontainers.image.revision': 'fixture-sha',
     };
   });
@@ -405,13 +403,13 @@ test('rejects a scanner location subset that hides a project-controlled SBOM loc
 test('accepts an exact retained modified third-party dependency and labels it honestly', (t) => {
   const run = runFixture(({ report, sbom }) => {
     report.matches = [match({
-      id: 'CVE-2099-2001', severity: 'High', artifactId: 'pkg:npm/nanoid@3.3.19?package-id=cloudcli',
-      purl: 'pkg:npm/nanoid@3.3.19', name: 'nanoid', version: '3.3.19',
-      path: '/usr/local/lib/node_modules/@cloudcli-ai/cloudcli/node_modules/nanoid/package.json',
+      id: 'CVE-2099-2001', severity: 'High', artifactId: 'pkg:golang/github.com/evanw/esbuild@v0.25.12?package-id=esbuild',
+      purl: 'pkg:golang/github.com/evanw/esbuild@v0.25.12', name: 'github.com/evanw/esbuild', type: 'go-module', version: 'v0.25.12',
+      path: '/home/claude/.claude-code-ui/plugins/web-terminal/node_modules/esbuild/bin/esbuild',
     })];
     sbom.components = [component({
       id: report.matches[0].artifact.id, purl: report.matches[0].artifact.purl,
-      name: 'nanoid', version: '3.3.19', path: report.matches[0].artifact.locations[0].path,
+      name: 'github.com/evanw/esbuild', type: 'go-module', version: 'v0.25.12', path: report.matches[0].artifact.locations[0].path,
     })];
   });
   cleanup(t, run.root);
@@ -420,7 +418,7 @@ test('accepts an exact retained modified third-party dependency and labels it ho
   assert.match(run.evidence.findings[0].dependencyOrigin, /^retained_modified_third_party:/);
 });
 
-test('classifies upgraded Vercel, EAS, and Netlify dependencies as official npm inputs', (t) => {
+test('classifies stock npm, EAS, and Netlify dependencies as official npm inputs', (t) => {
   const policy = JSON.parse(readFileSync('security/upstream-dependency-policy.json', 'utf8'));
   const retainedLocations = policy.retainedModifiedInputs.flatMap((input) => input.locationPrefixes);
   const retainedAnchors = policy.retainedModifiedInputs.flatMap((input) => input.inventoryAnchors);
@@ -429,19 +427,29 @@ test('classifies upgraded Vercel, EAS, and Netlify dependencies as official npm 
   assert.equal(retainedLocations.some((path) => path.includes('/netlify-cli/')), false);
   assert.equal(retainedAnchors.some((name) => name.toLowerCase().includes('vercel')), false);
   for (const name of ['node-tar npm package', 'Netlify sharp nested package', 'Full-image nanoid nested package', 'EAS CLI Joi security package']) {
-    assert.ok(retainedAnchors.includes(name), `historical retained baseline should preserve ${name}`);
+    assert.equal(retainedAnchors.includes(name), false);
+    assert.ok(policy.retainedBaselineOnlyInventoryAnchors.includes(name), `historical retained baseline should preserve ${name}`);
   }
 
-  const run = runFixture(({ report, sbom }) => {
-    const purl = 'pkg:npm/tar@7.5.7';
-    const path = '/usr/local/lib/node_modules/vercel/node_modules/tar/package.json';
-    report.matches[0] = match({ artifactId: `${purl}?package-id=vercel`, purl, name: 'tar', version: '7.5.7', path });
-    sbom.components[0] = component({ id: report.matches[0].artifact.id, purl, name: 'tar', version: '7.5.7', path });
-  });
-  cleanup(t, run.root);
-  assert.equal(run.result.status, 0, run.result.stderr);
-  assert.equal(run.evidence.findings[0].provenanceClass, 'official_third_party');
-  assert.equal(run.evidence.findings[0].dependencyOrigin, 'npm registry packages');
+  for (const [owner, name, version] of [
+    ['npm', 'tar', '7.5.22'],
+    ['eas-cli', 'tar', '7.5.22'],
+    ['eas-cli', 'nanoid', '3.3.20'],
+    ['eas-cli', 'joi', '17.13.9'],
+    ['netlify-cli', 'sharp', '0.35.6'],
+  ]) {
+    const purl = `pkg:npm/${name}@${version}`;
+    const id = `${purl}?package-id=${owner}`;
+    const path = `/usr/local/lib/node_modules/${owner}/node_modules/${name}/package.json`;
+    const run = runFixture(({ report, sbom }) => {
+      report.matches[0] = match({ artifactId: id, purl, name, version, path });
+      sbom.components[0] = component({ id, purl, name, version, path });
+    });
+    cleanup(t, run.root);
+    assert.equal(run.result.status, 0, run.result.stderr);
+    assert.equal(run.evidence.findings[0].provenanceClass, 'official_third_party');
+    assert.equal(run.evidence.findings[0].dependencyOrigin, 'npm registry packages');
+  }
 });
 
 test('classifies Prisma mysql2 from the official package tree as an official npm input', (t) => {
@@ -476,22 +484,22 @@ test('accepts the exact official Python Playwright bundled Node path as unresolv
 for (const [label, mutate] of [
   ['protected file evidence', (data) => {
     data.syft.files = [{
-      location: { path: '/usr/local/lib/python3.14/site-packages/playwright/driver/node', layerID: layerId },
+      location: { path: '/usr/local/lib/python3.15/site-packages/playwright/driver/node', layerID: layerId },
       digests: [{ algorithm: 'sha256', value: '0'.repeat(64) }],
     }];
   }],
   ['Python package name', (data) => {
     data.sbom.components.push(component({
-      id: 'pkg:pypi/renamed-playwright@1.64.1?package-id=playwright',
-      purl: 'pkg:pypi/renamed-playwright@1.64.1', name: 'Playwright', version: '1.64.1', type: 'python',
-      path: '/usr/local/lib/python3.14/site-packages/playwright-1.64.1.dist-info/METADATA',
+      id: 'pkg:pypi/renamed-playwright@1.65.2?package-id=playwright',
+      purl: 'pkg:pypi/renamed-playwright@1.65.2', name: 'Playwright', version: '1.65.2', type: 'python',
+      path: '/usr/local/lib/python3.15/site-packages/playwright-1.65.2.dist-info/METADATA',
     }));
   }],
   ['canonical Python package PURL', (data) => {
     data.sbom.components.push(component({
-      id: 'pkg:pypi/playwright@1.64.1?package-id=playwright',
-      purl: 'pkg:pypi/playwright@1.64.1', name: 'renamed-playwright', version: '1.64.1', type: 'python',
-      path: '/usr/local/lib/python3.14/site-packages/playwright-1.64.1.dist-info/METADATA',
+      id: 'pkg:pypi/playwright@1.65.2?package-id=playwright',
+      purl: 'pkg:pypi/playwright@1.65.2', name: 'renamed-playwright', version: '1.65.2', type: 'python',
+      path: '/usr/local/lib/python3.15/site-packages/playwright-1.65.2.dist-info/METADATA',
     }));
   }],
 ]) {
@@ -506,8 +514,8 @@ for (const [label, mutate] of [
 test('accepts npm Playwright without a Python Playwright driver', (t) => {
   const run = runFixture(({ sbom }) => {
     sbom.components.push(component({
-      id: 'pkg:npm/playwright@1.64.1?package-id=playwright',
-      purl: 'pkg:npm/playwright@1.64.1', name: 'playwright', version: '1.64.1',
+      id: 'pkg:npm/playwright@1.65.2?package-id=playwright',
+      purl: 'pkg:npm/playwright@1.65.2', name: 'playwright', version: '1.65.2',
       path: '/usr/local/lib/node_modules/playwright/package.json',
     }));
   });
@@ -527,19 +535,19 @@ for (const [label, mutate] of [
     data.sbom.components[0].properties.find((property) => property.name === 'syft:package:type').value = 'go-module';
   }],
   ['wrong artifact PURL', (data) => {
-    data.report.matches[0].artifact.purl = 'pkg:generic/unbound@24.22.1';
-    data.sbom.components[0].purl = 'pkg:generic/unbound@24.22.1';
+    data.report.matches[0].artifact.purl = 'pkg:generic/unbound@26.13.1';
+    data.sbom.components[0].purl = 'pkg:generic/unbound@26.13.1';
   }],
   ['wrong artifact version', (data) => {
-    data.report.matches[0].artifact.version = '24.22.2';
-    data.sbom.components[0].version = '24.22.2';
+    data.report.matches[0].artifact.version = '26.13.2';
+    data.sbom.components[0].version = '26.13.2';
   }],
   ['wrong binary hash', (data) => { data.syft.files[0].digests[0].value = 'c'.repeat(64); }],
   ['wrong layer', (data) => { data.syft.files[0].location.layerID = `sha256:${'c'.repeat(64)}`; }],
   ['missing file evidence', (data) => { data.syft.files = []; }],
   ['duplicate file evidence', (data) => { data.syft.files.push(structuredClone(data.syft.files[0])); }],
-  ['missing inventory version', (data) => { data.immutableInputs = data.immutableInputs.replace('    driver-node-version: 24.22.1\n', ''); }],
-  ['wrong inventory version', (data) => { data.immutableInputs = data.immutableInputs.replace('    driver-node-version: 24.22.1\n', '    driver-node-version: 24.22.2\n'); }],
+  ['missing inventory version', (data) => { data.immutableInputs = data.immutableInputs.replace('    driver-node-version: 26.13.1\n', ''); }],
+  ['wrong inventory version', (data) => { data.immutableInputs = data.immutableInputs.replace('    driver-node-version: 26.13.1\n', '    driver-node-version: 26.13.2\n'); }],
   ['missing wheel hash', (data) => { data.immutableInputs = data.immutableInputs.replace(/^    amd64-wheel-sha256: .*\n/m, ''); }],
 ]) {
   test(`rejects Python Playwright bundled Node with ${label}`, (t) => {
@@ -557,7 +565,7 @@ test('rejects another package catalog artifact at the protected Python Playwrigh
       id: 'pkg:npm/unbound@1.0.0?package-id=duplicate',
       purl: 'pkg:npm/unbound@1.0.0',
       name: 'unbound',
-      path: '/usr/local/lib/python3.14/site-packages/playwright/driver/node',
+      path: '/usr/local/lib/python3.15/site-packages/playwright/driver/node',
     }));
   });
   cleanup(t, run.root);
@@ -566,16 +574,16 @@ test('rejects another package catalog artifact at the protected Python Playwrigh
 });
 
 for (const path of [
-  '/usr/local/lib/python3.14/site-packages/playwright/driver/node.backup',
-  '/usr/local/lib/python3.14/site-packages/playwright/driver/node/unbound',
-  '/usr/local/lib/python3.14/site-packages/another-package/driver/node',
-  '/usr/local/lib/python3.15/site-packages/playwright/driver/node',
+  '/usr/local/lib/python3.15/site-packages/playwright/driver/node.backup',
+  '/usr/local/lib/python3.15/site-packages/playwright/driver/node/unbound',
+  '/usr/local/lib/python3.15/site-packages/another-package/driver/node',
+  '/usr/local/lib/python3.14/site-packages/playwright/driver/node',
 ]) {
   test(`rejects an unbound bundled Node location ${path}`, (t) => {
-    const purl = 'pkg:generic/node@24.22.1';
+    const purl = 'pkg:generic/node@26.13.1';
     const run = runFixture(({ report, sbom }) => {
-      report.matches[0] = match({ artifactId: `${purl}?package-id=unbound`, purl, name: 'node', version: '24.22.1', type: 'binary', path });
-      sbom.components[0] = component({ id: report.matches[0].artifact.id, purl, name: 'node', version: '24.22.1', type: 'binary', path });
+      report.matches[0] = match({ artifactId: `${purl}?package-id=unbound`, purl, name: 'node', version: '26.13.1', type: 'binary', path });
+      sbom.components[0] = component({ id: report.matches[0].artifact.id, purl, name: 'node', version: '26.13.1', type: 'binary', path });
     });
     cleanup(t, run.root);
     assert.notEqual(run.result.status, 0);
@@ -584,7 +592,7 @@ for (const path of [
 }
 
 test('rejects unrelated binaries at the official Python Playwright Node path', (t) => {
-  const path = '/usr/local/lib/python3.14/site-packages/playwright/driver/node';
+  const path = '/usr/local/lib/python3.15/site-packages/playwright/driver/node';
   const purl = 'pkg:generic/unbound@1.0.0';
   const run = runFixture(({ report, sbom }) => {
     report.matches[0] = match({ artifactId: `${purl}?package-id=unbound`, purl, name: 'unbound', type: 'binary', path });
@@ -605,49 +613,121 @@ test('rejects an official input with no location binding', (t) => {
   assert.match(run.result.stderr, /must bind at least one location/);
 });
 
-test('classifies the unchanged CloudCLI ip-address overlay as retained modified and keeps its historical hash', (t) => {
+test('classifies the official CloudCLI graph while preserving historical overlay evidence', (t) => {
   const policy = JSON.parse(readFileSync('security/upstream-dependency-policy.json', 'utf8'));
   const baseline = JSON.parse(readFileSync(policy.retainedBaselineEvidence, 'utf8'));
   const anchor = 'CloudCLI ip-address nested package';
   const activeAnchors = policy.retainedModifiedInputs.flatMap((input) => input.inventoryAnchors);
   const retainedLocations = policy.retainedModifiedInputs.flatMap((input) => input.locationPrefixes);
-  assert.equal(policy.retainedBaselineOnlyInventoryAnchors.includes(anchor), false);
-  assert.equal(activeAnchors.includes(anchor), true);
-  assert.equal(retainedLocations.some((path) => path.endsWith('/cloudcli/node_modules/ip-address/')), true);
+  assert.equal(policy.retainedBaselineOnlyInventoryAnchors.includes(anchor), true);
+  assert.equal(activeAnchors.includes(anchor), false);
+  assert.equal(retainedLocations.some((path) => path.endsWith('/cloudcli/node_modules/ip-address/')), false);
   assert.equal(baseline.immutableRecordSha256[anchor], 'ecb1c533ad33c1bfdd8cd1bbe5d79ef66a1ae750c2ce5dbbfcc2f3b7e226b7ac');
 
   const purl = 'pkg:npm/ip-address@10.7.2';
-  const path = '/usr/local/lib/node_modules/@cloudcli-ai/cloudcli/node_modules/ip-address/package.json';
+  const path = '/opt/holyclaude/cloudcli/node_modules/ip-address/package.json';
   const run = runFixture(({ report, sbom }) => {
     report.matches[0] = match({ artifactId: `${purl}?package-id=cloudcli`, purl, name: 'ip-address', version: '10.7.2', path });
     sbom.components[0] = component({ id: report.matches[0].artifact.id, purl, name: 'ip-address', version: '10.7.2', path });
   });
   cleanup(t, run.root);
   assert.equal(run.result.status, 0, run.result.stderr);
-  assert.equal(run.evidence.findings[0].provenanceClass, 'retained_modified_third_party');
-  assert.match(run.evidence.findings[0].dependencyOrigin, /^retained_modified_third_party:/);
+  assert.equal(run.evidence.findings[0].provenanceClass, 'official_third_party');
+  assert.equal(run.evidence.findings[0].dependencyOrigin, 'official CloudCLI registry graph and native builds');
 });
 
-test('classifies the unchanged Pi Undici overlay as retained modified', (t) => {
+test('classifies stock Pi Undici as an official npm input', (t) => {
   const policy = JSON.parse(readFileSync('security/upstream-dependency-policy.json', 'utf8'));
   const baseline = JSON.parse(readFileSync(policy.retainedBaselineEvidence, 'utf8'));
   const anchor = 'Full-image undici 8 nested package';
   const activeAnchors = policy.retainedModifiedInputs.flatMap((input) => input.inventoryAnchors);
   const retainedLocations = policy.retainedModifiedInputs.flatMap((input) => input.locationPrefixes);
-  assert.equal(policy.retainedBaselineOnlyInventoryAnchors.includes(anchor), false);
-  assert.equal(activeAnchors.includes(anchor), true);
-  assert.equal(retainedLocations.some((path) => path.endsWith('/pi-coding-agent/node_modules/undici/')), true);
+  assert.equal(policy.retainedBaselineOnlyInventoryAnchors.includes(anchor), true);
+  assert.equal(activeAnchors.includes(anchor), false);
+  assert.equal(retainedLocations.some((path) => path.endsWith('/pi-coding-agent/node_modules/undici/')), false);
   assert.equal(baseline.immutableRecordSha256[anchor], '183e63ae4604dcd4171e1a15c113161cf395683f5347bc8fd5df0104ca1335d4');
-  const purl = 'pkg:npm/undici@8.10.2';
+  const purl = 'pkg:npm/undici@8.12.4';
   const path = '/usr/local/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/undici/package.json';
   const run = runFixture(({ report, sbom }) => {
-    report.matches[0] = match({ artifactId: `${purl}?package-id=pi`, purl, name: 'undici', version: '8.10.2', path });
-    sbom.components[0] = component({ id: report.matches[0].artifact.id, purl, name: 'undici', version: '8.10.2', path });
+    report.matches[0] = match({ artifactId: `${purl}?package-id=pi`, purl, name: 'undici', version: '8.12.4', path });
+    sbom.components[0] = component({ id: report.matches[0].artifact.id, purl, name: 'undici', version: '8.12.4', path });
   });
   cleanup(t, run.root);
   assert.equal(run.result.status, 0, run.result.stderr);
-  assert.equal(run.evidence.findings[0].provenanceClass, 'retained_modified_third_party');
-  assert.match(run.evidence.findings[0].dependencyOrigin, /^retained_modified_third_party:/);
+  assert.equal(run.evidence.findings[0].provenanceClass, 'official_third_party');
+  assert.equal(run.evidence.findings[0].dependencyOrigin, 'npm registry packages');
+});
+
+test('CloudCLI official graph origin excludes adjacent trees and owned service code', (t) => {
+  for (const path of ['/opt/holyclaude/cloudcli-backup/node_modules/example/package.json',
+    '/opt/holyclaude/service/holyclaude-example.mjs']) {
+    const run = runFixture(({ report, sbom }) => {
+      report.matches[0] = match({ path });
+      sbom.components[0] = component({ path });
+    });
+    cleanup(t, run.root);
+    assert.notEqual(run.result.status, 0, path);
+    assert.match(run.result.stderr, /project-controlled|matched 0 official input origins/);
+  }
+});
+
+test('the private CloudCLI runtime manifest remains project-controlled', (t) => {
+  const name = 'holyclaude-cloudcli-runtime';
+  const purl = 'pkg:npm/' + name + '@1.0.0';
+  const path = '/opt/holyclaude/cloudcli/package.json';
+  const run = runFixture(({ report, sbom }) => {
+    report.matches[0] = match({ name, purl, path });
+    sbom.components[0] = component({ name, purl, path });
+  });
+  cleanup(t, run.root);
+  assert.notEqual(run.result.status, 0);
+  assert.match(run.result.stderr, /project-controlled/);
+});
+
+test('official FFmpeg source build matches only cataloged binaries at the qualified version and paths', (t) => {
+  const codec = '/opt/ffmpeg/9.1/lib/libavcodec.so.63.24.100';
+  for (const [name, version, type, path, accepted] of [
+    ['ffmpeg', '9.1', 'binary', codec, true],
+    ['ffmpeg', '9.10', 'binary', codec, false],
+    ['ffmpeg', '9.1', 'binary', codec.replace('/9.1/', '/9.10/'), false],
+    ['ffmpeg', '9.1', 'binary', '/opt/ffmpeg/9.1/lib/unreviewed.so', false],
+    ['ffmpeg', '9.1', 'deb', codec, false],
+    ['unreviewed', '9.1', 'binary', codec, false],
+  ]) {
+    const purl = `pkg:generic/${name}@${version}`;
+    const identity = { name, version, type, path, purl };
+    const id = purl + '?package-id=fixture';
+    const run = runFixture(({ report, sbom }) => {
+      report.matches[0] = match({ ...identity, artifactId: id });
+      sbom.components[0] = component({ ...identity, id });
+    });
+    cleanup(t, run.root);
+    if (accepted) {
+      assert.equal(run.result.status, 0, run.result.stderr);
+      assert.equal(run.evidence.findings[0].dependencyOrigin, 'official FFmpeg 9.1 source build');
+      assert.equal(run.evidence.findings[0].provenanceClass, 'official_third_party');
+    } else {
+      assert.notEqual(run.result.status, 0, JSON.stringify(identity));
+      assert.match(run.result.stderr, /matched 0 official input origins/);
+    }
+  }
+});
+
+test('rebuilt esbuild uses the exact official Go standard library without accepting other versions or paths', (t) => {
+  for (const [version, path, accepted] of [
+    ['1.27.4', '/home/claude/.claude-code-ui/plugins/web-terminal/node_modules/esbuild/bin/esbuild', true],
+    ['1.27.40', '/home/claude/.claude-code-ui/plugins/web-terminal/node_modules/esbuild/bin/esbuild', false],
+    ['1.27.4', '/opt/unreviewed/esbuild', false],
+  ]) {
+    const purl = 'pkg:golang/stdlib@' + version;
+    const run = runFixture(({ report, sbom }) => {
+      report.matches[0] = match({ name: 'stdlib', version: 'go' + version, purl, type: 'go-module', path });
+      sbom.components[0] = component({ name: 'stdlib', version: 'go' + version, purl, type: 'go-module', path });
+    });
+    cleanup(t, run.root);
+    assert.equal(run.result.status === 0, accepted, run.result.stderr);
+    if (accepted) assert.equal(run.evidence.findings[0].provenanceClass, 'official_third_party');
+  }
 });
 
 for (const [name, version, path] of [
@@ -711,13 +791,13 @@ test('retained immutable record hashes reproduce from the exact v1.6.4 baseline'
 test('rejects a retained component whose exact version, purl, or locations differ from the v1.6.4 baseline', (t) => {
   const run = runFixture(({ report, sbom }) => {
     report.matches = [match({
-      artifactId: 'pkg:npm/nanoid@3.3.20?package-id=cloudcli', purl: 'pkg:npm/nanoid@3.3.20',
-      name: 'nanoid', version: '3.3.20',
-      path: '/usr/local/lib/node_modules/@cloudcli-ai/cloudcli/node_modules/nanoid/package.json',
+      artifactId: 'pkg:golang/github.com/evanw/esbuild@v0.25.13?package-id=esbuild', purl: 'pkg:golang/github.com/evanw/esbuild@v0.25.13',
+      name: 'github.com/evanw/esbuild', type: 'go-module', version: 'v0.25.13',
+      path: '/home/claude/.claude-code-ui/plugins/web-terminal/node_modules/esbuild/bin/esbuild',
     })];
     sbom.components = [component({
       id: report.matches[0].artifact.id, purl: report.matches[0].artifact.purl,
-      name: 'nanoid', version: '3.3.20', path: report.matches[0].artifact.locations[0].path,
+      name: 'github.com/evanw/esbuild', type: 'go-module', version: 'v0.25.13', path: report.matches[0].artifact.locations[0].path,
     })];
   });
   cleanup(t, run.root);
@@ -728,30 +808,30 @@ test('rejects a retained component whose exact version, purl, or locations diffe
 test('rejects retained modified classification when immutable inventory records are missing, duplicated, or changed', (t) => {
   const missing = runFixture((data) => {
     data.immutableInputs = data.immutableInputs.replace(
-      /  - name: CloudCLI HolyClaude account-management artifact\r?\n/,
-      '  - name: missing CloudCLI account-management artifact\n',
+      /  - name: FFmpeg Debian source\r?\n/,
+      '  - name: missing FFmpeg Debian source\n',
     );
   });
   cleanup(t, missing.root);
   assert.notEqual(missing.result.status, 0);
-  assert.match(missing.result.stderr, /immutable inventory record CloudCLI HolyClaude account-management artifact is missing or duplicated/);
+  assert.match(missing.result.stderr, /immutable inventory record FFmpeg Debian source is missing or duplicated/);
 
   const duplicated = runFixture((data) => {
-    data.immutableInputs += '  - name: Cursor CLI\n';
+    data.immutableInputs += '  - name: FFmpeg Debian source\n';
   });
   cleanup(t, duplicated.root);
   assert.notEqual(duplicated.result.status, 0);
-  assert.match(duplicated.result.stderr, /immutable inventory record Cursor CLI is missing or duplicated/);
+  assert.match(duplicated.result.stderr, /immutable inventory record FFmpeg Debian source is missing or duplicated/);
 
   const changed = runFixture((data) => {
     data.immutableInputs = data.immutableInputs.replace(
-      /(- name: CloudCLI HolyClaude account-management artifact[\s\S]*?\n\s+sha256:) [a-f0-9]{64}/,
+      /(- name: FFmpeg Debian source[\s\S]*?\n\s+[^\n]*sha256:) [a-f0-9]{64}/,
       `$1 ${'0'.repeat(64)}`,
     );
   });
   cleanup(t, changed.root);
   assert.notEqual(changed.result.status, 0);
-  assert.match(changed.result.stderr, /immutable inventory record CloudCLI HolyClaude account-management artifact differs from the v1\.6\.4 baseline/);
+  assert.match(changed.result.stderr, /immutable inventory record FFmpeg Debian source differs from the v1\.6\.4 baseline/);
 });
 
 test('rejects HolyClaude-owned and unclassified components', (t) => {
@@ -827,7 +907,7 @@ for (const [type, purl, path] of [
 }
 
 for (const [label, mutate, expected] of [
-  ['unsupported scanner version', ({ report }) => { report.descriptor.version = '0.120.2'; }, /expected Grype 0\.121\.1/],
+  ['unsupported scanner version', ({ report }) => { report.descriptor.version = '0.120.2'; }, /expected Grype 0\.122\.1/],
   ['missing SBOM identity', ({ report }) => { delete report.matches[0].artifact.id; }, /lacks exact SBOM identity/],
   ['ambiguous SBOM identity', ({ sbom }) => { sbom.components.push(structuredClone(sbom.components[0])); sbom.components[1]['bom-ref'] = sbom.components[0]['bom-ref']; }, /component identities must be unique/],
   ['malformed fix versions', ({ report }) => { report.matches[0].vulnerability.fix.versions = '1.0.1'; }, /fix metadata is malformed/],
@@ -906,7 +986,7 @@ test('rejects wrong release, target, and image digest', (t) => {
   const wrongRelease = runFixture(() => {}, { release: 'v1.6.4', preflight: true });
   cleanup(t, wrongRelease.root);
   assert.notEqual(wrongRelease.result.status, 0);
-  assert.match(wrongRelease.result.stderr, /must target v1\.7\.0/);
+  assert.match(wrongRelease.result.stderr, /must target v1\.7\.1/);
 
   const wrongTarget = runFixture(() => {}, { arch: 'ppc64le', preflight: true });
   cleanup(t, wrongTarget.root);
@@ -916,7 +996,7 @@ test('rejects wrong release, target, and image digest', (t) => {
   const invalidDigest = runFixture(() => {});
   cleanup(t, invalidDigest.root);
   const rerun = spawnSync(process.execPath, [
-    evaluator, '--policy', join(invalidDigest.root, 'policy.json'), '--release', 'v1.7.0',
+    evaluator, '--policy', join(invalidDigest.root, 'policy.json'), '--release', 'v1.7.1',
     '--variant', 'full', '--arch', 'amd64', '--as-of', '2026-10-21',
     '--report', join(invalidDigest.root, 'report.json'), '--sbom', join(invalidDigest.root, 'sbom.json'),
     '--syft-json', join(invalidDigest.root, 'syft.json'), '--image-ref', imageRef,
@@ -955,7 +1035,7 @@ test('changed raw evidence requires a regenerated acceptance record', (t) => {
 test('committed policy preflight has standing authorization and all native targets', () => {
   for (const [variant, arch] of [['full', 'amd64'], ['full', 'arm64'], ['slim', 'amd64'], ['slim', 'arm64']]) {
     const result = spawnSync(process.execPath, [
-      evaluator, '--policy', 'security/upstream-dependency-policy.json', '--release', 'v1.7.0',
+      evaluator, '--policy', 'security/upstream-dependency-policy.json', '--release', 'v1.7.1',
       '--variant', variant, '--arch', arch, '--as-of', '2026-10-21', '--preflight', 'true',
     ], { cwd: process.cwd(), encoding: 'utf8' });
     assert.equal(result.status, 0, result.stderr);

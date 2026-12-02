@@ -355,7 +355,7 @@ export function verifyProductSources(facts, root) {
   const cloudcliInstallRegion = section(dockerfile, 'ARG CLOUDCLI_VERSION=', '# ---------- CloudCLI plugins (');
   requireMatch(
     cloudcliInstallRegion,
-    /tar -xzf \/tmp\/vendor\/cloudcli-ai-cloudcli\.tgz[\s\S]+npm ci --omit=dev[\s\S]+ln -s "\$CLOUDCLI_ROOT\/dist-server\/server\/modules\/cli\/cli\.js" \/usr\/local\/bin\/cloudcli/,
+    /COPY vendor\/locks\/cloudcli-[\d.]+\/ \/opt\/holyclaude\/cloudcli\/[\s\S]+npm ci --omit=dev --strict-allow-scripts[\s\S]+ln -s \/opt\/holyclaude\/service\/holyclaude-cloudcli-cli\.mjs \/usr\/local\/bin\/cloudcli/,
     'CloudCLI exact production install is missing',
   );
   if (cloudcliInstallRegion.includes('$VARIANT')) {
@@ -400,16 +400,32 @@ export function verifyProductSources(facts, root) {
     }
   }
 
+  const cloudcliLauncher = readFileSync(join(root, 'scripts/holyclaude-cloudcli-cli.mjs'), 'utf8');
+  const cloudcliService = readFileSync(join(root, 'scripts/holyclaude-cloudcli-service.mjs'), 'utf8');
+  const cloudcliGateway = readFileSync(join(root, 'scripts/holyclaude-cloudcli-gateway.mjs'), 'utf8');
+  const cloudcliRuntimeChecks = readFileSync(join(root, 'tests/browser_runtime_container_checks.sh'), 'utf8');
+  const cloudcliLauncherInstalled = dockerfile.includes('COPY scripts/holyclaude-cloudcli-*.mjs') &&
+    dockerfile.includes('ln -s /opt/holyclaude/service/holyclaude-cloudcli-cli.mjs /usr/local/bin/cloudcli') &&
+    cloudcliLauncher.includes("import('./holyclaude-cloudcli-service.mjs')");
+  const cloudcliGatewayInstalled = cloudcliLauncherInstalled &&
+    cloudcliService.includes("from './holyclaude-cloudcli-gateway.mjs'");
+
   const featureAnchors = {
     'rootless-podman': activeYaml(podmanCompose).includes('userns_mode: "keep-id:') && entrypoint.includes('RUNNING_AS_ROOT'),
     ssh: entrypoint.includes('configure_remote_shell()') && entrypoint.includes('SSHD_MARKER=') && existsSync(join(root, 's6-overlay/s6-rc.d/sshd/run')),
     mosh: entrypoint.includes('HOLYCLAUDE_MOSH_UDP_START') && moshWrapper.includes('mosh-server'),
-    'base-path': dockerfile.includes('patch-cloudcli-base-path.mjs') && existsSync(join(root, 'scripts/patch-cloudcli-base-path.mjs')),
-    'browser-use': dockerfile.includes('patch-cloudcli-browser-runtime.mjs'),
-    'account-management': dockerfile.includes('verify-cloudcli-account-management-support.mjs'),
+    'base-path': cloudcliGatewayInstalled && cloudcliService.includes('HOLYCLAUDE_BASE_PATH') &&
+      cloudcliGateway.includes('mountedTarget(request.url, mount)'),
+    'browser-use': cloudcliLauncherInstalled && cloudcliLauncher.includes("import('./holyclaude-cloudcli-browser.cjs')") &&
+      dockerfile.includes('scripts/holyclaude-cloudcli-browser.cjs') &&
+      cloudcliRuntimeChecks.includes('exercise_cloudcli_browser_mcp()'),
+    'account-management': cloudcliGatewayInstalled && cloudcliGateway.includes('/api/auth/change-password') &&
+      cloudcliGateway.includes('/api/auth/sessions') && cloudcliRuntimeChecks.includes('rotate_cloudcli_account()'),
     'project-stats-plugin': dockerfile.includes('cloudcli-plugin-starter.git'),
     'web-terminal-plugin': dockerfile.includes('cloudcli-plugin-terminal.git'),
-    'apprise-notifications': dockerfile.includes('patch-cloudcli-apprise-notifications.mjs'),
+    'apprise-notifications': cloudcliLauncherInstalled &&
+      cloudcliService.includes("from './holyclaude-cloudcli-notifications.mjs'") &&
+      cloudcliService.includes('installRunNotifications({'),
     'multi-arch': workflow.includes('arch: amd64') && workflow.includes('arch: arm64'),
   };
   for (const feature of facts.features) {
@@ -434,7 +450,8 @@ export function verifyProductSources(facts, root) {
     'claude-code': settings.includes('/usr/local/bin/notify.py'),
     'codex-cli': bootstrap.includes('"command": "/usr/local/bin/notify.py stop"') && bootstrap.includes('$CLAUDE_HOME/.codex/hooks.json'),
     'gemini-cli': bootstrap.includes('"command": "/usr/local/bin/notify.py stop"') && bootstrap.includes('$CLAUDE_HOME/.gemini/settings.json'),
-    'cloudcli-codex': dockerfile.includes('patch-cloudcli-apprise-notifications.mjs'),
+    'cloudcli-codex': featureAnchors['apprise-notifications'] &&
+      readFileSync(join(root, 'scripts/holyclaude-cloudcli-notifications.mjs'), 'utf8').includes("run.provider !== 'codex'"),
   };
   for (const integration of facts.notifications.integrations) {
     if (!notificationAnchors[integration]) {

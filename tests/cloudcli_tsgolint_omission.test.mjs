@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import test from 'node:test';
 
-const dockerfile = readFileSync(new URL('../Dockerfile', import.meta.url), 'utf8');
+const lock = JSON.parse(readFileSync(new URL('../vendor/locks/cloudcli-1.37.11/package-lock.json', import.meta.url)));
 const runtimeCheckUrl = new URL('./cloudcli_tsgolint_runtime_checks.sh', import.meta.url);
 const runtimeCheck = existsSync(runtimeCheckUrl) ? readFileSync(runtimeCheckUrl, 'utf8') : '';
 const browserSmoke = readFileSync(new URL('./browser_runtime_smoke.sh', import.meta.url), 'utf8');
@@ -16,7 +16,7 @@ function validateRuntimeReport(report) {
   const fixtureDirectory = mkdtempSync(join(tmpdir(), 'holyclaude-tsgolint-report-'));
   const fixturePath = join(fixtureDirectory, 'report.json');
   writeFileSync(fixturePath, JSON.stringify(report));
-  const result = spawnSync(process.execPath, ['--input-type=module', '-', fixturePath], {
+  const result = spawnSync(process.execPath, ['--input-type=module', '-', fixturePath, '/opt/holyclaude/cloudcli/node_modules/@cloudcli-ai/cloudcli/server'], {
     encoding: 'utf8',
     input: validator,
   });
@@ -26,9 +26,9 @@ function validateRuntimeReport(report) {
 
 const successfulReport = {
   ok: true,
-  version: '0.9.12',
+  version: '0.9.23',
   projects: [{
-    directory: '/usr/local/lib/node_modules/@cloudcli-ai/cloudcli/server',
+    directory: '/opt/holyclaude/cloudcli/node_modules/@cloudcli-ai/cloudcli/server',
     complete: true,
     skippedChecks: [],
     scannedFileCount: 260,
@@ -37,44 +37,22 @@ const successfulReport = {
   }],
 };
 
-test('CloudCLI production install removes only the verified tsgolint packages and launcher', () => {
-  const installStart = dockerfile.indexOf('npm ci --omit=dev');
-  const installEnd = dockerfile.indexOf('ln -s "$CLOUDCLI_ROOT/dist-server/server/modules/cli/cli.js"', installStart);
-  const installBlock = dockerfile.slice(installStart, installEnd);
-  const expectedInOrder = [
-    `test "$(node -p "require('./node_modules/oxlint-tsgolint/package.json').version")" = "7.0.2001"`,
-    'CLOUDCLI_TSGOLINT_ARCH="$(case "$(dpkg --print-architecture)" in amd64) echo x64;; arm64) echo arm64;; *) exit 1;; esac)"',
-    `test "$(node -p "require('./node_modules/@oxlint-tsgolint/linux-\${CLOUDCLI_TSGOLINT_ARCH}/package.json').version")" = "7.0.2001"`,
-    'test -x "node_modules/@oxlint-tsgolint/linux-${CLOUDCLI_TSGOLINT_ARCH}/tsgolint"',
-    'test "$(readlink node_modules/.bin/tsgolint)" = "../oxlint-tsgolint/bin/tsgolint.js"',
-    'rm -rf node_modules/oxlint-tsgolint "node_modules/@oxlint-tsgolint/linux-${CLOUDCLI_TSGOLINT_ARCH}"',
-    'rmdir node_modules/@oxlint-tsgolint',
-    'rm -f node_modules/.bin/tsgolint',
-    'test ! -e node_modules/oxlint-tsgolint && test ! -L node_modules/oxlint-tsgolint',
-    'test ! -e node_modules/@oxlint-tsgolint && test ! -L node_modules/@oxlint-tsgolint',
-    'test ! -e node_modules/.bin/tsgolint && test ! -L node_modules/.bin/tsgolint',
-  ];
-  let previousIndex = -1;
-  for (const expected of expectedInOrder) {
-    const index = installBlock.indexOf(expected);
-    assert.ok(index > previousIndex, `CloudCLI install should contain ordered contract: ${expected}`);
-    previousIndex = index;
+test('the runtime lock omits optional tsgolint and keeps ordinary React Doctor lint', () => {
+  assert.equal(lock.packages['node_modules/react-doctor'].version, '0.9.23');
+  for (const path of Object.keys(lock.packages)) {
+    assert.doesNotMatch(path, /(?:^|\/)node_modules\/(?:oxlint-tsgolint|@oxlint-tsgolint)(?:\/|$)/);
   }
-  assert.match(
-    dockerfile,
-    /Production image intentionally omits optional, non-exposed oxlint type-aware and type-check support; the reproducible build\/development artifact remains unchanged\./,
-  );
 });
 
 test('runtime check rejects every tsgolint path and exercises ordinary React Doctor lint', () => {
   for (const expected of [
-    'node_modules/oxlint-tsgolint',
-    'node_modules/@oxlint-tsgolint',
-    'node_modules/.bin/tsgolint',
+    '$runtime_modules/oxlint-tsgolint',
+    '$runtime_modules/@oxlint-tsgolint',
+    '$runtime_modules/.bin/tsgolint',
   ]) {
     assert.ok(runtimeCheck.includes(expected), `runtime check should cover ${expected}`);
   }
-  assert.match(runtimeCheck, /test "\$\(cloudcli --version\)" = '1\.37\.3'/);
+  assert.match(runtimeCheck, /test "\$\(cloudcli --version\)" = '1\.37\.11'/);
   assert.match(
     runtimeCheck,
     /timeout --signal=TERM --kill-after=5s 60s env REACT_DOCTOR_PARALLEL=1[\s\S]+react-doctor[\s\S]+--lint[\s\S]+--no-supply-chain[\s\S]+--blocking none[\s\S]+--json-out/,

@@ -36,14 +36,14 @@ function assertBuildCandidateDependsOnValidation(source) {
 
 test('accepts the committed product facts and runtime sources', () => {
   assert.doesNotThrow(() => validateProductFacts(facts, schema));
-  assert.doesNotThrow(() => validateExpectedRelease(facts, 'v1.7.0'));
+  assert.doesNotThrow(() => validateExpectedRelease(facts, 'v1.7.1'));
   assert.doesNotThrow(() => verifyProductSources(facts, process.cwd()));
 });
 
 test('rejects product facts for another release ref', () => {
   assert.throws(
     () => validateExpectedRelease(facts, 'v1.5.4'),
-    /release v1\.7\.0 does not match expected v1\.5\.4/,
+    /release v1\.7\.1 does not match expected v1\.5\.4/,
   );
 });
 
@@ -177,10 +177,10 @@ test('release workflow gates candidates and does not run on master', () => {
   assert.match(triggers, /branches:\s*\n\s*- "release\/\*\*"/);
   assert.match(triggers, /tags:\s*\n\s*- "v\*"/);
   assert.doesNotMatch(triggers, /\bmaster\b/);
-  assert.match(validationJob, /baseline="c24271654121cf9f34a24728e9aa2850a43cce55"/);
+  assert.match(validationJob, /baseline="4c6e1ac32598578075603dbe6c100f766e824a25"/);
   assert.match(validationJob, /grep -Eq "\^## \\\[\$\{release#v\}\\\] - \[0-9\]\{2\}/);
   assert.match(validationJob, /git cat-file -p HEAD \| grep -c '\^parent '/);
-  assert.match(validationJob, /git rev-parse 'v1\.6\.9\^\{commit\}'/);
+  assert.match(validationJob, /git rev-parse 'v1\.7\.0\^\{commit\}'/);
   assert.match(validationJob, /node scripts\/verify-product-facts\.mjs --release "\$\{\{ steps\.source\.outputs\.release \}\}"/);
   assertBuildCandidateDependsOnValidation(workflow);
 });
@@ -208,13 +208,13 @@ test('public documentation matches the product facts contract', () => {
   const memories = memoryFiles.join('\n');
 
   assert.match(readme, /contracts\/product-facts\.json/);
-  assert.match(readme, /v1\.7\.0 updates the Node runtime, Claude Code, Gemini CLI, Codex and Apprise using official upstream releases/);
-  assert.match(readme, /\| \*\*Claude Code\*\* \| `claude` \| 2\.1\.325 \|/);
-  assert.match(readme, /\| \*\*OpenAI Codex\*\* \| `codex` \| 0\.169\.0 \|/);
-  assert.match(readme, /\| \*\*Cursor\*\* \| `cursor` \| `2026\.09\.15-d2fe57e` \|/);
-  assert.match(readme, /Python and Node 1\.64\.1 are baked into both images/);
+  assert.match(readme, /v1\.7\.1 updates CloudCLI to 1\.37\.11, Node to 26\.14\.0, Python to 3\.15\.2/);
+  assert.match(readme, /\| \*\*Claude Code\*\* \| `claude` \| 2\.1\.334 \|/);
+  assert.match(readme, /\| \*\*OpenAI Codex\*\* \| `codex` \| 0\.172\.0 \|/);
+  assert.match(readme, /\| \*\*Cursor\*\* \| `cursor` \| `2026\.12\.01-2cce722` \|/);
+  assert.match(readme, /Node 1\.65\.1 and Python 1\.65\.2 use the same driver in both images/);
   assert.doesNotMatch(readme, /Playwright 1\.61\.0, baked at build time/);
-  assert.match(dockerHubDescription, /Node Playwright 1\.64\.1 \+ Python Playwright 1\.64\.1/);
+  assert.match(dockerHubDescription, /Node Playwright 1\.65\.1 \+ Python Playwright 1\.65\.2/);
   assert.match(architecture, /contracts\/product-facts\.json/);
   assert.match(readme, /fallback.*request omits `permissionMode`/i);
   assert.match(configuration, /browser client sends an explicit `permissionMode`/i);
@@ -233,15 +233,15 @@ test('public documentation matches the product facts contract', () => {
   }
   assert.doesNotMatch(memories, /Playwright Chromium build 1228/);
   assert.match(memories, /Debian Chromium 156\.0\.8078/);
-  assert.match(memories, /\| \*\*Claude Code\*\* \| `claude` \| 2\.1\.325 \|/);
-  assert.match(memories, /\| \*\*Gemini CLI\*\* \| `gemini` \| 0\.68\.0 \|/);
+  assert.match(memories, /\| \*\*Claude Code\*\* \| `claude` \| 2\.1\.334 \|/);
+  assert.match(memories, /\| \*\*Gemini CLI\*\* \| `gemini` \| 0\.71\.1 \|/);
   for (const memory of memoryFiles) {
-    assert.match(memory, /\| \*\*OpenAI Codex\*\* \| `codex` \| 0\.169\.0 \|/);
-    assert.match(memory, /Node and Python Playwright 1\.64\.1/);
+    assert.match(memory, /\| \*\*OpenAI Codex\*\* \| `codex` \| 0\.172\.0 \|/);
+    assert.match(memory, /Node Playwright 1\.65\.1 and Python Playwright 1\.65\.2/);
   }
-  assert.match(memoryFiles[0], /\| \*\*Junie\*\* \| `junie` \| 4011\.1 \|/);
-  assert.match(memoryFiles[0], /\| \*\*OpenCode\*\* \| `opencode` \| 1\.19\.5 \|/);
-  assert.match(memories, /\| \*\*Cursor\*\* \| `cursor` \| `2026\.09\.15-d2fe57e` \|/);
+  assert.match(memoryFiles[0], /\| \*\*Junie\*\* \| `junie` \| 4269\.1 \|/);
+  assert.match(memoryFiles[0], /\| \*\*OpenCode\*\* \| `opencode` \| 1\.19\.6 \|/);
+  assert.match(memories, /\| \*\*Cursor\*\* \| `cursor` \| `2026\.12\.01-2cce722` \|/);
 
   for (const file of readdirSync('docs/translations').filter((name) => /^README\..+\.md$/.test(name))) {
     const path = `docs/translations/${file}`;

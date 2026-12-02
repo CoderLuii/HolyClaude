@@ -3,6 +3,39 @@
 Push `release/vX.Y.Z` to qualify the release candidate. The matching tag
 promotes the same tested commit without rebuilding its images.
 
+Keep local browser checks headless and disable report opening:
+
+```sh
+export CI=1 BROWSER=none PLAYWRIGHT_HTML_OPEN=never
+node --test tests/*.test.mjs
+python3 -m unittest tests/test_notify.py tests/junie_applicability_guard_unit.py tests/libxml2_python_binding_guard_unit.py tests/test_pi_profile_migration.py
+git diff --check
+git diff --cached --check
+```
+
+These commands are part of the local source checks. Run the workflow's remaining
+syntax, facts, integrity and pinned lint checks too. Optional CloudCLI fixtures
+need the actual installed upstream package; a skipped fixture is not a runtime
+pass. Qualify the supported Pi profile conversion before opening existing Azure
+sessions with the new CLI; see [Pi profile migration](pi-profile-migration.md).
+
+Stage the named release files before the final source snapshot. Check the staged
+diff too: new files are absent from a plain `git diff --check`. Run Linux checks
+from the canonical Git content so Windows line-ending conversion cannot change
+the files after qualification. Match the tested blobs to the commit before pushing.
+
+Review OS package guards before pushing, including
+`tests/browser_runtime_container_checks.sh` and all three
+`tests/*linux_advisory_runtime_checks.sh` scripts. Compare every package with the
+signed Bookworm main, security and updates indexes for AMD64 and ARM64. A Debian
+security revision can change while the upstream version stays the same. Verify
+the package files and applicable behavior checks before updating a version floor.
+Keep checks tied to reviewed file hashes and explicit installer pins exact.
+
+```sh
+rg -n 'dpkg-query|require_package|compare-versions' tests scripts
+```
+
 1. Prepare the release commit and matching version metadata on `release/vX.Y.Z`.
    Before pushing, run the source checks from the workflow's `Run release source
    checks` step: shell syntax, Python compilation and unit tests, product facts,
@@ -42,7 +75,7 @@ docker run --rm -v "$PWD:/repo:ro" -w /repo rhysd/actionlint@sha256:b1934ee5f1c5
 
 ## Prepare the next version
 
-After `v1.7.0`, the next patch is normally `v1.7.1`. Keep single-digit version
+After `v1.7.1`, the next patch is normally `v1.7.2`. Keep single-digit version
 segments and check that the chosen version has not already been published.
 Update `Dockerfile` (`HOLYCLAUDE_VERSION`), `contracts/product-facts.json`,
 `docs/CHANGELOG.md`, the reviewed inventory/policy, release arguments, local
@@ -50,9 +83,9 @@ receipt validators and their release-identity fixtures together.
 
 Approve the exact immediate parent from canonical `master`. Separately verify
 the previous published tag and its commit. These identities can differ when
-workflow or documentation maintenance landed after that tag. The `v1.7.0`
-guards name parent `c24271654121cf9f34a24728e9aa2850a43cce55` and previous
-`v1.6.9` tag `c87a6587d7ccdadd04a7b1c1d2dd1215c1d4e908`; a later release must
+workflow or documentation maintenance landed after that tag. The `v1.7.1`
+guards name parent `4c6e1ac32598578075603dbe6c100f766e824a25` and previous
+`v1.7.0` tag `19a63d11951e6d87e1a92ebbdcf855ce76dbd1be`; a later release must
 review and replace both values rather than reuse them. Exercise the actual
 branch/tag Git guards locally before the release push. Retain the separate
 CloudCLI/FFmpeg artifact baseline `20e9e10681aec9b091bb54da8755f8a1c59f69bb`.

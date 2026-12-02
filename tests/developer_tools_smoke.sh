@@ -8,7 +8,8 @@ mysqldump --version
 mysql --no-defaults --verbose --help >/dev/null
 mysqldump --no-defaults --verbose --help >/dev/null
 dig -v
-atuin --version
+test "$(atuin --version | awk '{print $2}')" = 18.25.1
+yq --version | grep -F 'version v4.54.3'
 test "$(printf 'project: holyclaude\n' | yq '.project')" = holyclaude
 flake8 --version
 python3 -c 'import aiomqtt, aiohttp; assert callable(aiomqtt.Client); assert callable(aiohttp.ClientSession)'
@@ -40,19 +41,19 @@ printf '%s\n' "document.querySelector('#app').textContent = 'vite-native-smoke';
   grep -Eq 'src="/assets/index-[^"]+\.js"' "$test_dir/vite-response.html"
 )
 
-tslp_manifest="$test_dir/tree-sitter-parsers-1.17.0.json"
+tslp_manifest="$test_dir/tree-sitter-parsers-1.28.0.json"
 curl --fail --location --silent --show-error --retry 3 --connect-timeout 15 --max-time 60 \
   --output "$tslp_manifest" \
-  'https://github.com/xberg-io/tree-sitter-language-pack/releases/download/v1.17.0/parsers.json'
-echo "a78386c99e08bc1c88e2fcd3c036a48b2c4c62088628a3aab3a3aad1ed3715a9  $tslp_manifest" | sha256sum --check --status
+  'https://github.com/xberg-io/tree-sitter-language-pack/releases/download/v1.28.0/parsers.json'
+echo "4a3dd08e2c47b92036de4d4aee2a5bf990faa9ccbcbfadded6f869b074c524b1  $tslp_manifest" | sha256sum --check --status
 timeout --foreground 90s env \
   TREE_SITTER_LANGUAGE_PACK_CACHE_DIR="$test_dir/tree-sitter-cache" \
   TREE_SITTER_LANGUAGE_PACK_MANIFEST_URL="file://$tslp_manifest" \
   python3 - <<'PY'
 import importlib.metadata
 
-assert importlib.metadata.version('tree-sitter') == '0.26.0'
-assert importlib.metadata.version('tree-sitter-language-pack') == '1.23.1'
+assert importlib.metadata.version('tree-sitter') == '0.27.0'
+assert importlib.metadata.version('tree-sitter-language-pack') == '1.28.0'
 
 from tree_sitter_language_pack import downloaded_languages, get_parser
 
@@ -67,11 +68,20 @@ assert 'python' in downloaded_languages()
 PY
 
 if [ "$(cat /etc/holyclaude-variant)" = full ]; then
+  python3 -m pytest -q -o asyncio_default_fixture_loop_scope=function "$(dirname "${BASH_SOURCE[0]}")/python_full_runtime_checks.py"
+  bash "$(dirname "$0")/vercel_build_smoke.sh" static
+  (
+    cd "$test_dir"
+    mkdir -p functions
+    printf '%s\n' 'exports.handler = async () => ({ statusCode: 200, body: "fixture" });' > functions/hello.js
+    NETLIFY_CLI_TELEMETRY_DISABLED=1 netlify functions:build --src functions --functions bundled
+    unzip -p bundled/hello.zip hello.js > bundled/hello.cjs
+    node -e "require('./bundled/hello.cjs').handler().then(result => require('node:assert/strict').deepEqual(result, {statusCode: 200, body: 'fixture'}))"
+  )
   node <<'NODE'
 const assert = require('node:assert/strict');
 const { execFileSync } = require('node:child_process');
 const fs = require('node:fs');
-const os = require('node:os');
 const path = require('node:path');
 const easRoot = '/usr/local/lib/node_modules/eas-cli';
 const {
@@ -85,141 +95,20 @@ const vercelRoot = '/usr/local/lib/node_modules/vercel';
 const moduleRoot = path.join(vercelRoot, 'node_modules');
 const readPackage = name => JSON.parse(fs.readFileSync(path.join(moduleRoot, name, 'package.json'), 'utf8'));
 const vercelPackage = JSON.parse(fs.readFileSync(path.join(vercelRoot, 'package.json'), 'utf8'));
-const vercelContainerPackage = readPackage('@vercel/container');
-const vercelFunPackage = readPackage('@vercel/fun');
-const pythonAnalysisPackage = readPackage('@vercel/python-analysis');
-const rustPackage = readPackage('@vercel/rust');
-const pep440Package = readPackage('@renovatebot/pep440');
-const smolTomlPackage = readPackage('smol-toml');
-const vercelTarPackage = readPackage('tar');
-const vercelFunTarRoot = path.join(moduleRoot, '@vercel/fun/node_modules/tar');
-const vercelFunTarPackage = JSON.parse(fs.readFileSync(path.join(vercelFunTarRoot, 'package.json'), 'utf8'));
-const vercelTar = require(path.join(moduleRoot, 'tar'));
-const vercelFunTar = require(vercelFunTarRoot);
-const vercelContainerRoot = path.join(moduleRoot, '@vercel/container');
-const vercelContainerSmolTomlPath = require.resolve('smol-toml', { paths: [vercelContainerRoot] });
-const vercelContainerSmolToml = require(vercelContainerSmolTomlPath);
-const pythonAnalysis = require(path.join(moduleRoot, '@vercel/python-analysis'));
-const rust = require(path.join(moduleRoot, '@vercel/rust'));
-const pep440 = require(path.join(moduleRoot, '@renovatebot/pep440'));
-const pep440Version = require(path.join(moduleRoot, '@renovatebot/pep440/lib/version'));
-const pep440Specifier = require(path.join(moduleRoot, '@renovatebot/pep440/lib/specifier'));
 const nativePackageName = `@vercel/vc-native-linux-${process.arch}`;
 const nativePackage = readPackage(nativePackageName);
 const nativeBinary = path.join(moduleRoot, nativePackageName, 'bin', 'vercel');
 
-function pythonBuild(major, minor, patch, prerelease) {
-  return {
-    version: { major, minor, patch, ...(prerelease ? { prerelease } : {}) },
-    implementation: 'cpython',
-    variant: 'default',
-    os: 'linux',
-    architecture: process.arch,
-    libc: 'glibc',
-  };
-}
-
 async function main() {
   const installedNpmVersion = execFileSync('npm', ['--version'], { encoding: 'utf8' }).trim();
-  assert.equal(process.version, 'v26.13.1', 'unexpected Node version');
-  assert.equal(installedNpmVersion, '12.2.2', 'unexpected npm version');
-  assert.equal(easPackage.version, '24.14.0', 'unexpected EAS version');
-  assert.equal(vercelPackage.version, '63.1.2', 'unexpected Vercel version');
-  assert.equal(vercelContainerPackage.version, '18.0.1', 'unexpected @vercel/container version');
-  assert.equal(vercelContainerPackage.dependencies.tar, '7.5.11', 'unexpected official @vercel/container tar dependency');
-  assert.equal(vercelContainerPackage.dependencies['smol-toml'], '1.5.2', 'unexpected @vercel/container smol-toml dependency');
-  assert.ok(vercelContainerSmolTomlPath.startsWith(path.join(moduleRoot, 'smol-toml') + path.sep), 'unexpected @vercel/container smol-toml resolution');
-  assert.equal(typeof vercelContainerSmolToml.parse, 'function', 'invalid @vercel/container smol-toml module');
-  assert.equal(vercelFunPackage.version, '1.3.6', 'unexpected @vercel/fun version');
-  assert.equal(vercelFunPackage.dependencies.tar, '7.5.22', 'unexpected official @vercel/fun tar dependency');
-  assert.equal(vercelTarPackage.version, '7.5.11', 'unexpected official hoisted Vercel tar version');
-  assert.equal(vercelFunTarPackage.version, '7.5.22', 'unexpected nested @vercel/fun tar version');
-  assert.equal(typeof vercelTar.list, 'function', 'invalid hoisted Vercel tar module');
-  assert.equal(typeof vercelFunTar.list, 'function', 'invalid nested @vercel/fun tar module');
-  execFileSync('npm', ['--prefix', vercelRoot, 'ls', 'tar', '--all'], { stdio: 'ignore' });
+  assert.equal(process.version, 'v26.14.0', 'unexpected Node version');
+  assert.equal(installedNpmVersion, '12.2.3', 'unexpected npm version');
+  assert.equal(easPackage.version, '27.11.0', 'unexpected EAS version');
+  assert.equal(vercelPackage.version, '68.0.0', 'unexpected Vercel version');
   execFileSync('vercel', ['--version'], { stdio: 'ignore' });
   execFileSync('vercel', ['--help'], { stdio: 'ignore' });
-  assert.equal(nativePackage.version, '63.1.2', 'unexpected Vercel native package version');
-  assert.equal(execFileSync(nativeBinary, ['--version'], { encoding: 'utf8' }).trim(), '63.1.2');
-  assert.equal(pythonAnalysisPackage.version, '0.14.0', 'unexpected @vercel/python-analysis version');
-  assert.equal(rustPackage.version, '19.0.1', 'unexpected @vercel/rust version');
-  assert.equal(pythonAnalysisPackage.dependencies['@renovatebot/pep440'], '4.2.1', 'unexpected published pep440 pin');
-  assert.equal(pep440Package.version, '4.2.1', 'unexpected installed pep440 version');
-  assert.equal(smolTomlPackage.version, '1.5.2', 'unexpected smol-toml version');
-
-  const parsedToml = vercelContainerSmolToml.parse('project = "holyclaude"\n[build]\ncommand = "npm run build"');
-  assert.equal(parsedToml.project, 'holyclaude');
-  assert.equal(parsedToml.build.command, 'npm run build');
-
-  const parsedPrerelease = pep440.parse('3.12.0rc1');
-  assert.ok(parsedPrerelease);
-  assert.equal(pep440Version.stringify(parsedPrerelease), '3.12.0rc1');
-  const parsedRange = pep440Specifier.parse('>=3.12,<3.13');
-  assert.ok(parsedRange);
-  const builds = [pythonBuild(3, 13, 2), pythonBuild(3, 12, 9), pythonBuild(3, 13, 0, 'a1')];
-  const selected = pythonAnalysis.selectPythonVersion({
-    constraints: [{
-      source: 'pyproject.toml',
-      prettySource: 'project.requires-python',
-      specifier: '>=3.12,<3.13',
-      request: [{ version: { constraint: parsedRange } }],
-    }],
-    availableBuilds: builds,
-    allBuilds: builds,
-    defaultBuild: builds[0],
-  });
-  assert.equal(pythonAnalysis.PythonVersion.toString(selected.build.version), '3.12.9');
-  assert.equal(pep440Specifier.satisfies('3.12.9', '>=3.12,<3.13'), true);
-  assert.equal(pep440Specifier.satisfies('3.13.0a1', '>=3.13'), false);
-
-  const impossibleRange = pep440Specifier.parse('>=4');
-  assert.ok(impossibleRange);
-  const impossible = pythonAnalysis.selectPythonVersion({
-    constraints: [{
-      source: '.python-version',
-      prettySource: '.python-version',
-      specifier: '>=4',
-      request: [{ version: { constraint: impossibleRange } }],
-    }],
-    availableBuilds: builds,
-    allBuilds: builds,
-    defaultBuild: builds[0],
-  });
-  assert.deepEqual(impossible.invalidConstraint, { versionString: '>=4' });
-
-  const fixtureRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'vercel-runtime-smoke-'));
-  try {
-    const pythonRoot = path.join(fixtureRoot, 'python');
-    fs.mkdirSync(pythonRoot);
-    fs.writeFileSync(
-      path.join(pythonRoot, 'pyproject.toml'),
-      '[project]\nname = "smoke"\nversion = "0.1.0"\nrequires-python = ">=3.12,<3.13"\n',
-    );
-    const discovered = await pythonAnalysis.discoverPythonPackage({
-      entrypointDir: pythonRoot,
-      rootDir: fixtureRoot,
-    });
-    assert.equal(discovered.manifest?.data?.project?.name, 'smoke');
-
-    const rustRoot = path.join(fixtureRoot, 'rust');
-    fs.mkdirSync(path.join(rustRoot, 'src'), { recursive: true });
-    fs.writeFileSync(
-      path.join(rustRoot, 'Cargo.toml'),
-      '[package]\nname = "smoke"\nversion = "0.1.0"\n[dependencies]\nvercel_runtime = "1"\n',
-    );
-    fs.writeFileSync(path.join(rustRoot, 'src', 'main.rs'), 'fn main() {}\n');
-    assert.equal(
-      await rust.shouldServe({
-        workPath: rustRoot,
-        entrypoint: 'src/main.rs',
-        requestPath: 'different',
-      }),
-      false,
-    );
-  } finally {
-    fs.rmSync(fixtureRoot, { recursive: true, force: true });
-  }
-
+  assert.equal(nativePackage.version, '68.0.0', 'unexpected Vercel native package version');
+  assert.equal(execFileSync(nativeBinary, ['--version'], { encoding: 'utf8' }).trim(), '68.0.0');
   await assert.rejects(
     EasJsonUtils.getBuildProfileAsync(
       EasJsonAccessor.fromRawString('{"build":{"smoke":{"node":"not-a-semver"}}}'),
@@ -257,7 +146,7 @@ main().catch(error => {
 NODE
 fi
 
-test "$(pnpm --version)" = 12.16.1
+test "$(pnpm --version)" = 12.25.1
 mkdir "$test_dir/dep" "$test_dir/project"
 printf '%s\n' '{"name":"local-smoke-dep","version":"1.0.0","main":"index.js"}' > "$test_dir/dep/package.json"
 printf '%s\n' 'module.exports = 42;' > "$test_dir/dep/index.js"

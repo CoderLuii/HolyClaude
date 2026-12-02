@@ -16,6 +16,15 @@ function fixture() {
   return { run, jobs };
 }
 test('timing exports exist', () => assert.equal(typeof helper.summarizeRun, 'function'));
+test('reports the real successful tag run with repeated skipped matrix placeholders', () => {
+  const { run, jobs } = JSON.parse(readFileSync(new URL('./fixtures/release-tag-skipped-matrix.json', import.meta.url), 'utf8'));
+  const result = helper.summarizeRun(run, jobs);
+  assert.equal(result.conclusion, 'success');
+  assert.equal(result.elapsedSeconds, 388);
+  assert.equal(result.aggregateRunnerSeconds, 1522);
+  assert.equal(result.jobs.length, jobs.length);
+  assert.equal(result.jobs.filter(job => job.conclusion === 'skipped' && job.runnerSeconds === 0 && !job.carried).length, 10);
+});
 test('failed-only rerun records retained build without turning failure green', () => {
   const f = fixture(); const s = helper.summarizeRun(f.run, f.jobs);
   assert.equal(s.conclusion, 'failure'); assert.equal(s.aggregateRunnerSeconds, 420);
@@ -73,7 +82,18 @@ for (const [name, change] of [
   ['architecture mismatch', f => { f.jobs[0].labels = ['ubuntu-24.04']; }],
   ['invalid timestamp', f => { f.jobs[0].completed_at = stamp(0); }],
   ['duplicate identity', f => { f.jobs.push(f.jobs[0]); }],
+  ['duplicate executed name in the same attempt', f => { f.jobs.push({ ...f.jobs[0], id: 4 }); }],
+  ['duplicate skipped job ID', f => {
+    const skipped = { ...f.jobs[0], id: 4, conclusion: 'skipped' };
+    f.jobs.push(skipped, skipped);
+  }],
 ]) test(`rejects ${name}`, () => { const f = fixture(); change(f); assert.throws(() => helper.summarizeRun(f.run, f.jobs)); });
+test('a skipped later build does not supersede earlier retained execution timing', () => {
+  const f = fixture();
+  f.jobs.push({ ...f.jobs[0], id: 4, run_attempt: 2, conclusion: 'skipped' });
+  const summary = helper.summarizeRun(f.run, f.jobs);
+  assert.equal(summary.retainedBuilds[0]?.jobId, 1);
+});
 test('collection detects rerun starting during snapshot and validates request identity', () => {
   const f = fixture(); let calls = 0;
   assert.throws(() => helper.collectRun('123', 'CoderLuii/HolyClaude', endpoint => endpoint.includes('/jobs?') ? [ { total_count: 3, jobs: f.jobs } ] : (++calls === 1 ? f.run : { ...f.run, run_attempt: 3 })));

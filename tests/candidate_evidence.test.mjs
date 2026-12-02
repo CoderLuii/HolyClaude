@@ -44,12 +44,14 @@ test('promotion accepts selective qualification retries without rebuilding other
   assert.equal(selection.targets[1].qualify.run_attempt, 2);
   assert.equal(selection.targets[0].qualify.run_attempt, 1);
 });
-test('newer failed build or qualification invalidates old successful target', () => {
+test('newer unsuccessful build or qualification invalidates old successful target', () => {
   for (const name of ['candidate (full, amd64)', 'qualify (full, amd64)']) {
-    const f = fixture();
-    f.run.run_attempt = 3;
-    f.jobs.push({ ...f.jobs.find(j => j.name === name), id: 999, run_attempt: 3, conclusion: 'failure' });
-    assert.throws(() => select(f), /latest.*successful/i);
+    for (const conclusion of ['failure', 'cancelled', 'skipped']) {
+      const f = fixture();
+      f.run.run_attempt = 3;
+      f.jobs.push({ ...f.jobs.find(j => j.name === name), id: 999, run_attempt: 3, conclusion });
+      assert.throws(() => select(f), /latest.*successful/i);
+    }
   }
 });
 test('duplicate jobs in one attempt and duplicate or expired artifacts fail closed', () => {
