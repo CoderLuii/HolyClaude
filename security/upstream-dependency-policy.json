@@ -71,6 +71,14 @@
       "locationPaths": []
     },
     {
+      "origin": "official npm ws package pinned by the Web Terminal lockfile",
+      "types": ["npm"],
+      "purlPrefixes": ["pkg:npm/ws@"],
+      "purls": ["pkg:npm/ws@8.21.3"],
+      "locationPrefixes": [],
+      "locationPaths": ["/home/claude/.claude-code-ui/plugins/web-terminal/node_modules/ws/package.json"]
+    },
+    {
       "origin": "Python package indexes, distribution packages, and wheels built from official release source",
       "types": [
         "python"
