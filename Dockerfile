@@ -60,7 +60,7 @@ FROM python:3.15.2-slim-bookworm@sha256:498829c717b1e59fc42f0e7865eafe4e04ca0f70
 RUN python3 -m pip install --no-cache-dir 'https://files.pythonhosted.org/packages/07/25/ee8c38ae72d66b844ce8eb9711ba905dba21ca1a8a0c960057c41cd23337/pip-26.3-py3-none-any.whl#sha256=f3b60b20ffaadd4415ed7957212a38ac63fa4c5fa375bd0f4a797777940fad13' && \
     test "$(python3 -c 'import pip; print(pip.__version__)')" = 26.3
 
-FROM python:3.15.2-bookworm@sha256:2bf848386eab766326ae3fc2f061788ae858d7945aefce74967d4a861ebdad12 AS onnxruntime-wheels-full
+FROM python:3.15.2-bookworm@sha256:21e1f4002b177286eb3a6d849a5c6f8d9040a865ce7ed3c8ea64eb799a86817d AS onnxruntime-wheels-full
 
 ARG TARGETARCH
 ARG ONNX_LLVM_DEBIAN_VERSION=1:19.1.7-3~deb12u1
