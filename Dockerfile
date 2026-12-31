@@ -56,11 +56,11 @@ RUN mkdir -p /opt/ffmpeg && if [ "$VARIANT" = full ]; then apt-get update && \
       libvulkan-dev glslang-tools spirv-headers liblcms2-dev && \
     /usr/local/bin/build-ffmpeg-upstream.sh; fi
 
-FROM python:3.15.3-slim-bookworm@sha256:703fe652e2a2e47adbeaad9e7513221004a80f013c7c2e01a5ddccf2854c43cc AS python-runtime
+FROM python:3.15.3-slim-bookworm@sha256:d774b04182cb28e408cc2857045ca7de23fcd4e813e901ea7c7038c0f43c8017 AS python-runtime
 RUN python3 -m pip install --no-cache-dir 'https://files.pythonhosted.org/packages/07/25/ee8c38ae72d66b844ce8eb9711ba905dba21ca1a8a0c960057c41cd23337/pip-26.3-py3-none-any.whl#sha256=f3b60b20ffaadd4415ed7957212a38ac63fa4c5fa375bd0f4a797777940fad13' && \
     test "$(python3 -c 'import pip; print(pip.__version__)')" = 26.3
 
-FROM python:3.15.3-bookworm@sha256:685b99956d784f6237ddf974377fde9aca9c8ebbc2a294fcc204c5e5d3b8db6c AS onnxruntime-wheels-full
+FROM python:3.15.3-bookworm@sha256:24821a1f4b9c4e486aa3f4229dee2c509587aa71e52141ed8bb7aca96f83ab14 AS onnxruntime-wheels-full
 
 ARG TARGETARCH
 ARG ONNX_LLVM_DEBIAN_VERSION=1:19.1.7-3~deb12u1
