@@ -42,7 +42,7 @@ That's it. Open your browser, sign in, start building.
 
 ## What's Inside
 
-🤖 **8 AI CLIs** — Claude Code 2.1.334, Gemini CLI 0.71.1, OpenAI Codex 0.172.0, Cursor `2026.12.01-2cce722`, TaskMaster AI 0.43.1, Junie 4269.1, OpenCode 1.19.6, Pi Coding Agent 1.7.0
+🤖 **8 AI CLIs** — Claude Code 2.1.358, Gemini CLI 0.71.1, OpenAI Codex 0.172.0, Cursor `2026.12.01-2cce722`, TaskMaster AI 0.43.1, Junie 4269.1, OpenCode 1.19.6, Pi Coding Agent 1.7.0
 
 🌐 **CloudCLI Web UI** — Access your AI coding agents from your Docker host at `127.0.0.1:3001`
 

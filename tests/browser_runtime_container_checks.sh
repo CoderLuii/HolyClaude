@@ -168,7 +168,7 @@ const fs = require('node:fs');
 const inventory = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
 const variant = process.argv[3];
 const common = {
-  '@cloudcli-ai/cloudcli': '1.37.11',
+  '@cloudcli-ai/cloudcli': '1.37.13',
   '@google/gemini-cli': '0.71.1',
   '@openai/codex': '0.172.0',
   concurrently: '10.0.7',
@@ -294,15 +294,15 @@ assert_libde265_version() {
 assert_runtime_identity() {
   require_eq "runtime user" "$(id -un)" "claude"
   python3 -m pip check
-  require_eq "application Python" "$(python3 --version)" "Python 3.15.2"
+  require_eq "application Python" "$(python3 --version)" "Python 3.15.3"
   require_eq "command -v chromium" "$(command -v chromium)" "/usr/bin/chromium"
   require_eq "CHROME_PATH" "${CHROME_PATH:-}" "/usr/bin/chromium"
   require_eq "PUPPETEER_EXECUTABLE_PATH" "${PUPPETEER_EXECUTABLE_PATH:-}" "/usr/bin/chromium"
   test -x /usr/bin/chromium
   test -x /usr/lib/chromium/chromium
   case "$(uname -m)" in
-    x86_64) chromium_debian_version="156.0.8078.114-1~deb12u1" ;;
-    aarch64) chromium_debian_version="156.0.8078.114-1~deb12u1" ;;
+    x86_64) chromium_debian_version="156.0.8078.159-1~deb12u1" ;;
+    aarch64) chromium_debian_version="156.0.8078.159-1~deb12u1" ;;
     *) fail "unsupported Chromium architecture: $(uname -m)" ;;
   esac
   require_eq "Chromium Debian package version" "$(dpkg-query -W -f='${Version}' chromium)" "$chromium_debian_version"
@@ -314,9 +314,9 @@ assert_runtime_identity() {
   local cloudcli_package_version
   cloudcli_version="$(cloudcli --version)"
   cloudcli_package_version="$(node -p "require('/usr/local/lib/node_modules/@cloudcli-ai/cloudcli/package.json').version")"
-  require_eq "CloudCLI package version" "$cloudcli_package_version" "1.37.11"
+  require_eq "CloudCLI package version" "$cloudcli_package_version" "1.37.13"
   require_eq "CloudCLI command version" "$cloudcli_version" "$cloudcli_package_version"
-  require_eq "Node version" "$(node --version)" "v26.14.0"
+  require_eq "Node version" "$(node --version)" "v26.15.1"
   require_eq "npm version" "$(npm --version)" "12.2.3"
   require_eq "npm tar package version" "$(node -p "require('/usr/local/lib/node_modules/npm/node_modules/tar/package.json').version")" "7.5.22"
   require_eq "npm tar dependency declaration" "$(node -p "require('/usr/local/lib/node_modules/npm/package.json').dependencies.tar")" "^7.5.22"
@@ -333,7 +333,7 @@ assert_runtime_identity() {
   require_eq "tree-sitter language pack" "$(python3 -c 'import importlib.metadata; print(importlib.metadata.version("tree-sitter-language-pack"))')" "1.28.0"
   require_eq "tqdm package version" "$(python3 -c 'import importlib.metadata; print(importlib.metadata.version("tqdm"))')" "4.70.1"
   require_eq "fzf version" "$(fzf --version | awk '{print $1}')" "0.75.0"
-  require_eq "Claude Code version" "$(claude --version | awk '{print $1}')" "2.1.334"
+  require_eq "Claude Code version" "$(claude --version | awk '{print $1}')" "2.1.358"
   require_eq "GitHub CLI version" "$(gh --version | awk 'NR == 1 {print $3}')" "2.106.0"
   require_eq "Cursor Agent build" "$(cursor-agent --version)" "2026.12.01-2cce722"
   local web_terminal_esbuild_arch
@@ -347,8 +347,8 @@ assert_runtime_identity() {
   node -e "const esbuild = require('${web_terminal_esbuild_root}/esbuild'); const result = esbuild.transformSync('const value: number = 1', { loader: 'ts' }); if (!result.code.includes('const value = 1')) throw new Error('Web Terminal esbuild transform failed');"
   web_terminal_esbuild_sha256="$(sha256sum "${web_terminal_esbuild_root}/esbuild/bin/esbuild" | cut -d' ' -f1)"
   require_eq "Web Terminal esbuild binary hashes" "$(sha256sum "${web_terminal_esbuild_root}/@esbuild/linux-${web_terminal_esbuild_arch}/bin/esbuild" | cut -d' ' -f1)" "$web_terminal_esbuild_sha256"
-  node -e "const { readFileSync } = require('node:fs'); for (const path of ['${web_terminal_esbuild_root}/esbuild/bin/esbuild', '${web_terminal_esbuild_root}/@esbuild/linux-${web_terminal_esbuild_arch}/bin/esbuild']) { if (!readFileSync(path).includes(Buffer.from('go1.27.4'))) throw new Error(path + ' was not rebuilt with Go 1.27.4'); }"
-  evidence "web_terminal_esbuild_go=go1.27.4"
+  node -e "const { readFileSync } = require('node:fs'); for (const path of ['${web_terminal_esbuild_root}/esbuild/bin/esbuild', '${web_terminal_esbuild_root}/@esbuild/linux-${web_terminal_esbuild_arch}/bin/esbuild']) { if (!readFileSync(path).includes(Buffer.from('go1.27.5'))) throw new Error(path + ' was not rebuilt with Go 1.27.5'); }"
+  evidence "web_terminal_esbuild_go=go1.27.5"
   evidence "web_terminal_esbuild_transform=ok"
   evidence "web_terminal_esbuild_sha256=$web_terminal_esbuild_sha256"
   if [ "$VARIANT" = "full" ]; then

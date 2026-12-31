@@ -51,8 +51,8 @@ Mosh is not a daemon. The `mosh-server` wrapper only runs when `HOLYCLAUDE_MOSH_
 
 ## CloudCLI Runtime
 
-The candidate installs official CloudCLI `1.37.11` from npm using the committed
-`vendor/locks/cloudcli-1.37.11/package-lock.json` and an exact install-script
+The candidate installs official CloudCLI `1.37.13` from npm using the committed
+`vendor/locks/cloudcli-1.37.13/package-lock.json` and an exact install-script
 allowlist. The release workflow binds the package integrity and dependency graph
 to the build inputs. Update HolyClaude with `docker compose pull && docker compose up -d`.
 

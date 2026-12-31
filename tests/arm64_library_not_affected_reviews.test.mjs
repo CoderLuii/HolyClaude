@@ -17,7 +17,7 @@ const components = [
   {
     slug: 'libtiff6',
     name: 'libtiff6',
-    version: '4.5.0-6+deb12u4',
+    version: '4.5.0-6+deb12u5',
     vulnerabilities: ['CVE-2026-52490'],
     rationale: /tools\/tiffcrop\.c.*libtiff-tools.*contains only libtiff\.so\.6/,
   },
@@ -103,7 +103,7 @@ test('guards both architectures and binds exact ARM64 library payloads', () => {
     /62ef2b9108270573f45b92c84b59ab897e29b71e2c22b2e3e5dcef07fb141430/,
     /9331ae738c166e786f2bae7e28777f680e8582a42139f48921c0ae47b1f3efa0/,
     /libtiff\.so\.6\.0\.0/,
-    /c56e31d69b7ad5fe570edf3ee145b0fa67bffa9b1e99aa6ca14798ec2ea1cddf/,
+    /d92b43fad912eb4fa1cf8d88b2f71e5280212c9d57c681478a680d4e4b266a66/,
     /Machine:\[\[:space:\]\]\+AArch64\$/,
     /unexpected libevent-extra package/,
     /unexpected libevent_extra library/,

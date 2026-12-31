@@ -60,7 +60,7 @@ fi
 test "$(dpkg-query -S /usr/bin/tmux | cut -d: -f1)" = tmux
 ldd /usr/bin/tmux | grep -Fq "$libevent_core_path"
 
-require_package libtiff6 '4.5.0-6+deb12u4'
+require_package libtiff6 '4.5.0-6+deb12u5'
 if dpkg-query -W -f='${Status}' libtiff-tools 2>/dev/null | grep -Fq 'install ok installed'; then
   echo 'unexpected libtiff-tools package' >&2
   exit 1
@@ -75,7 +75,7 @@ libtiff_path="$(ldconfig -p | awk '/libtiff\.so\.6 / && !found { path = $NF; fou
 test -n "$libtiff_path"
 if test "$architecture" = arm64; then
   test "$(readlink -f "$libtiff_path")" = "$library_dir/libtiff.so.6.0.0"
-  test "$(sha256sum "$libtiff_path" | cut -d' ' -f1)" = c56e31d69b7ad5fe570edf3ee145b0fa67bffa9b1e99aa6ca14798ec2ea1cddf
+  test "$(sha256sum "$libtiff_path" | cut -d' ' -f1)" = d92b43fad912eb4fa1cf8d88b2f71e5280212c9d57c681478a680d4e4b266a66
   readelf -h "$libtiff_path" | grep -Eq 'Machine:[[:space:]]+AArch64$'
 fi
 if nm -D --defined-only "$libtiff_path" | grep -Eq ' (process_command_opts|writeImageSections|getCropOffsets)$'; then

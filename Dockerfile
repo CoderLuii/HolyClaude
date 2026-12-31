@@ -9,7 +9,7 @@
 
 ARG VARIANT=full
 
-FROM golang:1.27.4-bookworm@sha256:ce59b41415e2524ae99926fe1f37ce48ba8c194dcbd2a56a65436cdcefa2bd34 AS esbuild-builder
+FROM golang:1.27.5-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f AS esbuild-builder
 
 ARG TARGETARCH
 RUN case "$TARGETARCH" in amd64) ;; arm64) ;; *) echo "Unsupported TARGETARCH: $TARGETARCH" >&2; exit 1;; esac; \
@@ -21,7 +21,7 @@ RUN case "$TARGETARCH" in amd64) ;; arm64) ;; *) echo "Unsupported TARGETARCH: $
       test "$("/out/${ESBUILD_VERSION}/esbuild" --version)" = "$ESBUILD_VERSION"; \
     done
 
-FROM node:26.14.0-bookworm-slim@sha256:c54438ba7af5c051f986abcbd084d07111a0c442343f3c27941806a4dddcb57c AS ffmpeg-security-builder
+FROM node:26.15.1-bookworm-slim@sha256:91800df00693b328158b9ed5ed77eb28d63afdba500fed37789eed57dc17e214 AS ffmpeg-security-builder
 ENV DEBIAN_FRONTEND=noninteractive
 ARG TARGETARCH
 ARG VARIANT
@@ -56,11 +56,11 @@ RUN mkdir -p /opt/ffmpeg && if [ "$VARIANT" = full ]; then apt-get update && \
       libvulkan-dev glslang-tools spirv-headers liblcms2-dev && \
     /usr/local/bin/build-ffmpeg-upstream.sh; fi
 
-FROM python:3.15.2-slim-bookworm@sha256:498829c717b1e59fc42f0e7865eafe4e04ca0f70a3769d4ae70ba218df54507c AS python-runtime
+FROM python:3.15.3-slim-bookworm@sha256:703fe652e2a2e47adbeaad9e7513221004a80f013c7c2e01a5ddccf2854c43cc AS python-runtime
 RUN python3 -m pip install --no-cache-dir 'https://files.pythonhosted.org/packages/07/25/ee8c38ae72d66b844ce8eb9711ba905dba21ca1a8a0c960057c41cd23337/pip-26.3-py3-none-any.whl#sha256=f3b60b20ffaadd4415ed7957212a38ac63fa4c5fa375bd0f4a797777940fad13' && \
     test "$(python3 -c 'import pip; print(pip.__version__)')" = 26.3
 
-FROM python:3.15.2-bookworm@sha256:2bf848386eab766326ae3fc2f061788ae858d7945aefce74967d4a861ebdad12 AS onnxruntime-wheels-full
+FROM python:3.15.3-bookworm@sha256:685b99956d784f6237ddf974377fde9aca9c8ebbc2a294fcc204c5e5d3b8db6c AS onnxruntime-wheels-full
 
 ARG TARGETARCH
 ARG ONNX_LLVM_DEBIAN_VERSION=1:19.1.7-3~deb12u1
@@ -78,10 +78,10 @@ RUN mkdir /wheels
 
 FROM onnxruntime-wheels-${VARIANT} AS onnxruntime-builder
 
-FROM node:26.14.0-bookworm-slim@sha256:c54438ba7af5c051f986abcbd084d07111a0c442343f3c27941806a4dddcb57c
+FROM node:26.15.1-bookworm-slim@sha256:91800df00693b328158b9ed5ed77eb28d63afdba500fed37789eed57dc17e214
 
 COPY --from=python-runtime /usr/local/ /usr/local/
-RUN test "$(python3 --version)" = "Python 3.15.2" && \
+RUN test "$(python3 --version)" = "Python 3.15.3" && \
     python3 -m pip --version >/dev/null
 
 
@@ -93,18 +93,18 @@ ARG S6_ARCHIVE_SHA256_ARM64=b17f17a82e7a515c682a91edaf2ffdabb73f891981b6c1fd7121
 ARG FZF_VERSION=0.75.0
 ARG FZF_ARCHIVE_SHA256_AMD64=0d6640f83582d991cf429754baad64b07e3a4e439a6019670f4b91da1314141c
 ARG FZF_ARCHIVE_SHA256_ARM64=bd0717badb6a5620387e014bb94209aac4d9eab6ab77b5348eabb0833aeb4d59
-ARG CHROMIUM_DEBIAN_VERSION_AMD64=156.0.8078.114-1~deb12u1
-ARG CHROMIUM_DEBIAN_VERSION_ARM64=156.0.8078.114-1~deb12u1
-ARG CHROMIUM_PACKAGE_SHA256_AMD64=0a8cda4db34125e8cd0cb710c3379538bb94f06eb5cc440d921860bcdc2273e7
-ARG CHROMIUM_PACKAGE_SHA256_ARM64=8f0d7ee17b7f21cc6a95d90a98fdc1a597728d354546eaaa5fc4d7b3c97f5dbc
-ARG CHROMIUM_COMMON_PACKAGE_SHA256_AMD64=fe9713b01e8336384848ca9ff4c073d9a36113c71ebf6e1f1e54e8d294b675ae
-ARG CHROMIUM_COMMON_PACKAGE_SHA256_ARM64=a8e87bd1c04b739f1ae9a17eda1b8a0f1c67a793b020bb742d33b474cb37f501
-ARG CHROMIUM_SANDBOX_PACKAGE_SHA256_AMD64=95cf0fa4de92426ea4d6aa2b84f84696ef989b853129242c966bab4f3b2264ad
-ARG CHROMIUM_SANDBOX_PACKAGE_SHA256_ARM64=f7cd61ac0a94aec31083cb9085bca827fbe57988649aa094801c6531577c55d1
-ARG CLAUDE_CODE_VERSION=2.1.334
+ARG CHROMIUM_DEBIAN_VERSION_AMD64=156.0.8078.159-1~deb12u1
+ARG CHROMIUM_DEBIAN_VERSION_ARM64=156.0.8078.159-1~deb12u1
+ARG CHROMIUM_PACKAGE_SHA256_AMD64=9ba47e834fccfc539891a6d9b4c6deccf1fc950861e949ace77ef3337839c123
+ARG CHROMIUM_PACKAGE_SHA256_ARM64=33805c284a66808b9a0d4a0be6247a16f752f03c239c245ff1718ba6ad096881
+ARG CHROMIUM_COMMON_PACKAGE_SHA256_AMD64=415cb102cdc4e7b1f1fd3ae89a6209b01213da781998c5b1989f59f2b89f0bb9
+ARG CHROMIUM_COMMON_PACKAGE_SHA256_ARM64=c5e53cd0a17196418040430cc0dd89deb651b16ffb0c1261c1d123dcc01be0f9
+ARG CHROMIUM_SANDBOX_PACKAGE_SHA256_AMD64=89543265af28ef6eefb93cbb32fb61b766e7644a138605425ba41b25c4838a1b
+ARG CHROMIUM_SANDBOX_PACKAGE_SHA256_ARM64=f8cf89bbf8205270152a09ffc8499f81dff703a7724f976b5016e0fdc5596570
+ARG CLAUDE_CODE_VERSION=2.1.358
 ARG CLAUDE_INSTALLER_SHA256=2c5506d110560bf618bbe88f678f2c2a0047c86a9c6585fc84976120b1de0b44
-ARG CLAUDE_BINARY_SHA256_AMD64=38f89b5acce0c658cd0145adb53b27bcd26fa046f068d858f2df98c9f0467b05
-ARG CLAUDE_BINARY_SHA256_ARM64=a15c00ae43f61525d9820ba3b7c723093228dcb5ed26c1285ca9760f7c95adf9
+ARG CLAUDE_BINARY_SHA256_AMD64=b4867406bbf4053e627d466a46dde08b509962e4f0cd240deefc08ed440617d5
+ARG CLAUDE_BINARY_SHA256_ARM64=8e28298e689f84b8fbe66f09ecf9acade601a50383a2bf4631bb33dd1c21c401
 ARG JUNIE_VERSION=4269.1
 ARG JUNIE_ARCHIVE_SHA256_AMD64=415af564525ec87ccc57fb95b2e0205ca538f924b8089e27388c092fa36d0783
 ARG JUNIE_ARCHIVE_SHA256_ARM64=b949a110614aac28f7a9967e0a7b98fc48cf069453efe4e5168dde57002b5811
@@ -523,7 +523,7 @@ RUN CURSOR_ASSET_ARCH=$(case "$TARGETARCH" in amd64) echo "x64";; arm64) echo "a
     rm -f "$CURSOR_DIR/node" && \
     ln -s /usr/local/bin/node "$CURSOR_DIR/node" && \
     test "$(readlink -f "$CURSOR_DIR/node")" = "$(readlink -f /usr/local/bin/node)" && \
-    test "$("$CURSOR_DIR/node" --version)" = "v26.14.0" && \
+    test "$("$CURSOR_DIR/node" --version)" = "v26.15.1" && \
     test "$(cursor-agent --version)" = "$CURSOR_BUILD_ID" && \
     cursor-agent --help >/dev/null && \
     rm -f /tmp/cursor-agent.tar.gz
@@ -662,12 +662,12 @@ RUN set -eux; \
     rm -f /tmp/patch-global-node-security-dependencies.mjs
 
 # ---------- CloudCLI (web UI for Claude Code) ----------
-ARG CLOUDCLI_VERSION=1.37.11
-COPY vendor/locks/cloudcli-1.37.11/ /opt/holyclaude/cloudcli/
+ARG CLOUDCLI_VERSION=1.37.13
+COPY vendor/locks/cloudcli-1.37.13/ /opt/holyclaude/cloudcli/
 RUN cd /opt/holyclaude/cloudcli && \
-    echo "cfbe968ef4cae1f4b293b63878dc8f65798b02e24965127fe7aeb245bd24329d  package-lock.json" | sha256sum -c - && \
-    echo "f5e5ec10081beaea7bd70f1ad1c976f5cee80e19da7ec166cd9795f0fcf5b1d6  package.json" | sha256sum -c - && \
-    node -e "const entry = require('./package-lock.json').packages['node_modules/@cloudcli-ai/cloudcli']; if (entry.version !== '$CLOUDCLI_VERSION' || entry.integrity !== 'sha512-dmyZ7O8sVtyTKSQoEboT6EQ4BGypYYy83DTxxabzXW1dMe1Ycd3JhDtSiuXejs7ukt+ZvNDkURGoj4ryssMslQ==') throw Error('Unexpected CloudCLI package')" && \
+    echo "828adec6ddef528d7fed4494475effd4800011ce5e0d7effda2b2f742c903bb8  package-lock.json" | sha256sum -c - && \
+    echo "7f15091e2e7c56bdc568f979cad2df4e9335848c4f0e3af825d434e27d568f78  package.json" | sha256sum -c - && \
+    node -e "const entry = require('./package-lock.json').packages['node_modules/@cloudcli-ai/cloudcli']; if (entry.version !== '$CLOUDCLI_VERSION' || entry.integrity !== 'sha512-kUXZWZF15WNhgx8uwQCFGLUMyHSj25q2ROoyURPXUNGWrgstYVxAhZ5dS5sJm3qxqYiiLa8tNuYPwwY1ARPbxg==') throw Error('Unexpected CloudCLI package')" && \
     npm_config_build_from_source=true npm_config_nodedir=/usr/local npm ci --omit=dev --strict-allow-scripts --allow-remote=all --allow-file=none --allow-git=none --allow-directory=none && \
     node -e "const db = require('better-sqlite3')(':memory:'); db.close(); require('node-pty'); if (!require('bcrypt').compareSync('test', require('bcrypt').hashSync('test',4))) process.exit(1)" && \
     node --input-type=module -e "import { rgPath } from '@vscode/ripgrep'; import { execFileSync } from 'node:child_process'; execFileSync(rgPath, ['--version'], {stdio:'inherit'})" && \
@@ -771,6 +771,6 @@ HEALTHCHECK --interval=30s --timeout=5s --start-period=30s --retries=3 \
 # ---------- s6-overlay as PID 1 ----------
 ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
 
-ARG HOLYCLAUDE_VERSION=1.7.1
+ARG HOLYCLAUDE_VERSION=1.7.2
 LABEL org.opencontainers.image.source=https://github.com/CoderLuii/HolyClaude
 LABEL org.opencontainers.image.version=${HOLYCLAUDE_VERSION}

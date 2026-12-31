@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { validateRegistryLock, verifyOfficialInputs } from '../scripts/verify-cloudcli-official-inputs.mjs';
 
-const directory = 'vendor/locks/cloudcli-1.37.11/';
+const directory = 'vendor/locks/cloudcli-1.37.13/';
 const manifest = JSON.parse(readFileSync(directory + 'package.json'));
 const lock = JSON.parse(readFileSync(directory + 'package-lock.json'));
 

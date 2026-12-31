@@ -75,7 +75,7 @@ docker run --rm -v "$PWD:/repo:ro" -w /repo rhysd/actionlint@sha256:b1934ee5f1c5
 
 ## Prepare the next version
 
-After `v1.7.1`, the next patch is normally `v1.7.2`. Keep single-digit version
+After `v1.7.2`, the next patch is normally `v1.7.3`. Keep single-digit version
 segments and check that the chosen version has not already been published.
 Update `Dockerfile` (`HOLYCLAUDE_VERSION`), `contracts/product-facts.json`,
 `docs/CHANGELOG.md`, the reviewed inventory/policy, release arguments, local
@@ -83,9 +83,9 @@ receipt validators and their release-identity fixtures together.
 
 Approve the exact immediate parent from canonical `master`. Separately verify
 the previous published tag and its commit. These identities can differ when
-workflow or documentation maintenance landed after that tag. The `v1.7.1`
-guards name parent `4c6e1ac32598578075603dbe6c100f766e824a25` and previous
-`v1.7.0` tag `19a63d11951e6d87e1a92ebbdcf855ce76dbd1be`; a later release must
+workflow or documentation maintenance landed after that tag. The `v1.7.2`
+guards name parent `c55d08a5cc7730f0ac7884e6f206d2b0db556a5f` and previous
+`v1.7.1` tag `194ca7597ae8feb0d794b55a170d8f3ac238a99d`; a later release must
 review and replace both values rather than reuse them. Exercise the actual
 branch/tag Git guards locally before the release push. Retain the separate
 CloudCLI/FFmpeg artifact baseline `20e9e10681aec9b091bb54da8755f8a1c59f69bb`.

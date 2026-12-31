@@ -10,15 +10,15 @@ const sourceWorkflow = readFileSync('.github/workflows/source-security.yml', 'ut
 const browserRuntimeChecks = readFileSync('tests/browser_runtime_container_checks.sh', 'utf8');
 const nodeSecurityOverlay = readFileSync('scripts/patch-global-node-security-dependencies.mjs', 'utf8');
 
-test('v1.7.1 pins the qualified runtime, browser, scanner, and tool refresh', () => {
+test('v1.7.2 pins the qualified runtime, browser, scanner, and tool refresh', () => {
   for (const value of [
-    'golang:1.27.4-bookworm@sha256:ce59b41415e2524ae99926fe1f37ce48ba8c194dcbd2a56a65436cdcefa2bd34',
-    'node:26.14.0-bookworm-slim@sha256:c54438ba7af5c051f986abcbd084d07111a0c442343f3c27941806a4dddcb57c',
-    'python:3.15.2-slim-bookworm@sha256:498829c717b1e59fc42f0e7865eafe4e04ca0f70a3769d4ae70ba218df54507c',
-    'ARG HOLYCLAUDE_VERSION=1.7.1',
-    'ARG CHROMIUM_DEBIAN_VERSION_AMD64=156.0.8078.114-1~deb12u1',
-    'ARG CHROMIUM_DEBIAN_VERSION_ARM64=156.0.8078.114-1~deb12u1',
-    'ARG CLAUDE_CODE_VERSION=2.1.334',
+    'golang:1.27.5-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f',
+    'node:26.15.1-bookworm-slim@sha256:91800df00693b328158b9ed5ed77eb28d63afdba500fed37789eed57dc17e214',
+    'python:3.15.3-slim-bookworm@sha256:703fe652e2a2e47adbeaad9e7513221004a80f013c7c2e01a5ddccf2854c43cc',
+    'ARG HOLYCLAUDE_VERSION=1.7.2',
+    'ARG CHROMIUM_DEBIAN_VERSION_AMD64=156.0.8078.159-1~deb12u1',
+    'ARG CHROMIUM_DEBIAN_VERSION_ARM64=156.0.8078.159-1~deb12u1',
+    'ARG CLAUDE_CODE_VERSION=2.1.358',
     'ARG JUNIE_VERSION=4269.1',
     'ARG GITHUB_CLI_VERSION=2.106.0',
     'ARG ATUIN_VERSION=18.25.1',
@@ -42,13 +42,13 @@ test('v1.7.1 pins the qualified runtime, browser, scanner, and tool refresh', ()
 
   assert.doesNotMatch(dockerfile, /golang:1\.27\.3-bookworm/);
 
-  assert.equal(facts.release.tag, 'v1.7.1');
-  assert.equal(facts.release.dockerVersion, '1.7.1');
-  assert.match(immutableInputs, /^release: v1\.7\.1$/m);
-  assert.match(publishWorkflow, /SYFT_VERSION: 1\.57\.2/);
-  assert.match(publishWorkflow, /GRYPE_VERSION: 0\.122\.1/);
-  assert.match(sourceWorkflow, /SYFT_VERSION: 1\.57\.2/);
-  assert.match(sourceWorkflow, /GRYPE_VERSION: 0\.122\.1/);
+  assert.equal(facts.release.tag, 'v1.7.2');
+  assert.equal(facts.release.dockerVersion, '1.7.2');
+  assert.match(immutableInputs, /^release: v1\.7\.2$/m);
+  assert.match(publishWorkflow, /SYFT_VERSION: 1\.58\.0/);
+  assert.match(publishWorkflow, /GRYPE_VERSION: 0\.124\.0/);
+  assert.match(sourceWorkflow, /SYFT_VERSION: 1\.58\.0/);
+  assert.match(sourceWorkflow, /GRYPE_VERSION: 0\.124\.0/);
 });
 
 test('Prisma and PM2 use their fixed official dependency trees without overlays', () => {
@@ -65,7 +65,7 @@ test('Prisma and PM2 use their fixed official dependency trees without overlays'
 test('the release preserves pinned Playwright, official CloudCLI, and existing patch boundaries', () => {
   assert.match(dockerfile, /playwright@1\.65\.1/);
   assert.match(dockerfile, /playwright==1\.65\.2/);
-  assert.match(dockerfile, /ARG CLOUDCLI_VERSION=1\.37\.11/);
+  assert.match(dockerfile, /ARG CLOUDCLI_VERSION=1\.37\.13/);
   assert.doesNotMatch(dockerfile, /patch-cloudcli-minimax-models/);
   assert.match(dockerfile, /FFMPEG_BACKPORT_VERSION=7:5\.1\.9-0\+deb12u1\+holyclaude2/);
 });

@@ -22,13 +22,13 @@ const expectedReviews = [
       id: `v160-slim-amd64-util-linux-${vulnerability.toLowerCase()}-not-affected`,
       vulnerability,
       names: utilLinuxNames,
-      version: '2.38.1-5+deb12u3',
+      version: '2.38.1-5+deb12u4',
     },
     {
       id: `v160-slim-amd64-bsdutils-${vulnerability.toLowerCase()}-not-affected`,
       vulnerability,
       names: ['bsdutils'],
-      version: '1:2.38.1-5+deb12u3',
+      version: '1:2.38.1-5+deb12u4',
     },
   ]),
   {
@@ -56,7 +56,7 @@ const expectedReviews = [
     id: 'v160-slim-amd64-libtiff6-cve-2026-52490-not-affected',
     vulnerability: 'CVE-2026-52490',
     names: ['libtiff6'],
-    version: '4.5.0-6+deb12u4',
+    version: '4.5.0-6+deb12u5',
   },
 ];
 

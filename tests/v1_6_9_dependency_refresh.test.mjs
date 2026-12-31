@@ -15,10 +15,10 @@ test('the paired official Playwright update binds both bundled driver architectu
 });
 
 test('the official LTS runtime update leaves the retained custom builders pinned', () => {
-  assert.match(dockerfile, /FROM node:26\.14\.0-bookworm-slim@sha256:c54438ba7af5c051f986abcbd084d07111a0c442343f3c27941806a4dddcb57c/);
-  assert.match(dockerfile, /FROM golang:1\.27\.4-bookworm@sha256:ce59b41415e2524ae99926fe1f37ce48ba8c194dcbd2a56a65436cdcefa2bd34 AS esbuild-builder/);
-  assert.match(dockerfile, /FROM node:26\.14\.0-bookworm-slim@sha256:c54438ba7af5c051f986abcbd084d07111a0c442343f3c27941806a4dddcb57c AS ffmpeg-security-builder/);
-  assert.match(dockerfile, /COPY vendor\/locks\/cloudcli-1\.37\.11\/ \/opt\/holyclaude\/cloudcli\//);
+  assert.match(dockerfile, /FROM node:26\.15\.1-bookworm-slim@sha256:91800df00693b328158b9ed5ed77eb28d63afdba500fed37789eed57dc17e214/);
+  assert.match(dockerfile, /FROM golang:1\.27\.5-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f AS esbuild-builder/);
+  assert.match(dockerfile, /FROM node:26\.15\.1-bookworm-slim@sha256:91800df00693b328158b9ed5ed77eb28d63afdba500fed37789eed57dc17e214 AS ffmpeg-security-builder/);
+  assert.match(dockerfile, /COPY vendor\/locks\/cloudcli-1\.37\.13\/ \/opt\/holyclaude\/cloudcli\//);
 });
 
 test('stable APIs and retained overlay owners are preserved', () => {
@@ -28,6 +28,6 @@ test('stable APIs and retained overlay owners are preserved', () => {
     'vercel@68.0.0',
     'netlify-cli@27.22.0',
     '@earendil-works/pi-coding-agent@1.7.0',
-    'ARG CLOUDCLI_VERSION=1.37.11',
+    'ARG CLOUDCLI_VERSION=1.37.13',
   ]) assert.ok(dockerfile.includes(pin), `missing retained input ${pin}`);
 });

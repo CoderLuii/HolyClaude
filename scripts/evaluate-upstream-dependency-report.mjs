@@ -7,10 +7,10 @@ import { fileURLToPath } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
 import { validateReport } from './evaluate-security-report.mjs';
 
-const EXPECTED_RELEASE = 'v1.7.1';
-const EXPECTED_SYFT_VERSION = '1.57.2';
-const EXPECTED_GRYPE_VERSION = '0.122.1';
-const EXPECTED_GRYPE_DB_SCHEMA_VERSION = 'v6.1.10';
+const EXPECTED_RELEASE = 'v1.7.2';
+const EXPECTED_SYFT_VERSION = '1.58.0';
+const EXPECTED_GRYPE_VERSION = '0.124.0';
+const EXPECTED_GRYPE_DB_SCHEMA_VERSION = 'v6.1.11';
 const SEVERITIES = ['Unknown', 'Negligible', 'Low', 'Medium', 'High', 'Critical'];
 const TYPES = new Set(['binary', 'deb', 'go-module', 'java-archive', 'npm', 'python']);
 const VARIANTS = new Set(['full', 'slim']);

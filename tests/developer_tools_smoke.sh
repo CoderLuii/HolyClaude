@@ -101,7 +101,7 @@ const nativeBinary = path.join(moduleRoot, nativePackageName, 'bin', 'vercel');
 
 async function main() {
   const installedNpmVersion = execFileSync('npm', ['--version'], { encoding: 'utf8' }).trim();
-  assert.equal(process.version, 'v26.14.0', 'unexpected Node version');
+  assert.equal(process.version, 'v26.15.1', 'unexpected Node version');
   assert.equal(installedNpmVersion, '12.2.3', 'unexpected npm version');
   assert.equal(easPackage.version, '27.11.0', 'unexpected EAS version');
   assert.equal(vercelPackage.version, '68.0.0', 'unexpected Vercel version');

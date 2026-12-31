@@ -7,9 +7,9 @@ HolyClaude source checks, artifact integrity and runtime tests still block deliv
 
 ## Selected maintenance updates
 
-Node advances to 26.14.0 in the runtime image and FFmpeg builder.
-Cursor Agent 2026.12.01-2cce722 uses the shared 26.14.0 runtime.
-Claude Code 2.1.334, Gemini CLI 0.71.1, Codex 0.172.0 and OpenCode 1.19.6
+Node advances to 26.15.1 in the runtime image and FFmpeg builder.
+Cursor Agent 2026.12.01-2cce722 uses the shared 26.15.1 runtime.
+Claude Code 2.1.358, Gemini CLI 0.71.1, Codex 0.172.0 and OpenCode 1.19.6
 use their official upstream payloads. TaskMaster AI remains at 0.43.1.
 Credential-free version and command checks are part of native validation.
 
@@ -66,8 +66,8 @@ checks. Full/Slim image qualification on both architectures remains required.
 
 ## CloudCLI candidate
 
-The candidate installs the official `@cloudcli-ai/cloudcli@1.37.11` package
-using `npm ci` with the committed `vendor/locks/cloudcli-1.37.11/package-lock.json`.
+The candidate installs the official `@cloudcli-ai/cloudcli@1.37.13` package
+using `npm ci` with the committed `vendor/locks/cloudcli-1.37.13/package-lock.json`.
 The lock records registry integrity for every dependency, including the Linux
 `amd64` and `arm64` ripgrep packages. The root manifest limits lifecycle scripts
 to the CloudCLI package and its reviewed native dependencies.
@@ -94,7 +94,7 @@ does not force a new major version into another tool's installation.
 | ws | CloudCLI 8.23.1; retained next-on-pages security overlay 8.21.3 |
 
 The retained esbuild consumers still require 0.15.18, 0.18.20 and 0.25.12.
-Their binaries are rebuilt with Go 1.27.4. This updates the compiler without
+Their binaries are rebuilt with Go 1.27.5. This updates the compiler without
 changing the esbuild API expected by each consumer. The retained next-on-pages
 and Marp security overlays remain separately identified in the inventory;
 they are not new upstream fixes.
@@ -102,8 +102,9 @@ they are not new upstream fixes.
 ## Deferred replacements
 
 The existing Project Stats and Web Terminal artifacts remain pinned while
-their official replacements are evaluated. The runtime still uses the retained
-FFmpeg build while its complete official replacement is qualified.
+their official replacements are evaluated. FFmpeg 9.1 is the Full image
+default. The retained Debian build remains available under `/usr/bin` for
+legacy filters, models, and drivers.
 This maintenance does not add or extend their patches. Their modification
 notices remain in [THIRD-PARTY-NOTICES](../THIRD-PARTY-NOTICES).
 
@@ -119,7 +120,7 @@ contains security fixes that this official Sharp prebuild does not yet include.
 Those upstream findings remain accepted and unresolved; HolyClaude does not
 replace the bundled native library.
 
-Full builds use CPython 3.15.2 and PyMuPDF 2.2. The native Bookworm builder compiles ONNX Runtime 1.32.0 from Microsoft’s release commit `fab30a46491a40f5e4c968b80e8a59acbbb91b53` with its CPU and Azure execution providers. The Full package resolver verifies the wheel digest. Slim selects a separate stage without compiling ONNX Runtime.
+Full builds use CPython 3.15.3 and PyMuPDF 2.2. The native Bookworm builder compiles ONNX Runtime 1.32.0 from Microsoft’s release commit `fab30a46491a40f5e4c968b80e8a59acbbb91b53` with its CPU and Azure execution providers. The Full package resolver verifies the wheel digest. Slim selects a separate stage without compiling ONNX Runtime.
 
 The ARM64 wheel builder uses Bookworm Clang 19 and LLD 19 at
 `1:19.1.7-3~deb12u1`. GCC 12 crashes while optimizing an upstream KleidiAI
@@ -141,12 +142,12 @@ Node Playwright 1.65.1 and Python Playwright 1.65.2 use driver 1.65.1 and Chromi
 revision 1255. The official Python wheel bundles Node 26.13.1; the immutable input inventory records the wheel and driver
 hashes for each architecture. Junie uses the official 4269.1 Nightly archives.
 
-The esbuild rebuild stage uses the digest-pinned official Go 1.27.4 Bookworm
+The esbuild rebuild stage uses the digest-pinned official Go 1.27.5 Bookworm
 image. It compiles the retained esbuild owner versions 0.15.18, 0.18.20, and
 0.25.12 from their upstream Go modules.
 
 The image uses fzf 0.75.0, yq 4.54.3, Atuin 18.25.1, and GitHub CLI 2.106.0.
-The source and release workflows use Syft 1.57.2 and Grype 0.122.1.
+The source and release workflows use Syft 1.58.0 and Grype 0.124.0.
 The opt-in Docker client image uses Docker CLI 29.10.1 and Compose 5.8.1 from
 Docker's signed Bookworm repository.
 

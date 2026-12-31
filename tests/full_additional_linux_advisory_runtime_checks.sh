@@ -46,11 +46,11 @@ for package in libaom3 libaom-dev; do
   require_package "$package" '3.6.0-1+deb12u3' "$architecture"
 done
 
-require_package bsdutils '1:2.38.1-5+deb12u3' "$architecture"
+require_package bsdutils '1:2.38.1-5+deb12u4' "$architecture"
 for package in \
   libblkid-dev libblkid1 libfdisk1 libmount-dev libmount1 libsmartcols1 \
   libuuid1 mount util-linux util-linux-extra uuid-dev; do
-  require_package "$package" '2.38.1-5+deb12u3' "$architecture"
+  require_package "$package" '2.38.1-5+deb12u4' "$architecture"
 done
 
 for package in zlib1g zlib1g-dev; do

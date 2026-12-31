@@ -30,28 +30,28 @@ const cloudcliManifest = JSON.parse(read('vendor/artifacts/cloudcli-account-mana
 
 test('updates runtime Node while preserving custom builder provenance', () => {
   const buildImage = 'node:26.9.0-bookworm-slim@sha256:c8fedd782bcd1b68d8a7d1ed2577b5f820eba820871323f605292651ff11e3c6';
-  const runtimeImage = 'node:26.14.0-bookworm-slim@sha256:c54438ba7af5c051f986abcbd084d07111a0c442343f3c27941806a4dddcb57c';
+  const runtimeImage = 'node:26.15.1-bookworm-slim@sha256:91800df00693b328158b9ed5ed77eb28d63afdba500fed37789eed57dc17e214';
   assert.match(cloudcliArtifactBuilder, /const expectedBuildImage = 'node:26\.9\.0-bookworm-slim@sha256:c8fedd782bcd1b68d8a7d1ed2577b5f820eba820871323f605292651ff11e3c6'/);
   assert.match(cloudcliArtifactContainerBuilder, /const buildImage = 'node:26\.9\.0-bookworm-slim@sha256:c8fedd782bcd1b68d8a7d1ed2577b5f820eba820871323f605292651ff11e3c6'/);
   assert.equal(dockerfile.match(/^FROM node:[^\r\n]+/gm)?.filter((line) => line === `FROM ${runtimeImage}`).length, 1);
-  assert.match(dockerfile, /^FROM node:26\.14\.0-bookworm-slim@sha256:c54438ba7af5c051f986abcbd084d07111a0c442343f3c27941806a4dddcb57c AS ffmpeg-security-builder$/m);
-  assert.match(dockerfile, /test "\$\("\$CURSOR_DIR\/node" --version\)" = "v26\.14\.0"/);
-  assert.match(runtimeChecks, /require_eq "Node version" "\$\(node --version\)" "v26\.14\.0"/);
-  assert.match(developerToolsSmoke, /assert\.equal\(process\.version, 'v26\.14\.0'/);
+  assert.match(dockerfile, /^FROM node:26\.15\.1-bookworm-slim@sha256:91800df00693b328158b9ed5ed77eb28d63afdba500fed37789eed57dc17e214 AS ffmpeg-security-builder$/m);
+  assert.match(dockerfile, /test "\$\("\$CURSOR_DIR\/node" --version\)" = "v26\.15\.1"/);
+  assert.match(runtimeChecks, /require_eq "Node version" "\$\(node --version\)" "v26\.15\.1"/);
+  assert.match(developerToolsSmoke, /assert\.equal\(process\.version, 'v26\.15\.1'/);
   assert.doesNotMatch(architectureDocs, /Node 26\.8\.2 runtime/);
   assert.doesNotMatch(thirdPartyNotices, /Node 26\.8\.2 runtime|Version: 26\.8\.2 base image/);
-  assert.match(thirdPartyNotices, /## Node\.js[\s\S]{0,100}Version: 26\.14\.0 base image/);
+  assert.match(thirdPartyNotices, /## Node\.js[\s\S]{0,100}Version: 26\.15\.1 base image/);
   assert.equal(cloudcliManifest.build.image, buildImage);
   assert.equal(cloudcliManifest.build.node, 'v26.9.0');
-  assert.match(immutableInputs, /name: FFmpeg security builder\s+reference: node:26\.14\.0-bookworm-slim\s+digest: sha256:c54438ba7af5c051f986abcbd084d07111a0c442343f3c27941806a4dddcb57c\s+status: updated/);
-  assert.match(immutableInputs, /name: HolyClaude runtime\s+reference: node:26\.14\.0-bookworm-slim\s+digest: sha256:c54438ba7af5c051f986abcbd084d07111a0c442343f3c27941806a4dddcb57c/);
+  assert.match(immutableInputs, /name: FFmpeg security builder\s+reference: node:26\.15\.1-bookworm-slim\s+digest: sha256:91800df00693b328158b9ed5ed77eb28d63afdba500fed37789eed57dc17e214\s+status: updated/);
+  assert.match(immutableInputs, /name: HolyClaude runtime\s+reference: node:26\.15\.1-bookworm-slim\s+digest: sha256:91800df00693b328158b9ed5ed77eb28d63afdba500fed37789eed57dc17e214/);
 });
 
 test('pins the verified native binary candidates and runtime contracts', () => {
   for (const expected of [
-    'ARG CLAUDE_CODE_VERSION=2.1.334',
-    'ARG CLAUDE_BINARY_SHA256_AMD64=38f89b5acce0c658cd0145adb53b27bcd26fa046f068d858f2df98c9f0467b05',
-    'ARG CLAUDE_BINARY_SHA256_ARM64=a15c00ae43f61525d9820ba3b7c723093228dcb5ed26c1285ca9760f7c95adf9',
+    'ARG CLAUDE_CODE_VERSION=2.1.358',
+    'ARG CLAUDE_BINARY_SHA256_AMD64=b4867406bbf4053e627d466a46dde08b509962e4f0cd240deefc08ed440617d5',
+    'ARG CLAUDE_BINARY_SHA256_ARM64=8e28298e689f84b8fbe66f09ecf9acade601a50383a2bf4631bb33dd1c21c401',
     'ARG GITHUB_CLI_VERSION=2.106.0',
     'ARG GITHUB_CLI_PACKAGE_SHA256_AMD64=d76d387b8fe7619b9b7bfdf40883fa2b38f6e80cf773a3f4b1fcd5e8070ab346',
     'ARG GITHUB_CLI_PACKAGE_SHA256_ARM64=8951c515bd53f48b5b98803441d88673651beac96cebbc07a04c3311867148e5',
@@ -64,10 +64,10 @@ test('pins the verified native binary candidates and runtime contracts', () => {
     'ARG JUNIE_ARCHIVE_SHA256_ARM64=b949a110614aac28f7a9967e0a7b98fc48cf069453efe4e5168dde57002b5811',
   ]) assert.ok(dockerfile.includes(expected), `Dockerfile should bind ${expected}`);
 
-  assert.equal(productFacts.aiClis.find((cli) => cli.id === 'claude-code')?.version, '2.1.334');
+  assert.equal(productFacts.aiClis.find((cli) => cli.id === 'claude-code')?.version, '2.1.358');
   assert.equal(productFacts.aiClis.find((cli) => cli.id === 'cursor-agent')?.version, '2026.12.01-2cce722');
   assert.equal(productFacts.aiClis.find((cli) => cli.id === 'junie')?.version, '4269.1');
-  assert.match(runtimeChecks, /require_eq "Claude Code version"[^\n]+"2\.1\.334"/);
+  assert.match(runtimeChecks, /require_eq "Claude Code version"[^\n]+"2\.1\.358"/);
   assert.match(runtimeChecks, /require_eq "GitHub CLI version"[^\n]+"2\.106\.0"/);
   assert.match(runtimeChecks, /require_eq "Cursor Agent build"[^\n]+"2026\.12\.01-2cce722"/);
   assert.match(runtimeChecks, /require_eq "Junie build"[^\n]+"4269\.1"/);
@@ -88,12 +88,12 @@ test('preserves the historical Junie 3419.26 applicability guard', () => {
 
 test('pins the verified workflow scanner and action updates', () => {
   for (const expected of [
-    'SYFT_VERSION: 1.57.2',
-    'GRYPE_VERSION: 0.122.1',
-    'SYFT_SHA256_AMD64: ad92bd3ec1b94a3df01d4d0aec199afa9c42b72e86da436ff5f837914d32706b',
-    'SYFT_SHA256_ARM64: 8efe605309c98798e1ee0cffdcf8c05ca26819b4cd44c0b03650f1e963e9bdb6',
-    'GRYPE_SHA256_AMD64: f1ba7e2917ee1395618de20a98da0aa7c0fb1788927797651047c50502a37538',
-    'GRYPE_SHA256_ARM64: 819e5be3d9516432fedb7b6b56df7306c3a16607606dfc05826eefbb00e471da',
+    'SYFT_VERSION: 1.58.0',
+    'GRYPE_VERSION: 0.124.0',
+    'SYFT_SHA256_AMD64: 8bf6b1b9f1cd0b9eaca595f8f4b45f5d2815850a5b0f78d31fac0023772d24e8',
+    'SYFT_SHA256_ARM64: 3d9c44f7ce58599d3bd81461dfec1db79d0df5590485376831b079896448b1e2',
+    'GRYPE_SHA256_AMD64: eac3d7bfde660dcf286c32da3e470e1dd957fe5fe31bf4b32967587b35fb28fe',
+    'GRYPE_SHA256_ARM64: aa47fcf12b17facbb55c7d620ce2eb819e2bc4a2fd3f1b5a67c416532cb5f145',
     'docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1',
     'docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0',
   ]) assert.ok(workflow.includes(expected), `workflow should bind ${expected}`);
@@ -112,7 +112,7 @@ test('updates the optional Docker CLI and Compose plugin from signed repository 
 });
 
 test('uses the current signed Chromium 156 Bookworm security binaries', () => {
-  assert.match(dockerfile, /ARG CHROMIUM_DEBIAN_VERSION_AMD64=156\.0\.8078\.114-1~deb12u1/);
-  assert.match(dockerfile, /ARG CHROMIUM_DEBIAN_VERSION_ARM64=156\.0\.8078\.114-1~deb12u1/);
+  assert.match(dockerfile, /ARG CHROMIUM_DEBIAN_VERSION_AMD64=156\.0\.8078\.159-1~deb12u1/);
+  assert.match(dockerfile, /ARG CHROMIUM_DEBIAN_VERSION_ARM64=156\.0\.8078\.159-1~deb12u1/);
   assert.doesNotMatch(dockerfile, /153\.0\.8010\.52-1~deb12u1/);
 });

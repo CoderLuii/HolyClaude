@@ -15,7 +15,7 @@ reject_path() {
 reject_path "$runtime_modules/oxlint-tsgolint"
 reject_path "$runtime_modules/@oxlint-tsgolint"
 reject_path "$runtime_modules/.bin/tsgolint"
-test "$(cloudcli --version)" = '1.37.11'
+test "$(cloudcli --version)" = '1.37.13'
 
 report_path="$(mktemp)"
 trap 'rm -f "$report_path"' EXIT

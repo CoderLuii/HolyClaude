@@ -43,7 +43,7 @@ One command. Full AI development workstation. Claude Code, web UI, headless brow
 
 You know the drill. You want Claude Code. But you also want it in a browser. With a headless browser for screenshots and testing. With Playwright configured. With every AI CLI. With TypeScript, Python, deployment tools, database clients, GitHub CLI.
 
-v1.7.1 updates CloudCLI to 1.37.11, Node to 26.14.0, Python to 3.15.2 and the bundled AI and deployment tools. Node and Python Playwright use driver 1.65.1 with Debian Chromium 156.0.8078.114. The Docker client remains opt-in. See [official dependency updates](docs/official-dependency-updates.md) for the selected versions and upstream command changes.
+v1.7.2 updates CloudCLI to 1.37.13, Node to 26.15.1, Python to 3.15.3, Claude Code to 2.1.358 and the bundled AI and deployment tools. Node and Python Playwright use driver 1.65.1 with Debian Chromium 156.0.8078.159. The Docker client remains opt-in. See [official dependency updates](docs/official-dependency-updates.md) for the selected versions and upstream command changes.
 
 Pi 1.7.0 renames the Azure provider; use the [profile migration guide](docs/pi-profile-migration.md) before opening existing sessions. Full selects FFmpeg 9.1. The legacy commands remain at `/usr/bin/ffmpeg`, `/usr/bin/ffprobe` and `/usr/bin/ffplay` for older filters, models and drivers.
 
@@ -617,7 +617,7 @@ This is not a minimal container. This is an entire development workstation.
 
 | CLI | Command | Version | What it's for |
 |-----|---------|---------|---------------|
-| **Claude Code** | `claude` | 2.1.334 | The main event — you're running inside this |
+| **Claude Code** | `claude` | 2.1.358 | The main event — you're running inside this |
 | **Gemini CLI** | `gemini` | 0.71.1 | Google's AI coding agent |
 | **OpenAI Codex** | `codex` | 0.172.0 | OpenAI's coding agent |
 | **Cursor** | `cursor` | `2026.12.01-2cce722` | Cursor's AI agent |

@@ -27,10 +27,10 @@ licensed under MIT (see LICENSE).
 - Copyright: CloudCLI UI Contributors
 - Homepage: https://cloudcli.ai
 - npm: https://www.npmjs.com/package/@cloudcli-ai/cloudcli
-- Version: 1.37.11, installed from the official npm release
+- Version: 1.37.13, installed from the official npm release
 
 The Docker build installs the published package with the registry integrity and
-dependency versions in `vendor/locks/cloudcli-1.37.11/package-lock.json`.
+dependency versions in `vendor/locks/cloudcli-1.37.13/package-lock.json`.
 CloudCLI retains its upstream license and package notices.
 
 ### HolyClaude integration
@@ -81,7 +81,7 @@ browser with `localStorage['web-terminal-disable-webgl'] = 'true'`.
 - Source: https://github.com/evanw/esbuild
 - Versions: 0.15.18, 0.18.20, and 0.25.12
 
-HolyClaude compiles the native esbuild executables from the matching upstream versions using the digest-pinned Go 1.27.4 Bookworm image. The JavaScript packages keep their existing versions and APIs.
+HolyClaude compiles the native esbuild executables from the matching upstream versions using the digest-pinned Go 1.27.5 Bookworm image. The JavaScript packages keep their existing versions and APIs.
 
 ## Dependency Security Overlays
 
@@ -92,7 +92,7 @@ HolyClaude includes overlays for selected copies of setuptools, brace-expansion,
 js-yaml, minimatch, Nanoid, path-to-regexp, Sharp, Undici, ws, and xmldom. The full image uses js-yaml 4.3.2 in PM2. Updated npm, Wrangler, Vercel, EAS and Netlify retain their official dependency trees. Marp's speech-rule-engine
 uses xmldom 0.9.12; EAS's separate xmldom 0.8.15 copy is unchanged. CloudCLI retains its
 separate js-yaml 3.15.2 overlay. Cursor Agent uses
-HolyClaude's Node 26.14.0 runtime instead of its bundled Node binary.
+HolyClaude's Node 26.15.1 runtime instead of its bundled Node binary.
 
 These packages retain their upstream licenses. The exact versions, archive
 hashes, owning paths, and fail-closed patch checks are recorded in the
@@ -127,7 +127,7 @@ Mosh provides the optional roaming terminal path. HolyClaude gates
 
 - License: MIT
 - Source: https://github.com/nodejs/node
-- Version: 26.14.0 base image
+- Version: 26.15.1 base image
 
 ## Netlify CLI
 

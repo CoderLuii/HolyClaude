@@ -15,8 +15,8 @@ test('Dockerfile uses pinned Playwright bindings and the canonical browser path'
 });
 
 test('Dockerfile pins the Bookworm security Chromium packages', () => {
-  assert.match(dockerfile, /ARG CHROMIUM_DEBIAN_VERSION_AMD64=156\.0\.8078\.114-1~deb12u1/);
-  assert.match(dockerfile, /ARG CHROMIUM_DEBIAN_VERSION_ARM64=156\.0\.8078\.114-1~deb12u1/);
+  assert.match(dockerfile, /ARG CHROMIUM_DEBIAN_VERSION_AMD64=156\.0\.8078\.159-1~deb12u1/);
+  assert.match(dockerfile, /ARG CHROMIUM_DEBIAN_VERSION_ARM64=156\.0\.8078\.159-1~deb12u1/);
   for (const packageName of ['CHROMIUM_PACKAGE', 'CHROMIUM_COMMON_PACKAGE', 'CHROMIUM_SANDBOX_PACKAGE']) {
     assert.match(dockerfile, new RegExp(`ARG ${packageName}_SHA256_AMD64=[0-9a-f]{64}`));
     assert.match(dockerfile, new RegExp(`ARG ${packageName}_SHA256_ARM64=[0-9a-f]{64}`));
@@ -39,7 +39,7 @@ test('Dockerfile does not download a separate Playwright browser', () => {
 test('Dockerfile verifies both Playwright bindings and CloudCLI use the system browser contract', () => {
   assert.match(dockerfile, /require\('\/usr\/local\/lib\/node_modules\/playwright\/package\.json'\)\.version/);
   assert.match(dockerfile, /importlib\.metadata\.version\('playwright'\)/);
-  const cloudcliLock = JSON.parse(readFileSync('vendor/locks/cloudcli-1.37.11/package-lock.json', 'utf8'));
+  const cloudcliLock = JSON.parse(readFileSync('vendor/locks/cloudcli-1.37.13/package-lock.json', 'utf8'));
   const browserAdapter = readFileSync('scripts/holyclaude-cloudcli-browser.cjs', 'utf8');
   assert.equal(cloudcliLock.packages['node_modules/playwright-core'].version, '1.65.1');
   assert.match(dockerfile, /CHROME_PATH=\/usr\/bin\/chromium/);

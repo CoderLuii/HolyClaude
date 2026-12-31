@@ -9,7 +9,7 @@ import test from 'node:test';
 const evaluator = 'scripts/evaluate-upstream-dependency-report.mjs';
 const sourceLabels = {
   'org.opencontainers.image.revision': 'fixture-sha',
-  'org.opencontainers.image.version': 'v1.7.1',
+  'org.opencontainers.image.version': 'v1.7.2',
 };
 const layerId = `sha256:${'4'.repeat(64)}`;
 const configText = JSON.stringify({
@@ -115,7 +115,7 @@ function fixture() {
       ignoredMatches: [],
       source: { type: 'sbom-file', target: 'fixture' },
       distro: { name: 'debian', version: '12.15' },
-      descriptor: { name: 'grype', version: '0.122.1', configuration: {} },
+      descriptor: { name: 'grype', version: '0.124.0', configuration: {} },
     },
     sbom: {
       bomFormat: 'CycloneDX',
@@ -124,7 +124,7 @@ function fixture() {
         component: { 'bom-ref': '5b7642aa89f8ce21', type: 'container', name: 'coderluii/holyclaude', version: 'fixture-image' },
         properties: [
           { name: 'syft:image:labels:org.opencontainers.image.revision', value: 'fixture-sha' },
-          { name: 'syft:image:labels:org.opencontainers.image.version', value: 'v1.7.1' },
+          { name: 'syft:image:labels:org.opencontainers.image.version', value: 'v1.7.2' },
         ],
       },
       components: [fixtureComponent],
@@ -147,10 +147,10 @@ function fixture() {
           imageSize: 123,
         },
       },
-      descriptor: { name: 'syft', version: '1.57.2', configuration: {} },
+      descriptor: { name: 'syft', version: '1.58.0', configuration: {} },
     },
     database: {
-      schemaVersion: 'v6.1.10',
+      schemaVersion: 'v6.1.11',
       built: '2026-10-21T00:00:00Z',
       source: `https://grype.anchore.io/databases/v6/database.tar.zst?checksum=sha256:${'2'.repeat(64)}`,
       checksum: `sha256:${'2'.repeat(64)}`,
@@ -246,7 +246,7 @@ function useCycloneDxImageProjection(data) {
 }
 
 function runFixture(mutate = () => {}, {
-  preflight = false, release = 'v1.7.1', variant = 'full', arch = 'amd64', syncSyft = true,
+  preflight = false, release = 'v1.7.2', variant = 'full', arch = 'amd64', syncSyft = true,
 } = {}) {
   const root = mkdtempSync(join(tmpdir(), 'holyclaude-upstream-policy-'));
   const output = join(root, 'output');
@@ -297,7 +297,7 @@ function rerunRelocated(run, sourceTarget) {
   }
   return spawnSync(process.execPath, [
     evaluator,
-    '--policy', join(relocated, 'policy.json'), '--release', 'v1.7.1',
+    '--policy', join(relocated, 'policy.json'), '--release', 'v1.7.2',
     '--report', join(relocated, 'report.json'), '--sbom', join(relocated, 'sbom.json'),
     '--syft-json', join(relocated, 'syft.json'), '--image-ref', imageRef,
     '--expected-source-target', sourceTarget,
@@ -368,7 +368,7 @@ test('accepts the exact Grype image projection emitted from a Syft CycloneDX SBO
   const run = runFixture((data) => {
     useCycloneDxImageProjection(data);
     data.syft.source.metadata.labels = {
-      'org.opencontainers.image.version': 'v1.7.1',
+      'org.opencontainers.image.version': 'v1.7.2',
       'org.opencontainers.image.revision': 'fixture-sha',
     };
   });
@@ -715,9 +715,9 @@ test('official FFmpeg source build matches only cataloged binaries at the qualif
 
 test('rebuilt esbuild uses the exact official Go standard library without accepting other versions or paths', (t) => {
   for (const [version, path, accepted] of [
-    ['1.27.4', '/home/claude/.claude-code-ui/plugins/web-terminal/node_modules/esbuild/bin/esbuild', true],
-    ['1.27.40', '/home/claude/.claude-code-ui/plugins/web-terminal/node_modules/esbuild/bin/esbuild', false],
-    ['1.27.4', '/opt/unreviewed/esbuild', false],
+    ['1.27.5', '/home/claude/.claude-code-ui/plugins/web-terminal/node_modules/esbuild/bin/esbuild', true],
+    ['1.27.50', '/home/claude/.claude-code-ui/plugins/web-terminal/node_modules/esbuild/bin/esbuild', false],
+    ['1.27.5', '/opt/unreviewed/esbuild', false],
   ]) {
     const purl = 'pkg:golang/stdlib@' + version;
     const run = runFixture(({ report, sbom }) => {
@@ -907,7 +907,7 @@ for (const [type, purl, path] of [
 }
 
 for (const [label, mutate, expected] of [
-  ['unsupported scanner version', ({ report }) => { report.descriptor.version = '0.120.2'; }, /expected Grype 0\.122\.1/],
+  ['unsupported scanner version', ({ report }) => { report.descriptor.version = '0.120.2'; }, /expected Grype 0\.124\.0/],
   ['missing SBOM identity', ({ report }) => { delete report.matches[0].artifact.id; }, /lacks exact SBOM identity/],
   ['ambiguous SBOM identity', ({ sbom }) => { sbom.components.push(structuredClone(sbom.components[0])); sbom.components[1]['bom-ref'] = sbom.components[0]['bom-ref']; }, /component identities must be unique/],
   ['malformed fix versions', ({ report }) => { report.matches[0].vulnerability.fix.versions = '1.0.1'; }, /fix metadata is malformed/],
@@ -986,7 +986,7 @@ test('rejects wrong release, target, and image digest', (t) => {
   const wrongRelease = runFixture(() => {}, { release: 'v1.6.4', preflight: true });
   cleanup(t, wrongRelease.root);
   assert.notEqual(wrongRelease.result.status, 0);
-  assert.match(wrongRelease.result.stderr, /must target v1\.7\.1/);
+  assert.match(wrongRelease.result.stderr, /must target v1\.7\.2/);
 
   const wrongTarget = runFixture(() => {}, { arch: 'ppc64le', preflight: true });
   cleanup(t, wrongTarget.root);
@@ -996,7 +996,7 @@ test('rejects wrong release, target, and image digest', (t) => {
   const invalidDigest = runFixture(() => {});
   cleanup(t, invalidDigest.root);
   const rerun = spawnSync(process.execPath, [
-    evaluator, '--policy', join(invalidDigest.root, 'policy.json'), '--release', 'v1.7.1',
+    evaluator, '--policy', join(invalidDigest.root, 'policy.json'), '--release', 'v1.7.2',
     '--variant', 'full', '--arch', 'amd64', '--as-of', '2026-10-21',
     '--report', join(invalidDigest.root, 'report.json'), '--sbom', join(invalidDigest.root, 'sbom.json'),
     '--syft-json', join(invalidDigest.root, 'syft.json'), '--image-ref', imageRef,
@@ -1035,7 +1035,7 @@ test('changed raw evidence requires a regenerated acceptance record', (t) => {
 test('committed policy preflight has standing authorization and all native targets', () => {
   for (const [variant, arch] of [['full', 'amd64'], ['full', 'arm64'], ['slim', 'amd64'], ['slim', 'arm64']]) {
     const result = spawnSync(process.execPath, [
-      evaluator, '--policy', 'security/upstream-dependency-policy.json', '--release', 'v1.7.1',
+      evaluator, '--policy', 'security/upstream-dependency-policy.json', '--release', 'v1.7.2',
       '--variant', variant, '--arch', arch, '--as-of', '2026-10-21', '--preflight', 'true',
     ], { cwd: process.cwd(), encoding: 'utf8' });
     assert.equal(result.status, 0, result.stderr);

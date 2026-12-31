@@ -130,7 +130,7 @@ test('rejects an invalid base image digest', () => {
 test('rejects a Go builder digest that does not match the Dockerfile', () => {
   const result = runFixture((value) =>
     value.replace(
-      'digest: sha256:ce59b41415e2524ae99926fe1f37ce48ba8c194dcbd2a56a65436cdcefa2bd34',
+      'digest: sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f',
       'digest: sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
     ),
   );
@@ -185,12 +185,12 @@ test('rejects conflicting digests for the same Dockerfile base image reference',
   const result = runSourceFixture({
     mutateDockerfile: (value) =>
       value.replace(
-        /^(FROM golang:1\.27\.4-bookworm@sha256:[a-f0-9]{64} AS esbuild-builder)$/m,
-        'FROM golang:1.27.4-bookworm@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa AS stale-builder\n$1',
+        /^(FROM golang:1\.27\.5-bookworm@sha256:[a-f0-9]{64} AS esbuild-builder)$/m,
+        'FROM golang:1.27.5-bookworm@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa AS stale-builder\n$1',
       ),
   });
   assert.notEqual(result.status, 0);
-  assert.match(result.stderr, /base-images source has conflicting digests for golang:1\.27\.4-bookworm/);
+  assert.match(result.stderr, /base-images source has conflicting digests for golang:1\.27\.5-bookworm/);
 });
 
 test('does not accept a comment-only workflow image digest', () => {
@@ -232,8 +232,8 @@ test('rejects a committed-hash release asset without payload hashes', () => {
 test('rejects registry CloudCLI evidence with an unexpected tarball', () => {
   const result = runFixture((value) =>
     value.replace(
-      'https://registry.npmjs.org/@cloudcli-ai/cloudcli/-/cloudcli-1.37.11.tgz',
-      'https://example.com/cloudcli-1.37.11.tgz',
+      'https://registry.npmjs.org/@cloudcli-ai/cloudcli/-/cloudcli-1.37.13.tgz',
+      'https://example.com/cloudcli-1.37.13.tgz',
     ),
   );
   assert.notEqual(result.status, 0);
@@ -251,7 +251,7 @@ test('rejects registry CloudCLI evidence with a mismatched npm integrity', () =>
 test('rejects a missing vendored artifact build lock', () => {
   const result = runFixture((value) =>
     value.replace(
-      'vendor/locks/cloudcli-1.37.11/package-lock.json',
+      'vendor/locks/cloudcli-1.37.13/package-lock.json',
       'vendor/locks/missing-cloudcli.package-lock.json',
     ),
   );
@@ -269,7 +269,7 @@ test('rejects a vendored artifact build lock hash mismatch', () => {
 
 test('rejects a missing referenced manifest', () => {
   const result = runFixture((value) =>
-    value.replace('vendor/locks/cloudcli-1.37.11/package.json', 'vendor/locks/missing-manifest.json'),
+    value.replace('vendor/locks/cloudcli-1.37.13/package.json', 'vendor/locks/missing-manifest.json'),
   );
   assert.notEqual(result.status, 0);
   assert.match(result.stderr, /vendored-artifacts.*manifest does not exist/);

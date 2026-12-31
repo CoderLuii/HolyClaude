@@ -21,7 +21,7 @@ on:
       published_version:
         description: "Published HolyClaude version to smoke-test"
         required: true
-        default: "1.7.1"
+        default: "1.7.2"
         type: string
   push:
     branches:
@@ -39,12 +39,12 @@ permissions:
 env:
   DOCKERHUB_IMAGE: coderluii/holyclaude
   GHCR_IMAGE: ghcr.io/coderluii/holyclaude
-  SYFT_VERSION: 1.57.2
-  GRYPE_VERSION: 0.122.1
-  SYFT_SHA256_AMD64: ad92bd3ec1b94a3df01d4d0aec199afa9c42b72e86da436ff5f837914d32706b
-  SYFT_SHA256_ARM64: 8efe605309c98798e1ee0cffdcf8c05ca26819b4cd44c0b03650f1e963e9bdb6
-  GRYPE_SHA256_AMD64: f1ba7e2917ee1395618de20a98da0aa7c0fb1788927797651047c50502a37538
-  GRYPE_SHA256_ARM64: 819e5be3d9516432fedb7b6b56df7306c3a16607606dfc05826eefbb00e471da
+  SYFT_VERSION: 1.58.0
+  GRYPE_VERSION: 0.124.0
+  SYFT_SHA256_AMD64: 8bf6b1b9f1cd0b9eaca595f8f4b45f5d2815850a5b0f78d31fac0023772d24e8
+  SYFT_SHA256_ARM64: 3d9c44f7ce58599d3bd81461dfec1db79d0df5590485376831b079896448b1e2
+  GRYPE_SHA256_AMD64: eac3d7bfde660dcf286c32da3e470e1dd957fe5fe31bf4b32967587b35fb28fe
+  GRYPE_SHA256_ARM64: aa47fcf12b17facbb55c7d620ce2eb819e2bc4a2fd3f1b5a67c416532cb5f145
   SBOM_UTILITY_VERSION: 0.19.2
   SBOM_UTILITY_SHA256_AMD64: e0cd37e6e67b1d0e44dbb7b38e055a4e2ee66db590bb8e7f89e2d9b650f4490b
   SBOM_UTILITY_SHA256_ARM64: e508ebd95414887551c241cdfff4f5abbc2fd108b8c16abfdadbd2c51d2d3a0c
@@ -107,10 +107,10 @@ jobs:
           grep -Eq "^## \[${release#v}\] - [0-9]{2}/[0-9]{2}/[0-9]{4}$" docs/CHANGELOG.md
           grep -Fq "release: ${release}" security/immutable-inputs.yml
           test "$(jq -r .release security/upstream-dependency-policy.json)" = "${release}"
-          baseline="4c6e1ac32598578075603dbe6c100f766e824a25"
+          baseline="c55d08a5cc7730f0ac7884e6f206d2b0db556a5f"
           test "$(git cat-file -p HEAD | grep -c '^parent ')" -eq 1
           test "$(git rev-parse HEAD^)" = "${baseline}"
-          test "$(git rev-parse 'v1.7.0^{commit}')" = "19a63d11951e6d87e1a92ebbdcf855ce76dbd1be"
+          test "$(git rev-parse 'v1.7.1^{commit}')" = "194ca7597ae8feb0d794b55a170d8f3ac238a99d"
           if [[ "${GITHUB_REF_TYPE}" == "tag" ]]; then
             git fetch --no-tags origin master
             test "$(git rev-parse origin/master)" = "${GITHUB_SHA}"

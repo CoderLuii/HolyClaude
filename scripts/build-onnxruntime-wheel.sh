@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run in the pinned python:3.15.2-bookworm compiler image.
+# Run in the pinned python:3.15.3-bookworm compiler image.
 # Requires bash, git, build-essential, ca-certificates and the committed build inputs.
 set -euo pipefail
 here=$(cd "$(dirname "$0")/../vendor/locks/onnxruntime-1.32.0" && pwd)
@@ -8,7 +8,7 @@ jobs=${ORT_BUILD_JOBS:-2}
 case "$(uname -m)" in x86_64|aarch64) ;; *) exit 2 ;; esac
 . /etc/os-release
 test "$VERSION_CODENAME" = bookworm
-python -c 'import sys; assert sys.version_info[:3] == (3, 15, 2)'
+python -c 'import sys; assert sys.version_info[:3] == (3, 15, 3)'
 export GIT_TERMINAL_PROMPT=0
 work=$(mktemp -d -t holyclaude-onnxruntime.XXXXXXXX)
 mkdir -p "$output"

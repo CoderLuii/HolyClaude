@@ -36,14 +36,14 @@ function assertBuildCandidateDependsOnValidation(source) {
 
 test('accepts the committed product facts and runtime sources', () => {
   assert.doesNotThrow(() => validateProductFacts(facts, schema));
-  assert.doesNotThrow(() => validateExpectedRelease(facts, 'v1.7.1'));
+  assert.doesNotThrow(() => validateExpectedRelease(facts, 'v1.7.2'));
   assert.doesNotThrow(() => verifyProductSources(facts, process.cwd()));
 });
 
 test('rejects product facts for another release ref', () => {
   assert.throws(
     () => validateExpectedRelease(facts, 'v1.5.4'),
-    /release v1\.7\.1 does not match expected v1\.5\.4/,
+    /release v1\.7\.2 does not match expected v1\.5\.4/,
   );
 });
 
@@ -177,10 +177,10 @@ test('release workflow gates candidates and does not run on master', () => {
   assert.match(triggers, /branches:\s*\n\s*- "release\/\*\*"/);
   assert.match(triggers, /tags:\s*\n\s*- "v\*"/);
   assert.doesNotMatch(triggers, /\bmaster\b/);
-  assert.match(validationJob, /baseline="4c6e1ac32598578075603dbe6c100f766e824a25"/);
+  assert.match(validationJob, /baseline="c55d08a5cc7730f0ac7884e6f206d2b0db556a5f"/);
   assert.match(validationJob, /grep -Eq "\^## \\\[\$\{release#v\}\\\] - \[0-9\]\{2\}/);
   assert.match(validationJob, /git cat-file -p HEAD \| grep -c '\^parent '/);
-  assert.match(validationJob, /git rev-parse 'v1\.7\.0\^\{commit\}'/);
+  assert.match(validationJob, /git rev-parse 'v1\.7\.1\^\{commit\}'/);
   assert.match(validationJob, /node scripts\/verify-product-facts\.mjs --release "\$\{\{ steps\.source\.outputs\.release \}\}"/);
   assertBuildCandidateDependsOnValidation(workflow);
 });
@@ -208,8 +208,8 @@ test('public documentation matches the product facts contract', () => {
   const memories = memoryFiles.join('\n');
 
   assert.match(readme, /contracts\/product-facts\.json/);
-  assert.match(readme, /v1\.7\.1 updates CloudCLI to 1\.37\.11, Node to 26\.14\.0, Python to 3\.15\.2/);
-  assert.match(readme, /\| \*\*Claude Code\*\* \| `claude` \| 2\.1\.334 \|/);
+  assert.match(readme, /v1\.7\.2 updates CloudCLI to 1\.37\.13, Node to 26\.15\.1, Python to 3\.15\.3, Claude Code to 2\.1\.358/);
+  assert.match(readme, /\| \*\*Claude Code\*\* \| `claude` \| 2\.1\.358 \|/);
   assert.match(readme, /\| \*\*OpenAI Codex\*\* \| `codex` \| 0\.172\.0 \|/);
   assert.match(readme, /\| \*\*Cursor\*\* \| `cursor` \| `2026\.12\.01-2cce722` \|/);
   assert.match(readme, /Node 1\.65\.1 and Python 1\.65\.2 use the same driver in both images/);
@@ -233,7 +233,7 @@ test('public documentation matches the product facts contract', () => {
   }
   assert.doesNotMatch(memories, /Playwright Chromium build 1228/);
   assert.match(memories, /Debian Chromium 156\.0\.8078/);
-  assert.match(memories, /\| \*\*Claude Code\*\* \| `claude` \| 2\.1\.334 \|/);
+  assert.match(memories, /\| \*\*Claude Code\*\* \| `claude` \| 2\.1\.358 \|/);
   assert.match(memories, /\| \*\*Gemini CLI\*\* \| `gemini` \| 0\.71\.1 \|/);
   for (const memory of memoryFiles) {
     assert.match(memory, /\| \*\*OpenAI Codex\*\* \| `codex` \| 0\.172\.0 \|/);

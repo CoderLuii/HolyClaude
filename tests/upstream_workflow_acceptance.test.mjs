@@ -89,12 +89,12 @@ test('published Full-image monitoring provisions scanner capacity before install
 
 test('both workflows pin accepted Syft and Grype versions and architecture checksums', () => {
   for (const workflow of [releaseWorkflow, monitorWorkflow]) {
-    assert.match(workflow, /SYFT_VERSION: 1\.57\.2/);
-    assert.match(workflow, /GRYPE_VERSION: 0\.122\.1/);
-    assert.match(workflow, /ad92bd3ec1b94a3df01d4d0aec199afa9c42b72e86da436ff5f837914d32706b/);
-    assert.match(workflow, /8efe605309c98798e1ee0cffdcf8c05ca26819b4cd44c0b03650f1e963e9bdb6/);
-    assert.match(workflow, /f1ba7e2917ee1395618de20a98da0aa7c0fb1788927797651047c50502a37538/);
-    assert.match(workflow, /819e5be3d9516432fedb7b6b56df7306c3a16607606dfc05826eefbb00e471da/);
+    assert.match(workflow, /SYFT_VERSION: 1\.58\.0/);
+    assert.match(workflow, /GRYPE_VERSION: 0\.124\.0/);
+    assert.match(workflow, /8bf6b1b9f1cd0b9eaca595f8f4b45f5d2815850a5b0f78d31fac0023772d24e8/);
+    assert.match(workflow, /3d9c44f7ce58599d3bd81461dfec1db79d0df5590485376831b079896448b1e2/);
+    assert.match(workflow, /eac3d7bfde660dcf286c32da3e470e1dd957fe5fe31bf4b32967587b35fb28fe/);
+    assert.match(workflow, /aa47fcf12b17facbb55c7d620ce2eb819e2bc4a2fd3f1b5a67c416532cb5f145/);
   }
 });
 

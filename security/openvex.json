@@ -17,22 +17,22 @@
           "subcomponents": [
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libtiff-dev@4.5.0-6%2Bdeb12u4?arch=amd64"
+                "purl": "pkg:deb/debian/libtiff-dev@4.5.0-6%2Bdeb12u5?arch=amd64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libtiff-dev@4.5.0-6%2Bdeb12u4?arch=arm64"
+                "purl": "pkg:deb/debian/libtiff-dev@4.5.0-6%2Bdeb12u5?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libtiffxx6@4.5.0-6%2Bdeb12u4?arch=amd64"
+                "purl": "pkg:deb/debian/libtiffxx6@4.5.0-6%2Bdeb12u5?arch=amd64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libtiffxx6@4.5.0-6%2Bdeb12u4?arch=arm64"
+                "purl": "pkg:deb/debian/libtiffxx6@4.5.0-6%2Bdeb12u5?arch=arm64"
               }
             }
           ]
@@ -42,22 +42,22 @@
           "subcomponents": [
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libtiff-dev@4.5.0-6%2Bdeb12u4?arch=amd64"
+                "purl": "pkg:deb/debian/libtiff-dev@4.5.0-6%2Bdeb12u5?arch=amd64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libtiff-dev@4.5.0-6%2Bdeb12u4?arch=arm64"
+                "purl": "pkg:deb/debian/libtiff-dev@4.5.0-6%2Bdeb12u5?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libtiffxx6@4.5.0-6%2Bdeb12u4?arch=amd64"
+                "purl": "pkg:deb/debian/libtiffxx6@4.5.0-6%2Bdeb12u5?arch=amd64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libtiffxx6@4.5.0-6%2Bdeb12u4?arch=arm64"
+                "purl": "pkg:deb/debian/libtiffxx6@4.5.0-6%2Bdeb12u5?arch=arm64"
               }
             }
           ]
@@ -1099,42 +1099,42 @@
           "subcomponents": [
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libblkid1@2.38.1-5%2Bdeb12u3?arch=amd64"
+                "purl": "pkg:deb/debian/libblkid1@2.38.1-5%2Bdeb12u4?arch=amd64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libfdisk1@2.38.1-5%2Bdeb12u3?arch=amd64"
+                "purl": "pkg:deb/debian/libfdisk1@2.38.1-5%2Bdeb12u4?arch=amd64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libmount1@2.38.1-5%2Bdeb12u3?arch=amd64"
+                "purl": "pkg:deb/debian/libmount1@2.38.1-5%2Bdeb12u4?arch=amd64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libsmartcols1@2.38.1-5%2Bdeb12u3?arch=amd64"
+                "purl": "pkg:deb/debian/libsmartcols1@2.38.1-5%2Bdeb12u4?arch=amd64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libuuid1@2.38.1-5%2Bdeb12u3?arch=amd64"
+                "purl": "pkg:deb/debian/libuuid1@2.38.1-5%2Bdeb12u4?arch=amd64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/mount@2.38.1-5%2Bdeb12u3?arch=amd64"
+                "purl": "pkg:deb/debian/mount@2.38.1-5%2Bdeb12u4?arch=amd64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/util-linux@2.38.1-5%2Bdeb12u3?arch=amd64"
+                "purl": "pkg:deb/debian/util-linux@2.38.1-5%2Bdeb12u4?arch=amd64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/util-linux-extra@2.38.1-5%2Bdeb12u3?arch=amd64"
+                "purl": "pkg:deb/debian/util-linux-extra@2.38.1-5%2Bdeb12u4?arch=amd64"
               }
             }
           ]
@@ -1144,42 +1144,42 @@
           "subcomponents": [
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libblkid1@2.38.1-5%2Bdeb12u3?arch=amd64"
+                "purl": "pkg:deb/debian/libblkid1@2.38.1-5%2Bdeb12u4?arch=amd64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libfdisk1@2.38.1-5%2Bdeb12u3?arch=amd64"
+                "purl": "pkg:deb/debian/libfdisk1@2.38.1-5%2Bdeb12u4?arch=amd64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libmount1@2.38.1-5%2Bdeb12u3?arch=amd64"
+                "purl": "pkg:deb/debian/libmount1@2.38.1-5%2Bdeb12u4?arch=amd64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libsmartcols1@2.38.1-5%2Bdeb12u3?arch=amd64"
+                "purl": "pkg:deb/debian/libsmartcols1@2.38.1-5%2Bdeb12u4?arch=amd64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libuuid1@2.38.1-5%2Bdeb12u3?arch=amd64"
+                "purl": "pkg:deb/debian/libuuid1@2.38.1-5%2Bdeb12u4?arch=amd64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/mount@2.38.1-5%2Bdeb12u3?arch=amd64"
+                "purl": "pkg:deb/debian/mount@2.38.1-5%2Bdeb12u4?arch=amd64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/util-linux@2.38.1-5%2Bdeb12u3?arch=amd64"
+                "purl": "pkg:deb/debian/util-linux@2.38.1-5%2Bdeb12u4?arch=amd64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/util-linux-extra@2.38.1-5%2Bdeb12u3?arch=amd64"
+                "purl": "pkg:deb/debian/util-linux-extra@2.38.1-5%2Bdeb12u4?arch=amd64"
               }
             }
           ]
@@ -1201,7 +1201,7 @@
           "subcomponents": [
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/bsdutils@1%3A2.38.1-5%2Bdeb12u3?arch=amd64"
+                "purl": "pkg:deb/debian/bsdutils@1%3A2.38.1-5%2Bdeb12u4?arch=amd64"
               }
             }
           ]
@@ -1211,7 +1211,7 @@
           "subcomponents": [
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/bsdutils@1%3A2.38.1-5%2Bdeb12u3?arch=amd64"
+                "purl": "pkg:deb/debian/bsdutils@1%3A2.38.1-5%2Bdeb12u4?arch=amd64"
               }
             }
           ]
@@ -1233,42 +1233,42 @@
           "subcomponents": [
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libblkid1@2.38.1-5%2Bdeb12u3?arch=amd64"
+                "purl": "pkg:deb/debian/libblkid1@2.38.1-5%2Bdeb12u4?arch=amd64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libfdisk1@2.38.1-5%2Bdeb12u3?arch=amd64"
+                "purl": "pkg:deb/debian/libfdisk1@2.38.1-5%2Bdeb12u4?arch=amd64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libmount1@2.38.1-5%2Bdeb12u3?arch=amd64"
+                "purl": "pkg:deb/debian/libmount1@2.38.1-5%2Bdeb12u4?arch=amd64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libsmartcols1@2.38.1-5%2Bdeb12u3?arch=amd64"
+                "purl": "pkg:deb/debian/libsmartcols1@2.38.1-5%2Bdeb12u4?arch=amd64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libuuid1@2.38.1-5%2Bdeb12u3?arch=amd64"
+                "purl": "pkg:deb/debian/libuuid1@2.38.1-5%2Bdeb12u4?arch=amd64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/mount@2.38.1-5%2Bdeb12u3?arch=amd64"
+                "purl": "pkg:deb/debian/mount@2.38.1-5%2Bdeb12u4?arch=amd64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/util-linux@2.38.1-5%2Bdeb12u3?arch=amd64"
+                "purl": "pkg:deb/debian/util-linux@2.38.1-5%2Bdeb12u4?arch=amd64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/util-linux-extra@2.38.1-5%2Bdeb12u3?arch=amd64"
+                "purl": "pkg:deb/debian/util-linux-extra@2.38.1-5%2Bdeb12u4?arch=amd64"
               }
             }
           ]
@@ -1278,42 +1278,42 @@
           "subcomponents": [
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libblkid1@2.38.1-5%2Bdeb12u3?arch=amd64"
+                "purl": "pkg:deb/debian/libblkid1@2.38.1-5%2Bdeb12u4?arch=amd64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libfdisk1@2.38.1-5%2Bdeb12u3?arch=amd64"
+                "purl": "pkg:deb/debian/libfdisk1@2.38.1-5%2Bdeb12u4?arch=amd64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libmount1@2.38.1-5%2Bdeb12u3?arch=amd64"
+                "purl": "pkg:deb/debian/libmount1@2.38.1-5%2Bdeb12u4?arch=amd64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libsmartcols1@2.38.1-5%2Bdeb12u3?arch=amd64"
+                "purl": "pkg:deb/debian/libsmartcols1@2.38.1-5%2Bdeb12u4?arch=amd64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libuuid1@2.38.1-5%2Bdeb12u3?arch=amd64"
+                "purl": "pkg:deb/debian/libuuid1@2.38.1-5%2Bdeb12u4?arch=amd64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/mount@2.38.1-5%2Bdeb12u3?arch=amd64"
+                "purl": "pkg:deb/debian/mount@2.38.1-5%2Bdeb12u4?arch=amd64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/util-linux@2.38.1-5%2Bdeb12u3?arch=amd64"
+                "purl": "pkg:deb/debian/util-linux@2.38.1-5%2Bdeb12u4?arch=amd64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/util-linux-extra@2.38.1-5%2Bdeb12u3?arch=amd64"
+                "purl": "pkg:deb/debian/util-linux-extra@2.38.1-5%2Bdeb12u4?arch=amd64"
               }
             }
           ]
@@ -1335,7 +1335,7 @@
           "subcomponents": [
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/bsdutils@1%3A2.38.1-5%2Bdeb12u3?arch=amd64"
+                "purl": "pkg:deb/debian/bsdutils@1%3A2.38.1-5%2Bdeb12u4?arch=amd64"
               }
             }
           ]
@@ -1345,7 +1345,7 @@
           "subcomponents": [
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/bsdutils@1%3A2.38.1-5%2Bdeb12u3?arch=amd64"
+                "purl": "pkg:deb/debian/bsdutils@1%3A2.38.1-5%2Bdeb12u4?arch=amd64"
               }
             }
           ]
@@ -1367,42 +1367,42 @@
           "subcomponents": [
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libblkid1@2.38.1-5%2Bdeb12u3?arch=amd64"
+                "purl": "pkg:deb/debian/libblkid1@2.38.1-5%2Bdeb12u4?arch=amd64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libfdisk1@2.38.1-5%2Bdeb12u3?arch=amd64"
+                "purl": "pkg:deb/debian/libfdisk1@2.38.1-5%2Bdeb12u4?arch=amd64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libmount1@2.38.1-5%2Bdeb12u3?arch=amd64"
+                "purl": "pkg:deb/debian/libmount1@2.38.1-5%2Bdeb12u4?arch=amd64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libsmartcols1@2.38.1-5%2Bdeb12u3?arch=amd64"
+                "purl": "pkg:deb/debian/libsmartcols1@2.38.1-5%2Bdeb12u4?arch=amd64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libuuid1@2.38.1-5%2Bdeb12u3?arch=amd64"
+                "purl": "pkg:deb/debian/libuuid1@2.38.1-5%2Bdeb12u4?arch=amd64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/mount@2.38.1-5%2Bdeb12u3?arch=amd64"
+                "purl": "pkg:deb/debian/mount@2.38.1-5%2Bdeb12u4?arch=amd64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/util-linux@2.38.1-5%2Bdeb12u3?arch=amd64"
+                "purl": "pkg:deb/debian/util-linux@2.38.1-5%2Bdeb12u4?arch=amd64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/util-linux-extra@2.38.1-5%2Bdeb12u3?arch=amd64"
+                "purl": "pkg:deb/debian/util-linux-extra@2.38.1-5%2Bdeb12u4?arch=amd64"
               }
             }
           ]
@@ -1412,42 +1412,42 @@
           "subcomponents": [
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libblkid1@2.38.1-5%2Bdeb12u3?arch=amd64"
+                "purl": "pkg:deb/debian/libblkid1@2.38.1-5%2Bdeb12u4?arch=amd64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libfdisk1@2.38.1-5%2Bdeb12u3?arch=amd64"
+                "purl": "pkg:deb/debian/libfdisk1@2.38.1-5%2Bdeb12u4?arch=amd64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libmount1@2.38.1-5%2Bdeb12u3?arch=amd64"
+                "purl": "pkg:deb/debian/libmount1@2.38.1-5%2Bdeb12u4?arch=amd64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libsmartcols1@2.38.1-5%2Bdeb12u3?arch=amd64"
+                "purl": "pkg:deb/debian/libsmartcols1@2.38.1-5%2Bdeb12u4?arch=amd64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libuuid1@2.38.1-5%2Bdeb12u3?arch=amd64"
+                "purl": "pkg:deb/debian/libuuid1@2.38.1-5%2Bdeb12u4?arch=amd64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/mount@2.38.1-5%2Bdeb12u3?arch=amd64"
+                "purl": "pkg:deb/debian/mount@2.38.1-5%2Bdeb12u4?arch=amd64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/util-linux@2.38.1-5%2Bdeb12u3?arch=amd64"
+                "purl": "pkg:deb/debian/util-linux@2.38.1-5%2Bdeb12u4?arch=amd64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/util-linux-extra@2.38.1-5%2Bdeb12u3?arch=amd64"
+                "purl": "pkg:deb/debian/util-linux-extra@2.38.1-5%2Bdeb12u4?arch=amd64"
               }
             }
           ]
@@ -1469,7 +1469,7 @@
           "subcomponents": [
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/bsdutils@1%3A2.38.1-5%2Bdeb12u3?arch=amd64"
+                "purl": "pkg:deb/debian/bsdutils@1%3A2.38.1-5%2Bdeb12u4?arch=amd64"
               }
             }
           ]
@@ -1479,7 +1479,7 @@
           "subcomponents": [
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/bsdutils@1%3A2.38.1-5%2Bdeb12u3?arch=amd64"
+                "purl": "pkg:deb/debian/bsdutils@1%3A2.38.1-5%2Bdeb12u4?arch=amd64"
               }
             }
           ]
@@ -1617,7 +1617,7 @@
           "subcomponents": [
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libtiff6@4.5.0-6%2Bdeb12u4?arch=amd64"
+                "purl": "pkg:deb/debian/libtiff6@4.5.0-6%2Bdeb12u5?arch=amd64"
               }
             }
           ]
@@ -1627,7 +1627,7 @@
           "subcomponents": [
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libtiff6@4.5.0-6%2Bdeb12u4?arch=amd64"
+                "purl": "pkg:deb/debian/libtiff6@4.5.0-6%2Bdeb12u5?arch=amd64"
               }
             }
           ]
@@ -1649,7 +1649,7 @@
           "subcomponents": [
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libtiff6@4.5.0-6%2Bdeb12u4?arch=amd64"
+                "purl": "pkg:deb/debian/libtiff6@4.5.0-6%2Bdeb12u5?arch=amd64"
               }
             }
           ]
@@ -1659,7 +1659,7 @@
           "subcomponents": [
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libtiff6@4.5.0-6%2Bdeb12u4?arch=amd64"
+                "purl": "pkg:deb/debian/libtiff6@4.5.0-6%2Bdeb12u5?arch=amd64"
               }
             }
           ]
@@ -1678,11 +1678,11 @@
       "products": [
         {
           "@id": "pkg:oci/ghcr.io/coderluii/holyclaude@1.6.4?variant=full",
-          "subcomponents": [{"identifiers": {"purl": "pkg:deb/debian/libtiff6@4.5.0-6%2Bdeb12u4?arch=arm64"}}]
+          "subcomponents": [{"identifiers": {"purl": "pkg:deb/debian/libtiff6@4.5.0-6%2Bdeb12u5?arch=arm64"}}]
         },
         {
           "@id": "pkg:oci/docker.io/coderluii/holyclaude@1.6.4?variant=full",
-          "subcomponents": [{"identifiers": {"purl": "pkg:deb/debian/libtiff6@4.5.0-6%2Bdeb12u4?arch=arm64"}}]
+          "subcomponents": [{"identifiers": {"purl": "pkg:deb/debian/libtiff6@4.5.0-6%2Bdeb12u5?arch=arm64"}}]
         }
       ],
       "status": "not_affected",
@@ -1698,11 +1698,11 @@
       "products": [
         {
           "@id": "pkg:oci/ghcr.io/coderluii/holyclaude@1.6.4?variant=slim",
-          "subcomponents": [{"identifiers": {"purl": "pkg:deb/debian/libtiff6@4.5.0-6%2Bdeb12u4?arch=arm64"}}]
+          "subcomponents": [{"identifiers": {"purl": "pkg:deb/debian/libtiff6@4.5.0-6%2Bdeb12u5?arch=arm64"}}]
         },
         {
           "@id": "pkg:oci/docker.io/coderluii/holyclaude@1.6.4?variant=slim",
-          "subcomponents": [{"identifiers": {"purl": "pkg:deb/debian/libtiff6@4.5.0-6%2Bdeb12u4?arch=arm64"}}]
+          "subcomponents": [{"identifiers": {"purl": "pkg:deb/debian/libtiff6@4.5.0-6%2Bdeb12u5?arch=arm64"}}]
         }
       ],
       "status": "not_affected",
@@ -1714,22 +1714,22 @@
       "vulnerability": {"@id": "https://nvd.nist.gov/vuln/detail/CVE-2026-76642", "name": "CVE-2026-76642"},
       "products": [
         {"@id": "pkg:oci/ghcr.io/coderluii/holyclaude@1.6.4?variant=full", "subcomponents": [
-          {"identifiers": {"purl": "pkg:deb/debian/libblkid-dev@2.38.1-5%2Bdeb12u3?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/libblkid1@2.38.1-5%2Bdeb12u3?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/libfdisk1@2.38.1-5%2Bdeb12u3?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/libmount-dev@2.38.1-5%2Bdeb12u3?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/libmount1@2.38.1-5%2Bdeb12u3?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/libsmartcols1@2.38.1-5%2Bdeb12u3?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/libuuid1@2.38.1-5%2Bdeb12u3?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/mount@2.38.1-5%2Bdeb12u3?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/util-linux@2.38.1-5%2Bdeb12u3?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/util-linux-extra@2.38.1-5%2Bdeb12u3?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/uuid-dev@2.38.1-5%2Bdeb12u3?arch=amd64"}}
+          {"identifiers": {"purl": "pkg:deb/debian/libblkid-dev@2.38.1-5%2Bdeb12u4?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/libblkid1@2.38.1-5%2Bdeb12u4?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/libfdisk1@2.38.1-5%2Bdeb12u4?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/libmount-dev@2.38.1-5%2Bdeb12u4?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/libmount1@2.38.1-5%2Bdeb12u4?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/libsmartcols1@2.38.1-5%2Bdeb12u4?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/libuuid1@2.38.1-5%2Bdeb12u4?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/mount@2.38.1-5%2Bdeb12u4?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/util-linux@2.38.1-5%2Bdeb12u4?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/util-linux-extra@2.38.1-5%2Bdeb12u4?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/uuid-dev@2.38.1-5%2Bdeb12u4?arch=amd64"}}
         ]},
         {"@id": "pkg:oci/docker.io/coderluii/holyclaude@1.6.4?variant=full", "subcomponents": [
-          {"identifiers": {"purl": "pkg:deb/debian/libblkid-dev@2.38.1-5%2Bdeb12u3?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/libblkid1@2.38.1-5%2Bdeb12u3?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/libfdisk1@2.38.1-5%2Bdeb12u3?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/libmount-dev@2.38.1-5%2Bdeb12u3?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/libmount1@2.38.1-5%2Bdeb12u3?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/libsmartcols1@2.38.1-5%2Bdeb12u3?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/libuuid1@2.38.1-5%2Bdeb12u3?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/mount@2.38.1-5%2Bdeb12u3?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/util-linux@2.38.1-5%2Bdeb12u3?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/util-linux-extra@2.38.1-5%2Bdeb12u3?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/uuid-dev@2.38.1-5%2Bdeb12u3?arch=amd64"}}
+          {"identifiers": {"purl": "pkg:deb/debian/libblkid-dev@2.38.1-5%2Bdeb12u4?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/libblkid1@2.38.1-5%2Bdeb12u4?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/libfdisk1@2.38.1-5%2Bdeb12u4?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/libmount-dev@2.38.1-5%2Bdeb12u4?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/libmount1@2.38.1-5%2Bdeb12u4?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/libsmartcols1@2.38.1-5%2Bdeb12u4?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/libuuid1@2.38.1-5%2Bdeb12u4?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/mount@2.38.1-5%2Bdeb12u4?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/util-linux@2.38.1-5%2Bdeb12u4?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/util-linux-extra@2.38.1-5%2Bdeb12u4?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/uuid-dev@2.38.1-5%2Bdeb12u4?arch=amd64"}}
         ]}
       ],
       "status": "not_affected",
       "justification": "vulnerable_code_not_present",
-      "impact_statement": "Upstream includes util-linux releases through 2.42.2 in the affected range. This statement is narrower: the exact full amd64 2.38.1-5+deb12u3 packages lack the advisory's privileged post-helper implementation and its MNT_STAGE_MOUNT_POST and X-mount helper markers."
+      "impact_statement": "Upstream includes util-linux releases through 2.42.2 in the affected range. This statement is narrower: the exact full amd64 2.38.1-5+deb12u4 packages lack the advisory's privileged post-helper implementation and its MNT_STAGE_MOUNT_POST and X-mount helper markers."
     },
     {
       "@id": "urn:holyclaude:vex:full-amd64-bsdutils-cve-2026-76642",
       "vulnerability": {"@id": "https://nvd.nist.gov/vuln/detail/CVE-2026-76642", "name": "CVE-2026-76642"},
       "products": [
-        {"@id": "pkg:oci/ghcr.io/coderluii/holyclaude@1.6.4?variant=full", "subcomponents": [{"identifiers": {"purl": "pkg:deb/debian/bsdutils@1%3A2.38.1-5%2Bdeb12u3?arch=amd64"}}]},
-        {"@id": "pkg:oci/docker.io/coderluii/holyclaude@1.6.4?variant=full", "subcomponents": [{"identifiers": {"purl": "pkg:deb/debian/bsdutils@1%3A2.38.1-5%2Bdeb12u3?arch=amd64"}}]}
+        {"@id": "pkg:oci/ghcr.io/coderluii/holyclaude@1.6.4?variant=full", "subcomponents": [{"identifiers": {"purl": "pkg:deb/debian/bsdutils@1%3A2.38.1-5%2Bdeb12u4?arch=amd64"}}]},
+        {"@id": "pkg:oci/docker.io/coderluii/holyclaude@1.6.4?variant=full", "subcomponents": [{"identifiers": {"purl": "pkg:deb/debian/bsdutils@1%3A2.38.1-5%2Bdeb12u4?arch=amd64"}}]}
       ],
       "status": "not_affected",
       "justification": "vulnerable_code_not_present",
@@ -1740,22 +1740,22 @@
       "vulnerability": {"@id": "https://nvd.nist.gov/vuln/detail/CVE-2026-78408", "name": "CVE-2026-78408"},
       "products": [
         {"@id": "pkg:oci/ghcr.io/coderluii/holyclaude@1.6.4?variant=full", "subcomponents": [
-          {"identifiers": {"purl": "pkg:deb/debian/libblkid-dev@2.38.1-5%2Bdeb12u3?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/libblkid1@2.38.1-5%2Bdeb12u3?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/libfdisk1@2.38.1-5%2Bdeb12u3?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/libmount-dev@2.38.1-5%2Bdeb12u3?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/libmount1@2.38.1-5%2Bdeb12u3?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/libsmartcols1@2.38.1-5%2Bdeb12u3?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/libuuid1@2.38.1-5%2Bdeb12u3?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/mount@2.38.1-5%2Bdeb12u3?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/util-linux@2.38.1-5%2Bdeb12u3?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/util-linux-extra@2.38.1-5%2Bdeb12u3?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/uuid-dev@2.38.1-5%2Bdeb12u3?arch=amd64"}}
+          {"identifiers": {"purl": "pkg:deb/debian/libblkid-dev@2.38.1-5%2Bdeb12u4?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/libblkid1@2.38.1-5%2Bdeb12u4?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/libfdisk1@2.38.1-5%2Bdeb12u4?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/libmount-dev@2.38.1-5%2Bdeb12u4?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/libmount1@2.38.1-5%2Bdeb12u4?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/libsmartcols1@2.38.1-5%2Bdeb12u4?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/libuuid1@2.38.1-5%2Bdeb12u4?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/mount@2.38.1-5%2Bdeb12u4?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/util-linux@2.38.1-5%2Bdeb12u4?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/util-linux-extra@2.38.1-5%2Bdeb12u4?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/uuid-dev@2.38.1-5%2Bdeb12u4?arch=amd64"}}
         ]},
         {"@id": "pkg:oci/docker.io/coderluii/holyclaude@1.6.4?variant=full", "subcomponents": [
-          {"identifiers": {"purl": "pkg:deb/debian/libblkid-dev@2.38.1-5%2Bdeb12u3?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/libblkid1@2.38.1-5%2Bdeb12u3?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/libfdisk1@2.38.1-5%2Bdeb12u3?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/libmount-dev@2.38.1-5%2Bdeb12u3?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/libmount1@2.38.1-5%2Bdeb12u3?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/libsmartcols1@2.38.1-5%2Bdeb12u3?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/libuuid1@2.38.1-5%2Bdeb12u3?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/mount@2.38.1-5%2Bdeb12u3?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/util-linux@2.38.1-5%2Bdeb12u3?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/util-linux-extra@2.38.1-5%2Bdeb12u3?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/uuid-dev@2.38.1-5%2Bdeb12u3?arch=amd64"}}
+          {"identifiers": {"purl": "pkg:deb/debian/libblkid-dev@2.38.1-5%2Bdeb12u4?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/libblkid1@2.38.1-5%2Bdeb12u4?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/libfdisk1@2.38.1-5%2Bdeb12u4?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/libmount-dev@2.38.1-5%2Bdeb12u4?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/libmount1@2.38.1-5%2Bdeb12u4?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/libsmartcols1@2.38.1-5%2Bdeb12u4?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/libuuid1@2.38.1-5%2Bdeb12u4?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/mount@2.38.1-5%2Bdeb12u4?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/util-linux@2.38.1-5%2Bdeb12u4?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/util-linux-extra@2.38.1-5%2Bdeb12u4?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/uuid-dev@2.38.1-5%2Bdeb12u4?arch=amd64"}}
         ]}
       ],
       "status": "not_affected",
       "justification": "vulnerable_code_not_present",
-      "impact_statement": "The vulnerable nsenter --join-cgroup option first shipped in util-linux 2.40. The exact full amd64 2.38.1-5+deb12u3 packages do not contain that option."
+      "impact_statement": "The vulnerable nsenter --join-cgroup option first shipped in util-linux 2.40. The exact full amd64 2.38.1-5+deb12u4 packages do not contain that option."
     },
     {
       "@id": "urn:holyclaude:vex:full-amd64-bsdutils-cve-2026-78408",
       "vulnerability": {"@id": "https://nvd.nist.gov/vuln/detail/CVE-2026-78408", "name": "CVE-2026-78408"},
       "products": [
-        {"@id": "pkg:oci/ghcr.io/coderluii/holyclaude@1.6.4?variant=full", "subcomponents": [{"identifiers": {"purl": "pkg:deb/debian/bsdutils@1%3A2.38.1-5%2Bdeb12u3?arch=amd64"}}]},
-        {"@id": "pkg:oci/docker.io/coderluii/holyclaude@1.6.4?variant=full", "subcomponents": [{"identifiers": {"purl": "pkg:deb/debian/bsdutils@1%3A2.38.1-5%2Bdeb12u3?arch=amd64"}}]}
+        {"@id": "pkg:oci/ghcr.io/coderluii/holyclaude@1.6.4?variant=full", "subcomponents": [{"identifiers": {"purl": "pkg:deb/debian/bsdutils@1%3A2.38.1-5%2Bdeb12u4?arch=amd64"}}]},
+        {"@id": "pkg:oci/docker.io/coderluii/holyclaude@1.6.4?variant=full", "subcomponents": [{"identifiers": {"purl": "pkg:deb/debian/bsdutils@1%3A2.38.1-5%2Bdeb12u4?arch=amd64"}}]}
       ],
       "status": "not_affected",
       "justification": "vulnerable_code_not_present",
@@ -1766,22 +1766,22 @@
       "vulnerability": {"@id": "https://nvd.nist.gov/vuln/detail/CVE-2026-78409", "name": "CVE-2026-78409"},
       "products": [
         {"@id": "pkg:oci/ghcr.io/coderluii/holyclaude@1.6.4?variant=full", "subcomponents": [
-          {"identifiers": {"purl": "pkg:deb/debian/libblkid-dev@2.38.1-5%2Bdeb12u3?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/libblkid1@2.38.1-5%2Bdeb12u3?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/libfdisk1@2.38.1-5%2Bdeb12u3?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/libmount-dev@2.38.1-5%2Bdeb12u3?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/libmount1@2.38.1-5%2Bdeb12u3?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/libsmartcols1@2.38.1-5%2Bdeb12u3?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/libuuid1@2.38.1-5%2Bdeb12u3?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/mount@2.38.1-5%2Bdeb12u3?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/util-linux@2.38.1-5%2Bdeb12u3?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/util-linux-extra@2.38.1-5%2Bdeb12u3?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/uuid-dev@2.38.1-5%2Bdeb12u3?arch=amd64"}}
+          {"identifiers": {"purl": "pkg:deb/debian/libblkid-dev@2.38.1-5%2Bdeb12u4?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/libblkid1@2.38.1-5%2Bdeb12u4?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/libfdisk1@2.38.1-5%2Bdeb12u4?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/libmount-dev@2.38.1-5%2Bdeb12u4?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/libmount1@2.38.1-5%2Bdeb12u4?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/libsmartcols1@2.38.1-5%2Bdeb12u4?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/libuuid1@2.38.1-5%2Bdeb12u4?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/mount@2.38.1-5%2Bdeb12u4?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/util-linux@2.38.1-5%2Bdeb12u4?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/util-linux-extra@2.38.1-5%2Bdeb12u4?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/uuid-dev@2.38.1-5%2Bdeb12u4?arch=amd64"}}
         ]},
         {"@id": "pkg:oci/docker.io/coderluii/holyclaude@1.6.4?variant=full", "subcomponents": [
-          {"identifiers": {"purl": "pkg:deb/debian/libblkid-dev@2.38.1-5%2Bdeb12u3?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/libblkid1@2.38.1-5%2Bdeb12u3?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/libfdisk1@2.38.1-5%2Bdeb12u3?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/libmount-dev@2.38.1-5%2Bdeb12u3?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/libmount1@2.38.1-5%2Bdeb12u3?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/libsmartcols1@2.38.1-5%2Bdeb12u3?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/libuuid1@2.38.1-5%2Bdeb12u3?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/mount@2.38.1-5%2Bdeb12u3?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/util-linux@2.38.1-5%2Bdeb12u3?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/util-linux-extra@2.38.1-5%2Bdeb12u3?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/uuid-dev@2.38.1-5%2Bdeb12u3?arch=amd64"}}
+          {"identifiers": {"purl": "pkg:deb/debian/libblkid-dev@2.38.1-5%2Bdeb12u4?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/libblkid1@2.38.1-5%2Bdeb12u4?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/libfdisk1@2.38.1-5%2Bdeb12u4?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/libmount-dev@2.38.1-5%2Bdeb12u4?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/libmount1@2.38.1-5%2Bdeb12u4?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/libsmartcols1@2.38.1-5%2Bdeb12u4?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/libuuid1@2.38.1-5%2Bdeb12u4?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/mount@2.38.1-5%2Bdeb12u4?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/util-linux@2.38.1-5%2Bdeb12u4?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/util-linux-extra@2.38.1-5%2Bdeb12u4?arch=amd64"}}, {"identifiers": {"purl": "pkg:deb/debian/uuid-dev@2.38.1-5%2Bdeb12u4?arch=amd64"}}
         ]}
       ],
       "status": "not_affected",
       "justification": "vulnerable_code_not_present",
-      "impact_statement": "The vulnerable detached-tree X-mount.subdir hook first shipped in util-linux 2.42. The exact full amd64 2.38.1-5+deb12u3 packages contain no hook_subdir or MNT_STAGE_MOUNT_POST implementation."
+      "impact_statement": "The vulnerable detached-tree X-mount.subdir hook first shipped in util-linux 2.42. The exact full amd64 2.38.1-5+deb12u4 packages contain no hook_subdir or MNT_STAGE_MOUNT_POST implementation."
     },
     {
       "@id": "urn:holyclaude:vex:full-amd64-bsdutils-cve-2026-78409",
       "vulnerability": {"@id": "https://nvd.nist.gov/vuln/detail/CVE-2026-78409", "name": "CVE-2026-78409"},
       "products": [
-        {"@id": "pkg:oci/ghcr.io/coderluii/holyclaude@1.6.4?variant=full", "subcomponents": [{"identifiers": {"purl": "pkg:deb/debian/bsdutils@1%3A2.38.1-5%2Bdeb12u3?arch=amd64"}}]},
-        {"@id": "pkg:oci/docker.io/coderluii/holyclaude@1.6.4?variant=full", "subcomponents": [{"identifiers": {"purl": "pkg:deb/debian/bsdutils@1%3A2.38.1-5%2Bdeb12u3?arch=amd64"}}]}
+        {"@id": "pkg:oci/ghcr.io/coderluii/holyclaude@1.6.4?variant=full", "subcomponents": [{"identifiers": {"purl": "pkg:deb/debian/bsdutils@1%3A2.38.1-5%2Bdeb12u4?arch=amd64"}}]},
+        {"@id": "pkg:oci/docker.io/coderluii/holyclaude@1.6.4?variant=full", "subcomponents": [{"identifiers": {"purl": "pkg:deb/debian/bsdutils@1%3A2.38.1-5%2Bdeb12u4?arch=amd64"}}]}
       ],
       "status": "not_affected",
       "justification": "vulnerable_code_not_present",
@@ -1948,42 +1948,42 @@
           "subcomponents": [
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libblkid1@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/libblkid1@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libfdisk1@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/libfdisk1@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libmount1@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/libmount1@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libsmartcols1@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/libsmartcols1@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libuuid1@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/libuuid1@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/mount@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/mount@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/util-linux@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/util-linux@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/util-linux-extra@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/util-linux-extra@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             }
           ]
@@ -1993,42 +1993,42 @@
           "subcomponents": [
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libblkid1@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/libblkid1@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libfdisk1@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/libfdisk1@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libmount1@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/libmount1@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libsmartcols1@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/libsmartcols1@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libuuid1@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/libuuid1@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/mount@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/mount@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/util-linux@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/util-linux@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/util-linux-extra@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/util-linux-extra@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             }
           ]
@@ -2050,7 +2050,7 @@
           "subcomponents": [
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/bsdutils@1%3A2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/bsdutils@1%3A2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             }
           ]
@@ -2060,7 +2060,7 @@
           "subcomponents": [
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/bsdutils@1%3A2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/bsdutils@1%3A2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             }
           ]
@@ -2082,42 +2082,42 @@
           "subcomponents": [
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libblkid1@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/libblkid1@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libfdisk1@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/libfdisk1@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libmount1@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/libmount1@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libsmartcols1@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/libsmartcols1@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libuuid1@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/libuuid1@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/mount@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/mount@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/util-linux@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/util-linux@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/util-linux-extra@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/util-linux-extra@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             }
           ]
@@ -2127,42 +2127,42 @@
           "subcomponents": [
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libblkid1@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/libblkid1@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libfdisk1@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/libfdisk1@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libmount1@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/libmount1@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libsmartcols1@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/libsmartcols1@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libuuid1@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/libuuid1@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/mount@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/mount@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/util-linux@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/util-linux@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/util-linux-extra@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/util-linux-extra@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             }
           ]
@@ -2184,7 +2184,7 @@
           "subcomponents": [
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/bsdutils@1%3A2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/bsdutils@1%3A2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             }
           ]
@@ -2194,7 +2194,7 @@
           "subcomponents": [
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/bsdutils@1%3A2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/bsdutils@1%3A2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             }
           ]
@@ -2216,42 +2216,42 @@
           "subcomponents": [
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libblkid1@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/libblkid1@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libfdisk1@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/libfdisk1@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libmount1@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/libmount1@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libsmartcols1@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/libsmartcols1@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libuuid1@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/libuuid1@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/mount@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/mount@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/util-linux@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/util-linux@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/util-linux-extra@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/util-linux-extra@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             }
           ]
@@ -2261,42 +2261,42 @@
           "subcomponents": [
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libblkid1@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/libblkid1@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libfdisk1@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/libfdisk1@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libmount1@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/libmount1@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libsmartcols1@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/libsmartcols1@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libuuid1@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/libuuid1@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/mount@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/mount@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/util-linux@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/util-linux@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/util-linux-extra@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/util-linux-extra@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             }
           ]
@@ -2318,7 +2318,7 @@
           "subcomponents": [
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/bsdutils@1%3A2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/bsdutils@1%3A2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             }
           ]
@@ -2328,7 +2328,7 @@
           "subcomponents": [
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/bsdutils@1%3A2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/bsdutils@1%3A2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             }
           ]
@@ -2476,57 +2476,57 @@
           "subcomponents": [
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libblkid-dev@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/libblkid-dev@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libblkid1@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/libblkid1@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libfdisk1@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/libfdisk1@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libmount-dev@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/libmount-dev@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libmount1@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/libmount1@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libsmartcols1@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/libsmartcols1@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libuuid1@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/libuuid1@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/mount@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/mount@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/util-linux@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/util-linux@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/util-linux-extra@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/util-linux-extra@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/uuid-dev@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/uuid-dev@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             }
           ]
@@ -2536,57 +2536,57 @@
           "subcomponents": [
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libblkid-dev@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/libblkid-dev@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libblkid1@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/libblkid1@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libfdisk1@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/libfdisk1@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libmount-dev@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/libmount-dev@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libmount1@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/libmount1@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libsmartcols1@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/libsmartcols1@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libuuid1@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/libuuid1@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/mount@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/mount@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/util-linux@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/util-linux@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/util-linux-extra@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/util-linux-extra@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/uuid-dev@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/uuid-dev@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             }
           ]
@@ -2594,7 +2594,7 @@
       ],
       "status": "not_affected",
       "justification": "vulnerable_code_not_present",
-      "impact_statement": "Upstream includes util-linux releases through 2.42.2 in the affected range. This statement is narrower: the exact full arm64 2.38.1-5+deb12u3 packages lack the advisory's privileged post-helper implementation and its MNT_STAGE_MOUNT_POST and X-mount helper markers."
+      "impact_statement": "Upstream includes util-linux releases through 2.42.2 in the affected range. This statement is narrower: the exact full arm64 2.38.1-5+deb12u4 packages lack the advisory's privileged post-helper implementation and its MNT_STAGE_MOUNT_POST and X-mount helper markers."
     },
     {
       "@id": "urn:holyclaude:vex:full-arm64-bsdutils-cve-2026-76642",
@@ -2608,7 +2608,7 @@
           "subcomponents": [
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/bsdutils@1%3A2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/bsdutils@1%3A2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             }
           ]
@@ -2618,7 +2618,7 @@
           "subcomponents": [
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/bsdutils@1%3A2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/bsdutils@1%3A2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             }
           ]
@@ -2640,57 +2640,57 @@
           "subcomponents": [
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libblkid-dev@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/libblkid-dev@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libblkid1@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/libblkid1@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libfdisk1@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/libfdisk1@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libmount-dev@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/libmount-dev@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libmount1@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/libmount1@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libsmartcols1@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/libsmartcols1@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libuuid1@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/libuuid1@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/mount@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/mount@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/util-linux@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/util-linux@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/util-linux-extra@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/util-linux-extra@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/uuid-dev@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/uuid-dev@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             }
           ]
@@ -2700,57 +2700,57 @@
           "subcomponents": [
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libblkid-dev@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/libblkid-dev@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libblkid1@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/libblkid1@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libfdisk1@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/libfdisk1@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libmount-dev@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/libmount-dev@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libmount1@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/libmount1@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libsmartcols1@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/libsmartcols1@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libuuid1@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/libuuid1@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/mount@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/mount@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/util-linux@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/util-linux@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/util-linux-extra@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/util-linux-extra@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/uuid-dev@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/uuid-dev@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             }
           ]
@@ -2758,7 +2758,7 @@
       ],
       "status": "not_affected",
       "justification": "vulnerable_code_not_present",
-      "impact_statement": "The vulnerable nsenter --join-cgroup option first shipped in util-linux 2.40. The exact full arm64 2.38.1-5+deb12u3 packages do not contain that option."
+      "impact_statement": "The vulnerable nsenter --join-cgroup option first shipped in util-linux 2.40. The exact full arm64 2.38.1-5+deb12u4 packages do not contain that option."
     },
     {
       "@id": "urn:holyclaude:vex:full-arm64-bsdutils-cve-2026-78408",
@@ -2772,7 +2772,7 @@
           "subcomponents": [
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/bsdutils@1%3A2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/bsdutils@1%3A2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             }
           ]
@@ -2782,7 +2782,7 @@
           "subcomponents": [
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/bsdutils@1%3A2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/bsdutils@1%3A2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             }
           ]
@@ -2804,57 +2804,57 @@
           "subcomponents": [
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libblkid-dev@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/libblkid-dev@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libblkid1@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/libblkid1@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libfdisk1@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/libfdisk1@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libmount-dev@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/libmount-dev@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libmount1@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/libmount1@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libsmartcols1@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/libsmartcols1@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libuuid1@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/libuuid1@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/mount@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/mount@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/util-linux@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/util-linux@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/util-linux-extra@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/util-linux-extra@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/uuid-dev@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/uuid-dev@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             }
           ]
@@ -2864,57 +2864,57 @@
           "subcomponents": [
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libblkid-dev@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/libblkid-dev@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libblkid1@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/libblkid1@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libfdisk1@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/libfdisk1@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libmount-dev@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/libmount-dev@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libmount1@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/libmount1@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libsmartcols1@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/libsmartcols1@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/libuuid1@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/libuuid1@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/mount@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/mount@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/util-linux@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/util-linux@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/util-linux-extra@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/util-linux-extra@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             },
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/uuid-dev@2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/uuid-dev@2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             }
           ]
@@ -2922,7 +2922,7 @@
       ],
       "status": "not_affected",
       "justification": "vulnerable_code_not_present",
-      "impact_statement": "The vulnerable detached-tree X-mount.subdir hook first shipped in util-linux 2.42. The exact full arm64 2.38.1-5+deb12u3 packages contain no hook_subdir or MNT_STAGE_MOUNT_POST implementation."
+      "impact_statement": "The vulnerable detached-tree X-mount.subdir hook first shipped in util-linux 2.42. The exact full arm64 2.38.1-5+deb12u4 packages contain no hook_subdir or MNT_STAGE_MOUNT_POST implementation."
     },
     {
       "@id": "urn:holyclaude:vex:full-arm64-bsdutils-cve-2026-78409",
@@ -2936,7 +2936,7 @@
           "subcomponents": [
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/bsdutils@1%3A2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/bsdutils@1%3A2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             }
           ]
@@ -2946,7 +2946,7 @@
           "subcomponents": [
             {
               "identifiers": {
-                "purl": "pkg:deb/debian/bsdutils@1%3A2.38.1-5%2Bdeb12u3?arch=arm64"
+                "purl": "pkg:deb/debian/bsdutils@1%3A2.38.1-5%2Bdeb12u4?arch=arm64"
               }
             }
           ]

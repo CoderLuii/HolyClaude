@@ -123,7 +123,7 @@ These take longer to install (~1-2 minutes) because they require system dependen
 
 | CLI | Command | Version | Notes |
 |-----|---------|---------|-------|
-| **Claude Code** | `claude` | 2.1.334 | Primary — you are running inside this |
+| **Claude Code** | `claude` | 2.1.358 | Primary — you are running inside this |
 | **Gemini CLI** | `gemini` | 0.71.1 | Requires `GEMINI_API_KEY` env var |
 | **OpenAI Codex** | `codex` | 0.172.0 | `OPENAI_API_KEY` or ChatGPT subscription (`codex login --device-auth`). Raw CLI config is seeded on first boot. |
 | **Cursor** | `cursor` | `2026.12.01-2cce722` | Requires `CURSOR_API_KEY` env var |

@@ -20,7 +20,7 @@ function usage() {
   console.log(`Usage: node tests/cloudcli_auth_session_runtime.mjs
 
 Runs inside a disposable HolyClaude container against a fresh,
-already-running CloudCLI 1.37.11 instance.
+already-running CloudCLI 1.37.13 instance.
 
 Environment:
   CLOUDCLI_BASE_URL              HTTP origin (default http://127.0.0.1:3001/)
@@ -375,7 +375,7 @@ async function main() {
   let sockets;
 
   try {
-    assert.equal(cloudcliPackage.version, '1.37.11');
+    assert.equal(cloudcliPackage.version, '1.37.13');
     const status = await waitForCloudCliReadiness();
     assert.equal(status.json?.needsSetup, true, 'runtime harness requires a fresh disposable CloudCLI database');
     database = new Database(databasePath);
@@ -446,7 +446,7 @@ async function main() {
     assert.equal(currentLogin.json?.success, true, currentLogin.text);
 
     console.log(JSON.stringify({
-      cloudcli: '1.37.11',
+      cloudcli: '1.37.13',
       authenticatedSockets: [...sockets.keys()],
       rollback: 'old-jwt-password-sockets-preserved',
       rotationCloseCode: 4001,

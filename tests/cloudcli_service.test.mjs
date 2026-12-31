@@ -46,7 +46,7 @@ test('service serves the mounted gateway and closes its private backend on shutd
   assert.equal(mountRoot.headers.get('location'), '/nested/?view=chat');
   assert.match(await (await fetch(base + '/nested/')).text(), /nested\/holyclaude-client.js/);
   assert.equal((await fetch(base + '/nested/api/projects')).status, 401);
-  assert.equal((await (await fetch('http://127.0.0.1:' + privatePort + '/health')).json()).version, '1.37.11');
+  assert.equal((await (await fetch('http://127.0.0.1:' + privatePort + '/health')).json()).version, '1.37.13');
   const auth = base + '/nested/api/auth/';
   const register = await fetch(auth + 'register', {
     method: 'POST', headers: { 'content-type': 'application/json' },
@@ -75,7 +75,7 @@ test('public CloudCLI command retains version reporting and redirects self-updat
   const run = args => spawnSync(process.execPath, [command, ...args], {encoding: 'utf8'});
   const version = run(['--version']);
   assert.equal(version.status, 0);
-  assert.match(version.stdout, /1\.37\.11/);
+  assert.match(version.stdout, /1\.37\.13/);
   const update = run(['--port', '3001', 'update']);
   assert.equal(update.status, 0);
   assert.match(update.stdout, /docker compose pull/);

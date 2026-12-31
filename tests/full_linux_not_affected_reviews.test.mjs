@@ -10,7 +10,7 @@ const expectedReviews = [
     id: 'v160-full-amd64-libtiff6-cve-2026-52490-not-affected',
     vulnerability: 'CVE-2026-52490',
     name: 'libtiff6',
-    version: '4.5.0-6+deb12u4',
+    version: '4.5.0-6+deb12u5',
   },
 ];
 

@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.7.2] - 12/31/2026
+
+### Changed
+
+- Updated CloudCLI to 1.37.13 with the HolyClaude account controls, session revocation, proxy support, plugins and notification hooks preserved.
+- Updated Node to 26.15.1, Python to 3.15.3, the Go builder to 1.27.5, and Claude Code to 2.1.358. Claude Code 2.1.358 supports the Claude Opus 5.6 and Claude Sonnet 5.6 models.
+- Updated the source and release workflow scanners to Syft 1.58.0 and Grype 0.124.0 for the current Grype database schema.
+
+### Security
+
+- Refreshed official source and package input bindings. Accepted upstream vulnerability findings remain visible and unresolved. Retained legacy artifacts stay identified separately.
+
 ## [1.7.1] - 12/01/2026
 
 ### Changed

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "release": "v1.7.1",
+  "release": "v1.7.2",
   "scope": "third_party_dependencies_only",
   "disposition": "accepted_upstream_vulnerability_not_fixed",
   "approvedBy": "CoderLuii",
@@ -204,7 +204,7 @@
       ]
     },
     {
-      "origin": "official Go 1.27.4 standard library in rebuilt Web Terminal esbuild",
+      "origin": "official Go 1.27.5 standard library in rebuilt Web Terminal esbuild",
       "types": [
         "go-module"
       ],
@@ -212,7 +212,7 @@
         "pkg:golang/stdlib@"
       ],
       "purls": [
-        "pkg:golang/stdlib@1.27.4"
+        "pkg:golang/stdlib@1.27.5"
       ],
       "locationPrefixes": [],
       "locationPaths": [

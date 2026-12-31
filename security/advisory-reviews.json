@@ -4477,7 +4477,7 @@
           "libtiffxx6"
         ],
         "versions": [
-          "4.5.0-6+deb12u4"
+          "4.5.0-6+deb12u5"
         ],
         "types": [
           "deb"
@@ -4527,7 +4527,7 @@
           "libtiffxx6"
         ],
         "versions": [
-          "4.5.0-6+deb12u4"
+          "4.5.0-6+deb12u5"
         ],
         "types": [
           "deb"
@@ -5245,7 +5245,7 @@
           "libtiffxx6"
         ],
         "versions": [
-          "4.5.0-6+deb12u4"
+          "4.5.0-6+deb12u5"
         ],
         "types": [
           "deb"
@@ -5289,7 +5289,7 @@
           "libtiff6"
         ],
         "versions": [
-          "4.5.0-6+deb12u4"
+          "4.5.0-6+deb12u5"
         ],
         "types": [
           "deb"
@@ -5328,7 +5328,7 @@
           "libtiff6"
         ],
         "versions": [
-          "4.5.0-6+deb12u4"
+          "4.5.0-6+deb12u5"
         ],
         "types": [
           "deb"
@@ -16107,7 +16107,7 @@
           "util-linux-extra"
         ],
         "versions": [
-          "2.38.1-5+deb12u3"
+          "2.38.1-5+deb12u4"
         ],
         "types": [
           "deb"
@@ -16171,7 +16171,7 @@
           "bsdutils"
         ],
         "versions": [
-          "1:2.38.1-5+deb12u3"
+          "1:2.38.1-5+deb12u4"
         ],
         "types": [
           "deb"
@@ -16218,7 +16218,7 @@
           "util-linux-extra"
         ],
         "versions": [
-          "2.38.1-5+deb12u3"
+          "2.38.1-5+deb12u4"
         ],
         "types": [
           "deb"
@@ -16282,7 +16282,7 @@
           "bsdutils"
         ],
         "versions": [
-          "1:2.38.1-5+deb12u3"
+          "1:2.38.1-5+deb12u4"
         ],
         "types": [
           "deb"
@@ -16329,7 +16329,7 @@
           "util-linux-extra"
         ],
         "versions": [
-          "2.38.1-5+deb12u3"
+          "2.38.1-5+deb12u4"
         ],
         "types": [
           "deb"
@@ -16393,7 +16393,7 @@
           "bsdutils"
         ],
         "versions": [
-          "1:2.38.1-5+deb12u3"
+          "1:2.38.1-5+deb12u4"
         ],
         "types": [
           "deb"
@@ -16562,7 +16562,7 @@
           "libtiff6"
         ],
         "versions": [
-          "4.5.0-6+deb12u4"
+          "4.5.0-6+deb12u5"
         ],
         "types": [
           "deb"
@@ -16601,7 +16601,7 @@
           "libtiff6"
         ],
         "versions": [
-          "4.5.0-6+deb12u4"
+          "4.5.0-6+deb12u5"
         ],
         "types": [
           "deb"
@@ -16723,7 +16723,7 @@
       "vulnerabilities": ["CVE-2026-76642"],
       "component": {
         "names": ["libblkid-dev", "libblkid1", "libfdisk1", "libmount-dev", "libmount1", "libsmartcols1", "libuuid1", "mount", "util-linux", "util-linux-extra", "uuid-dev"],
-        "versions": ["2.38.1-5+deb12u3"],
+        "versions": ["2.38.1-5+deb12u4"],
         "types": ["deb"],
         "locationPatterns": [
           "^/var/lib/dpkg/status$",
@@ -16778,7 +16778,7 @@
       "vulnerabilities": ["CVE-2026-76642"],
       "component": {
         "names": ["bsdutils"],
-        "versions": ["1:2.38.1-5+deb12u3"],
+        "versions": ["1:2.38.1-5+deb12u4"],
         "types": ["deb"],
         "locationPatterns": ["^/usr/share/doc/bsdutils/copyright$", "^/var/lib/dpkg/info/bsdutils\\.list$", "^/var/lib/dpkg/info/bsdutils\\.md5sums$", "^/var/lib/dpkg/status$"]
       },
@@ -16798,7 +16798,7 @@
       "vulnerabilities": ["CVE-2026-78408"],
       "component": {
         "names": ["libblkid-dev", "libblkid1", "libfdisk1", "libmount-dev", "libmount1", "libsmartcols1", "libuuid1", "mount", "util-linux", "util-linux-extra", "uuid-dev"],
-        "versions": ["2.38.1-5+deb12u3"],
+        "versions": ["2.38.1-5+deb12u4"],
         "types": ["deb"],
         "locationPatterns": [
           "^/var/lib/dpkg/status$",
@@ -16853,7 +16853,7 @@
       "vulnerabilities": ["CVE-2026-78408"],
       "component": {
         "names": ["bsdutils"],
-        "versions": ["1:2.38.1-5+deb12u3"],
+        "versions": ["1:2.38.1-5+deb12u4"],
         "types": ["deb"],
         "locationPatterns": ["^/usr/share/doc/bsdutils/copyright$", "^/var/lib/dpkg/info/bsdutils\\.list$", "^/var/lib/dpkg/info/bsdutils\\.md5sums$", "^/var/lib/dpkg/status$"]
       },
@@ -16873,7 +16873,7 @@
       "vulnerabilities": ["CVE-2026-78409"],
       "component": {
         "names": ["libblkid-dev", "libblkid1", "libfdisk1", "libmount-dev", "libmount1", "libsmartcols1", "libuuid1", "mount", "util-linux", "util-linux-extra", "uuid-dev"],
-        "versions": ["2.38.1-5+deb12u3"],
+        "versions": ["2.38.1-5+deb12u4"],
         "types": ["deb"],
         "locationPatterns": [
           "^/var/lib/dpkg/status$",
@@ -16928,7 +16928,7 @@
       "vulnerabilities": ["CVE-2026-78409"],
       "component": {
         "names": ["bsdutils"],
-        "versions": ["1:2.38.1-5+deb12u3"],
+        "versions": ["1:2.38.1-5+deb12u4"],
         "types": ["deb"],
         "locationPatterns": ["^/usr/share/doc/bsdutils/copyright$", "^/var/lib/dpkg/info/bsdutils\\.list$", "^/var/lib/dpkg/info/bsdutils\\.md5sums$", "^/var/lib/dpkg/status$"]
       },
@@ -17129,7 +17129,7 @@
     {
       "id": "v160-slim-arm64-util-linux-cve-2026-76642-not-affected",
       "vulnerabilities": ["CVE-2026-76642"],
-      "component": {"names": ["libblkid1", "libfdisk1", "libmount1", "libsmartcols1", "libuuid1", "mount", "util-linux", "util-linux-extra"], "versions": ["2.38.1-5+deb12u3"], "types": ["deb"], "locationPatterns": ["^/usr/share/doc/libblkid1/copyright$", "^/usr/share/doc/libfdisk1/copyright$", "^/usr/share/doc/libmount1/copyright$", "^/usr/share/doc/libsmartcols1/copyright$", "^/usr/share/doc/libuuid1/copyright$", "^/usr/share/doc/mount/copyright$", "^/usr/share/doc/util-linux-extra/copyright$", "^/usr/share/doc/util-linux/copyright$", "^/var/lib/dpkg/info/libblkid1:arm64\\.md5sums$", "^/var/lib/dpkg/info/libfdisk1:arm64\\.md5sums$", "^/var/lib/dpkg/info/libmount1:arm64\\.md5sums$", "^/var/lib/dpkg/info/libsmartcols1:arm64\\.md5sums$", "^/var/lib/dpkg/info/libuuid1:arm64\\.md5sums$", "^/var/lib/dpkg/info/mount\\.list$", "^/var/lib/dpkg/info/mount\\.md5sums$", "^/var/lib/dpkg/info/util-linux-extra\\.conffiles$", "^/var/lib/dpkg/info/util-linux-extra\\.list$", "^/var/lib/dpkg/info/util-linux-extra\\.md5sums$", "^/var/lib/dpkg/info/util-linux-extra\\.postinst$", "^/var/lib/dpkg/info/util-linux-extra\\.postrm$", "^/var/lib/dpkg/info/util-linux-extra\\.preinst$", "^/var/lib/dpkg/info/util-linux\\.conffiles$", "^/var/lib/dpkg/info/util-linux\\.list$", "^/var/lib/dpkg/info/util-linux\\.md5sums$", "^/var/lib/dpkg/info/util-linux\\.postinst$", "^/var/lib/dpkg/info/util-linux\\.postrm$", "^/var/lib/dpkg/info/util-linux\\.prerm$", "^/var/lib/dpkg/status$"]},
+      "component": {"names": ["libblkid1", "libfdisk1", "libmount1", "libsmartcols1", "libuuid1", "mount", "util-linux", "util-linux-extra"], "versions": ["2.38.1-5+deb12u4"], "types": ["deb"], "locationPatterns": ["^/usr/share/doc/libblkid1/copyright$", "^/usr/share/doc/libfdisk1/copyright$", "^/usr/share/doc/libmount1/copyright$", "^/usr/share/doc/libsmartcols1/copyright$", "^/usr/share/doc/libuuid1/copyright$", "^/usr/share/doc/mount/copyright$", "^/usr/share/doc/util-linux-extra/copyright$", "^/usr/share/doc/util-linux/copyright$", "^/var/lib/dpkg/info/libblkid1:arm64\\.md5sums$", "^/var/lib/dpkg/info/libfdisk1:arm64\\.md5sums$", "^/var/lib/dpkg/info/libmount1:arm64\\.md5sums$", "^/var/lib/dpkg/info/libsmartcols1:arm64\\.md5sums$", "^/var/lib/dpkg/info/libuuid1:arm64\\.md5sums$", "^/var/lib/dpkg/info/mount\\.list$", "^/var/lib/dpkg/info/mount\\.md5sums$", "^/var/lib/dpkg/info/util-linux-extra\\.conffiles$", "^/var/lib/dpkg/info/util-linux-extra\\.list$", "^/var/lib/dpkg/info/util-linux-extra\\.md5sums$", "^/var/lib/dpkg/info/util-linux-extra\\.postinst$", "^/var/lib/dpkg/info/util-linux-extra\\.postrm$", "^/var/lib/dpkg/info/util-linux-extra\\.preinst$", "^/var/lib/dpkg/info/util-linux\\.conffiles$", "^/var/lib/dpkg/info/util-linux\\.list$", "^/var/lib/dpkg/info/util-linux\\.md5sums$", "^/var/lib/dpkg/info/util-linux\\.postinst$", "^/var/lib/dpkg/info/util-linux\\.postrm$", "^/var/lib/dpkg/info/util-linux\\.prerm$", "^/var/lib/dpkg/status$"]},
       "disposition": "not_affected", "effectiveSeverity": "None", "owner": "Debian Bookworm base",
       "authority": {"name": "util-linux Security Advisory", "url": "https://github.com/util-linux/util-linux/security/advisories/GHSA-m25x-3hj9-m26f"},
       "reviewedAt": "2026-09-08", "expiresAt": "2026-10-08",
@@ -17139,7 +17139,7 @@
     {
       "id": "v160-slim-arm64-bsdutils-cve-2026-76642-not-affected",
       "vulnerabilities": ["CVE-2026-76642"],
-      "component": {"names": ["bsdutils"], "versions": ["1:2.38.1-5+deb12u3"], "types": ["deb"], "locationPatterns": ["^/usr/share/doc/bsdutils/copyright$", "^/var/lib/dpkg/info/bsdutils\\.list$", "^/var/lib/dpkg/info/bsdutils\\.md5sums$", "^/var/lib/dpkg/status$"]},
+      "component": {"names": ["bsdutils"], "versions": ["1:2.38.1-5+deb12u4"], "types": ["deb"], "locationPatterns": ["^/usr/share/doc/bsdutils/copyright$", "^/var/lib/dpkg/info/bsdutils\\.list$", "^/var/lib/dpkg/info/bsdutils\\.md5sums$", "^/var/lib/dpkg/status$"]},
       "disposition": "not_affected", "effectiveSeverity": "None", "owner": "Debian Bookworm base",
       "authority": {"name": "util-linux Security Advisory", "url": "https://github.com/util-linux/util-linux/security/advisories/GHSA-m25x-3hj9-m26f"},
       "reviewedAt": "2026-09-08", "expiresAt": "2026-10-08",
@@ -17149,7 +17149,7 @@
     {
       "id": "v160-slim-arm64-util-linux-cve-2026-78408-not-affected",
       "vulnerabilities": ["CVE-2026-78408"],
-      "component": {"names": ["libblkid1", "libfdisk1", "libmount1", "libsmartcols1", "libuuid1", "mount", "util-linux", "util-linux-extra"], "versions": ["2.38.1-5+deb12u3"], "types": ["deb"], "locationPatterns": ["^/usr/share/doc/libblkid1/copyright$", "^/usr/share/doc/libfdisk1/copyright$", "^/usr/share/doc/libmount1/copyright$", "^/usr/share/doc/libsmartcols1/copyright$", "^/usr/share/doc/libuuid1/copyright$", "^/usr/share/doc/mount/copyright$", "^/usr/share/doc/util-linux-extra/copyright$", "^/usr/share/doc/util-linux/copyright$", "^/var/lib/dpkg/info/libblkid1:arm64\\.md5sums$", "^/var/lib/dpkg/info/libfdisk1:arm64\\.md5sums$", "^/var/lib/dpkg/info/libmount1:arm64\\.md5sums$", "^/var/lib/dpkg/info/libsmartcols1:arm64\\.md5sums$", "^/var/lib/dpkg/info/libuuid1:arm64\\.md5sums$", "^/var/lib/dpkg/info/mount\\.list$", "^/var/lib/dpkg/info/mount\\.md5sums$", "^/var/lib/dpkg/info/util-linux-extra\\.conffiles$", "^/var/lib/dpkg/info/util-linux-extra\\.list$", "^/var/lib/dpkg/info/util-linux-extra\\.md5sums$", "^/var/lib/dpkg/info/util-linux-extra\\.postinst$", "^/var/lib/dpkg/info/util-linux-extra\\.postrm$", "^/var/lib/dpkg/info/util-linux-extra\\.preinst$", "^/var/lib/dpkg/info/util-linux\\.conffiles$", "^/var/lib/dpkg/info/util-linux\\.list$", "^/var/lib/dpkg/info/util-linux\\.md5sums$", "^/var/lib/dpkg/info/util-linux\\.postinst$", "^/var/lib/dpkg/info/util-linux\\.postrm$", "^/var/lib/dpkg/info/util-linux\\.prerm$", "^/var/lib/dpkg/status$"]},
+      "component": {"names": ["libblkid1", "libfdisk1", "libmount1", "libsmartcols1", "libuuid1", "mount", "util-linux", "util-linux-extra"], "versions": ["2.38.1-5+deb12u4"], "types": ["deb"], "locationPatterns": ["^/usr/share/doc/libblkid1/copyright$", "^/usr/share/doc/libfdisk1/copyright$", "^/usr/share/doc/libmount1/copyright$", "^/usr/share/doc/libsmartcols1/copyright$", "^/usr/share/doc/libuuid1/copyright$", "^/usr/share/doc/mount/copyright$", "^/usr/share/doc/util-linux-extra/copyright$", "^/usr/share/doc/util-linux/copyright$", "^/var/lib/dpkg/info/libblkid1:arm64\\.md5sums$", "^/var/lib/dpkg/info/libfdisk1:arm64\\.md5sums$", "^/var/lib/dpkg/info/libmount1:arm64\\.md5sums$", "^/var/lib/dpkg/info/libsmartcols1:arm64\\.md5sums$", "^/var/lib/dpkg/info/libuuid1:arm64\\.md5sums$", "^/var/lib/dpkg/info/mount\\.list$", "^/var/lib/dpkg/info/mount\\.md5sums$", "^/var/lib/dpkg/info/util-linux-extra\\.conffiles$", "^/var/lib/dpkg/info/util-linux-extra\\.list$", "^/var/lib/dpkg/info/util-linux-extra\\.md5sums$", "^/var/lib/dpkg/info/util-linux-extra\\.postinst$", "^/var/lib/dpkg/info/util-linux-extra\\.postrm$", "^/var/lib/dpkg/info/util-linux-extra\\.preinst$", "^/var/lib/dpkg/info/util-linux\\.conffiles$", "^/var/lib/dpkg/info/util-linux\\.list$", "^/var/lib/dpkg/info/util-linux\\.md5sums$", "^/var/lib/dpkg/info/util-linux\\.postinst$", "^/var/lib/dpkg/info/util-linux\\.postrm$", "^/var/lib/dpkg/info/util-linux\\.prerm$", "^/var/lib/dpkg/status$"]},
       "disposition": "not_affected", "effectiveSeverity": "None", "owner": "Debian Bookworm base",
       "authority": {"name": "util-linux Security Advisory", "url": "https://github.com/util-linux/util-linux/security/advisories/GHSA-55fx-f4gg-cfhj"},
       "reviewedAt": "2026-09-08", "expiresAt": "2026-10-08",
@@ -17159,7 +17159,7 @@
     {
       "id": "v160-slim-arm64-bsdutils-cve-2026-78408-not-affected",
       "vulnerabilities": ["CVE-2026-78408"],
-      "component": {"names": ["bsdutils"], "versions": ["1:2.38.1-5+deb12u3"], "types": ["deb"], "locationPatterns": ["^/usr/share/doc/bsdutils/copyright$", "^/var/lib/dpkg/info/bsdutils\\.list$", "^/var/lib/dpkg/info/bsdutils\\.md5sums$", "^/var/lib/dpkg/status$"]},
+      "component": {"names": ["bsdutils"], "versions": ["1:2.38.1-5+deb12u4"], "types": ["deb"], "locationPatterns": ["^/usr/share/doc/bsdutils/copyright$", "^/var/lib/dpkg/info/bsdutils\\.list$", "^/var/lib/dpkg/info/bsdutils\\.md5sums$", "^/var/lib/dpkg/status$"]},
       "disposition": "not_affected", "effectiveSeverity": "None", "owner": "Debian Bookworm base",
       "authority": {"name": "util-linux Security Advisory", "url": "https://github.com/util-linux/util-linux/security/advisories/GHSA-55fx-f4gg-cfhj"},
       "reviewedAt": "2026-09-08", "expiresAt": "2026-10-08",
@@ -17169,7 +17169,7 @@
     {
       "id": "v160-slim-arm64-util-linux-cve-2026-78409-not-affected",
       "vulnerabilities": ["CVE-2026-78409"],
-      "component": {"names": ["libblkid1", "libfdisk1", "libmount1", "libsmartcols1", "libuuid1", "mount", "util-linux", "util-linux-extra"], "versions": ["2.38.1-5+deb12u3"], "types": ["deb"], "locationPatterns": ["^/usr/share/doc/libblkid1/copyright$", "^/usr/share/doc/libfdisk1/copyright$", "^/usr/share/doc/libmount1/copyright$", "^/usr/share/doc/libsmartcols1/copyright$", "^/usr/share/doc/libuuid1/copyright$", "^/usr/share/doc/mount/copyright$", "^/usr/share/doc/util-linux-extra/copyright$", "^/usr/share/doc/util-linux/copyright$", "^/var/lib/dpkg/info/libblkid1:arm64\\.md5sums$", "^/var/lib/dpkg/info/libfdisk1:arm64\\.md5sums$", "^/var/lib/dpkg/info/libmount1:arm64\\.md5sums$", "^/var/lib/dpkg/info/libsmartcols1:arm64\\.md5sums$", "^/var/lib/dpkg/info/libuuid1:arm64\\.md5sums$", "^/var/lib/dpkg/info/mount\\.list$", "^/var/lib/dpkg/info/mount\\.md5sums$", "^/var/lib/dpkg/info/util-linux-extra\\.conffiles$", "^/var/lib/dpkg/info/util-linux-extra\\.list$", "^/var/lib/dpkg/info/util-linux-extra\\.md5sums$", "^/var/lib/dpkg/info/util-linux-extra\\.postinst$", "^/var/lib/dpkg/info/util-linux-extra\\.postrm$", "^/var/lib/dpkg/info/util-linux-extra\\.preinst$", "^/var/lib/dpkg/info/util-linux\\.conffiles$", "^/var/lib/dpkg/info/util-linux\\.list$", "^/var/lib/dpkg/info/util-linux\\.md5sums$", "^/var/lib/dpkg/info/util-linux\\.postinst$", "^/var/lib/dpkg/info/util-linux\\.postrm$", "^/var/lib/dpkg/info/util-linux\\.prerm$", "^/var/lib/dpkg/status$"]},
+      "component": {"names": ["libblkid1", "libfdisk1", "libmount1", "libsmartcols1", "libuuid1", "mount", "util-linux", "util-linux-extra"], "versions": ["2.38.1-5+deb12u4"], "types": ["deb"], "locationPatterns": ["^/usr/share/doc/libblkid1/copyright$", "^/usr/share/doc/libfdisk1/copyright$", "^/usr/share/doc/libmount1/copyright$", "^/usr/share/doc/libsmartcols1/copyright$", "^/usr/share/doc/libuuid1/copyright$", "^/usr/share/doc/mount/copyright$", "^/usr/share/doc/util-linux-extra/copyright$", "^/usr/share/doc/util-linux/copyright$", "^/var/lib/dpkg/info/libblkid1:arm64\\.md5sums$", "^/var/lib/dpkg/info/libfdisk1:arm64\\.md5sums$", "^/var/lib/dpkg/info/libmount1:arm64\\.md5sums$", "^/var/lib/dpkg/info/libsmartcols1:arm64\\.md5sums$", "^/var/lib/dpkg/info/libuuid1:arm64\\.md5sums$", "^/var/lib/dpkg/info/mount\\.list$", "^/var/lib/dpkg/info/mount\\.md5sums$", "^/var/lib/dpkg/info/util-linux-extra\\.conffiles$", "^/var/lib/dpkg/info/util-linux-extra\\.list$", "^/var/lib/dpkg/info/util-linux-extra\\.md5sums$", "^/var/lib/dpkg/info/util-linux-extra\\.postinst$", "^/var/lib/dpkg/info/util-linux-extra\\.postrm$", "^/var/lib/dpkg/info/util-linux-extra\\.preinst$", "^/var/lib/dpkg/info/util-linux\\.conffiles$", "^/var/lib/dpkg/info/util-linux\\.list$", "^/var/lib/dpkg/info/util-linux\\.md5sums$", "^/var/lib/dpkg/info/util-linux\\.postinst$", "^/var/lib/dpkg/info/util-linux\\.postrm$", "^/var/lib/dpkg/info/util-linux\\.prerm$", "^/var/lib/dpkg/status$"]},
       "disposition": "not_affected", "effectiveSeverity": "None", "owner": "Debian Bookworm base",
       "authority": {"name": "util-linux Security Advisory", "url": "https://github.com/util-linux/util-linux/security/advisories/GHSA-8f2p-47x3-43mv"},
       "reviewedAt": "2026-09-08", "expiresAt": "2026-10-08",
@@ -17179,7 +17179,7 @@
     {
       "id": "v160-slim-arm64-bsdutils-cve-2026-78409-not-affected",
       "vulnerabilities": ["CVE-2026-78409"],
-      "component": {"names": ["bsdutils"], "versions": ["1:2.38.1-5+deb12u3"], "types": ["deb"], "locationPatterns": ["^/usr/share/doc/bsdutils/copyright$", "^/var/lib/dpkg/info/bsdutils\\.list$", "^/var/lib/dpkg/info/bsdutils\\.md5sums$", "^/var/lib/dpkg/status$"]},
+      "component": {"names": ["bsdutils"], "versions": ["1:2.38.1-5+deb12u4"], "types": ["deb"], "locationPatterns": ["^/usr/share/doc/bsdutils/copyright$", "^/var/lib/dpkg/info/bsdutils\\.list$", "^/var/lib/dpkg/info/bsdutils\\.md5sums$", "^/var/lib/dpkg/status$"]},
       "disposition": "not_affected", "effectiveSeverity": "None", "owner": "Debian Bookworm base",
       "authority": {"name": "util-linux Security Advisory", "url": "https://github.com/util-linux/util-linux/security/advisories/GHSA-8f2p-47x3-43mv"},
       "reviewedAt": "2026-09-08", "expiresAt": "2026-10-08",
@@ -17496,7 +17496,7 @@
           "uuid-dev"
         ],
         "versions": [
-          "2.38.1-5+deb12u3"
+          "2.38.1-5+deb12u4"
         ],
         "types": [
           "deb"
@@ -17566,7 +17566,7 @@
           "bsdutils"
         ],
         "versions": [
-          "1:2.38.1-5+deb12u3"
+          "1:2.38.1-5+deb12u4"
         ],
         "types": [
           "deb"
@@ -17616,7 +17616,7 @@
           "uuid-dev"
         ],
         "versions": [
-          "2.38.1-5+deb12u3"
+          "2.38.1-5+deb12u4"
         ],
         "types": [
           "deb"
@@ -17686,7 +17686,7 @@
           "bsdutils"
         ],
         "versions": [
-          "1:2.38.1-5+deb12u3"
+          "1:2.38.1-5+deb12u4"
         ],
         "types": [
           "deb"
@@ -17736,7 +17736,7 @@
           "uuid-dev"
         ],
         "versions": [
-          "2.38.1-5+deb12u3"
+          "2.38.1-5+deb12u4"
         ],
         "types": [
           "deb"
@@ -17806,7 +17806,7 @@
           "bsdutils"
         ],
         "versions": [
-          "1:2.38.1-5+deb12u3"
+          "1:2.38.1-5+deb12u4"
         ],
         "types": [
           "deb"

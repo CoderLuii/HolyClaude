@@ -811,7 +811,7 @@ test('records the full-image TIFF tool absence as exact not-affected component e
   assert.equal(review.disposition, 'not_affected');
   assert.equal(review.effectiveSeverity, 'None');
   assert.deepEqual(review.component.names, ['libtiff-dev', 'libtiffxx6']);
-  assert.deepEqual(review.component.versions, ['4.5.0-6+deb12u4']);
+  assert.deepEqual(review.component.versions, ['4.5.0-6+deb12u5']);
   assert.deepEqual(review.component.types, ['deb']);
   assert.deepEqual(review.variants, ['full']);
   assert.deepEqual(review.architectures, ['amd64', 'arm64']);
@@ -833,7 +833,7 @@ test('records the full-image TIFF tool absence as exact not-affected component e
   );
   const expectedPurls = ['amd64', 'arm64'].flatMap((architecture) =>
     ['libtiff-dev', 'libtiffxx6'].map(
-      (name) => `pkg:deb/debian/${name}@4.5.0-6%2Bdeb12u4?arch=${architecture}`,
+      (name) => `pkg:deb/debian/${name}@4.5.0-6%2Bdeb12u5?arch=${architecture}`,
     ),
   ).sort();
   for (const product of statement.products) {

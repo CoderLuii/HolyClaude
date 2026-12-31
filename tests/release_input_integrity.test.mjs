@@ -64,10 +64,10 @@ test('runtime CloudCLI and Netlify version checks match the selected release inp
 });
 
 test('verified direct dependency pins match build, runtime, product, and immutable assertions', () => {
-  for (const version of ['12.25.1', '4.170.0', '4.70.1', '1.28.0', '3.11.2', '0.55.0', '0.75.0', '2.1.334']) {
+  for (const version of ['12.25.1', '4.170.0', '4.70.1', '1.28.0', '3.11.2', '0.55.0', '0.75.0', '2.1.358']) {
     assert.ok(browserRuntimeChecks.includes(version), `runtime checks should contain ${version}`);
   }
-  assert.equal(productFacts.aiClis.find((cli) => cli.id === 'claude-code')?.version, '2.1.334');
+  assert.equal(productFacts.aiClis.find((cli) => cli.id === 'claude-code')?.version, '2.1.358');
   for (const expected of [
     'version: 12.25.1',
     'version: 4.170.0',
@@ -76,13 +76,13 @@ test('verified direct dependency pins match build, runtime, product, and immutab
     'version: 3.11.2',
     'version: 0.55.0',
     'version: 0.75.0',
-    'version: 2.1.334',
+    'version: 2.1.358',
   ]) assert.ok(immutableInputs.includes(expected), `immutable input inventory should contain ${expected}`);
 });
 
 test('Slim prunes the ONNX compiler and Full installs its digest-bound local wheel', () => {
   const stages = dockerfile.split(/(?=^FROM )/m);
-  const full = stages.find((stage) => /^FROM python:3\.15\.2-bookworm@sha256:[a-f0-9]{64} AS onnxruntime-wheels-full$/m.test(stage));
+  const full = stages.find((stage) => /^FROM python:3\.15\.3-bookworm@sha256:[a-f0-9]{64} AS onnxruntime-wheels-full$/m.test(stage));
   assert.match(full, /RUN bash \/build-inputs\/scripts\/build-onnxruntime-wheel\.sh \/wheels/);
   const slim = stages.find((stage) => stage.startsWith('FROM python-runtime AS onnxruntime-wheels-slim'));
   assert.equal(slim.trim(), 'FROM python-runtime AS onnxruntime-wheels-slim\nRUN mkdir /wheels');
@@ -139,7 +139,7 @@ test('CloudCLI ripgrep resolves immutable npm binaries on both Linux architectur
 test('runtime applies Bookworm package updates and checks the PCRE2 security fix', () => {
   assert.match(dockerfile, /RUN apt-get update && apt-get upgrade -y && apt-get install -y --no-install-recommends/);
   assert.doesNotMatch(dockerfile, /build-essential pkg-config python3 python3-pip python3-venv/);
-  assert.match(browserRuntimeChecks, /application Python[\s\S]{0,100}Python 3\.15\.2/);
+  assert.match(browserRuntimeChecks, /application Python[\s\S]{0,100}Python 3\.15\.3/);
   assert.match(browserRuntimeChecks, /for debian_python_package in libpython3\.11-minimal libpython3\.11-stdlib python3\.11 python3\.11-minimal python3\.11-venv; do[\s\S]*?fail "Slim retains Debian Python package: \$debian_python_package"/);
   assert.match(browserRuntimeChecks, /Full libvips development package[\s\S]{0,130}libvips-dev/);
   assert.match(browserRuntimeChecks, /dpkg --compare-versions "\$pcre2_version" ge "10\.42-1\+deb12u1"/);
@@ -228,10 +228,10 @@ test('rollback artifact restores to the paths consumed by the rollback job', () 
 });
 
 test('release base and archive inputs are versioned and checksum-verified', () => {
-  assert.match(dockerfile, /^FROM golang:1\.27\.4-bookworm@sha256:ce59b41415e2524ae99926fe1f37ce48ba8c194dcbd2a56a65436cdcefa2bd34 AS esbuild-builder$/m);
-  assert.match(dockerfile, /^FROM node:26\.14\.0-bookworm-slim@sha256:c54438ba7af5c051f986abcbd084d07111a0c442343f3c27941806a4dddcb57c AS ffmpeg-security-builder$/m);
-  assert.match(dockerfile, /^FROM python:3\.15\.2-slim-bookworm@sha256:498829c717b1e59fc42f0e7865eafe4e04ca0f70a3769d4ae70ba218df54507c AS python-runtime$/m);
-  assert.match(dockerfile, /test "\$\(python3 --version\)" = "Python 3\.15\.2"/);
+  assert.match(dockerfile, /^FROM golang:1\.27\.5-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f AS esbuild-builder$/m);
+  assert.match(dockerfile, /^FROM node:26\.15\.1-bookworm-slim@sha256:91800df00693b328158b9ed5ed77eb28d63afdba500fed37789eed57dc17e214 AS ffmpeg-security-builder$/m);
+  assert.match(dockerfile, /^FROM python:3\.15\.3-slim-bookworm@sha256:703fe652e2a2e47adbeaad9e7513221004a80f013c7c2e01a5ddccf2854c43cc AS python-runtime$/m);
+  assert.match(dockerfile, /test "\$\(python3 --version\)" = "Python 3\.15\.3"/);
   assert.match(dockerfile, /for ESBUILD_VERSION in 0\.15\.18 0\.18\.20 0\.25\.12/);
   assert.match(dockerfile, /github\.com\/evanw\/esbuild\/cmd\/esbuild@v\$\{ESBUILD_VERSION\}/);
   for (const version of ['0.15.18', '0.18.20', '0.25.12']) {
@@ -252,26 +252,26 @@ test('release base and archive inputs are versioned and checksum-verified', () =
   assert.match(dockerfile, /test "\$\(grep -F "  \$\{FZF_ASSET\}" \/tmp\/fzf-checksums\.txt \| cut -d' ' -f1\)" = "\$FZF_ARCHIVE_SHA256"/);
   assert.match(dockerfile, /echo "\$FZF_ARCHIVE_SHA256  \/tmp\/\$\{FZF_ASSET\}" \| sha256sum -c -/);
   assert.doesNotMatch(dockerfile, /tmux fzf bat bubblewrap/);
-  assert.match(dockerfile, /ARG CHROMIUM_DEBIAN_VERSION_AMD64=156\.0\.8078\.114-1~deb12u1/);
-  assert.match(dockerfile, /ARG CHROMIUM_DEBIAN_VERSION_ARM64=156\.0\.8078\.114-1~deb12u1/);
-  assert.match(dockerfile, /ARG CHROMIUM_PACKAGE_SHA256_AMD64=0a8cda4db34125e8cd0cb710c3379538bb94f06eb5cc440d921860bcdc2273e7/);
-  assert.match(dockerfile, /ARG CHROMIUM_PACKAGE_SHA256_ARM64=8f0d7ee17b7f21cc6a95d90a98fdc1a597728d354546eaaa5fc4d7b3c97f5dbc/);
-  assert.match(dockerfile, /ARG CHROMIUM_COMMON_PACKAGE_SHA256_AMD64=fe9713b01e8336384848ca9ff4c073d9a36113c71ebf6e1f1e54e8d294b675ae/);
-  assert.match(dockerfile, /ARG CHROMIUM_COMMON_PACKAGE_SHA256_ARM64=a8e87bd1c04b739f1ae9a17eda1b8a0f1c67a793b020bb742d33b474cb37f501/);
-  assert.match(dockerfile, /ARG CHROMIUM_SANDBOX_PACKAGE_SHA256_AMD64=95cf0fa4de92426ea4d6aa2b84f84696ef989b853129242c966bab4f3b2264ad/);
-  assert.match(dockerfile, /ARG CHROMIUM_SANDBOX_PACKAGE_SHA256_ARM64=f7cd61ac0a94aec31083cb9085bca827fbe57988649aa094801c6531577c55d1/);
+  assert.match(dockerfile, /ARG CHROMIUM_DEBIAN_VERSION_AMD64=156\.0\.8078\.159-1~deb12u1/);
+  assert.match(dockerfile, /ARG CHROMIUM_DEBIAN_VERSION_ARM64=156\.0\.8078\.159-1~deb12u1/);
+  assert.match(dockerfile, /ARG CHROMIUM_PACKAGE_SHA256_AMD64=9ba47e834fccfc539891a6d9b4c6deccf1fc950861e949ace77ef3337839c123/);
+  assert.match(dockerfile, /ARG CHROMIUM_PACKAGE_SHA256_ARM64=33805c284a66808b9a0d4a0be6247a16f752f03c239c245ff1718ba6ad096881/);
+  assert.match(dockerfile, /ARG CHROMIUM_COMMON_PACKAGE_SHA256_AMD64=415cb102cdc4e7b1f1fd3ae89a6209b01213da781998c5b1989f59f2b89f0bb9/);
+  assert.match(dockerfile, /ARG CHROMIUM_COMMON_PACKAGE_SHA256_ARM64=c5e53cd0a17196418040430cc0dd89deb651b16ffb0c1261c1d123dcc01be0f9/);
+  assert.match(dockerfile, /ARG CHROMIUM_SANDBOX_PACKAGE_SHA256_AMD64=89543265af28ef6eefb93cbb32fb61b766e7644a138605425ba41b25c4838a1b/);
+  assert.match(dockerfile, /ARG CHROMIUM_SANDBOX_PACKAGE_SHA256_ARM64=f8cf89bbf8205270152a09ffc8499f81dff703a7724f976b5016e0fdc5596570/);
   assert.match(dockerfile, /apt-get download[\s\S]+chromium-common[\s\S]+chromium-sandbox/);
   assert.match(dockerfile, /\| sha256sum -c -/);
   assert.match(dockerfile, /dpkg-query -W -f='\$\{Version\}' chromium/);
   assert.doesNotMatch(dockerfile, /playwright install/);
-  assert.match(immutableInputs, /Debian Chromium package trio[\s\S]+version: 156\.0\.8078[\s\S]+amd64-version: 156\.0\.8078\.114-1~deb12u1[\s\S]+arm64-version: 156\.0\.8078\.114-1~deb12u1/);
+  assert.match(immutableInputs, /Debian Chromium package trio[\s\S]+version: 156\.0\.8078[\s\S]+amd64-version: 156\.0\.8078\.159-1~deb12u1[\s\S]+arm64-version: 156\.0\.8078\.159-1~deb12u1/);
   const chromiumImmutableBindings = {
-    'amd64-chromium-package-sha256': '0a8cda4db34125e8cd0cb710c3379538bb94f06eb5cc440d921860bcdc2273e7',
-    'arm64-chromium-package-sha256': '8f0d7ee17b7f21cc6a95d90a98fdc1a597728d354546eaaa5fc4d7b3c97f5dbc',
-    'amd64-chromium-common-package-sha256': 'fe9713b01e8336384848ca9ff4c073d9a36113c71ebf6e1f1e54e8d294b675ae',
-    'arm64-chromium-common-package-sha256': 'a8e87bd1c04b739f1ae9a17eda1b8a0f1c67a793b020bb742d33b474cb37f501',
-    'amd64-chromium-sandbox-package-sha256': '95cf0fa4de92426ea4d6aa2b84f84696ef989b853129242c966bab4f3b2264ad',
-    'arm64-chromium-sandbox-package-sha256': 'f7cd61ac0a94aec31083cb9085bca827fbe57988649aa094801c6531577c55d1',
+    'amd64-chromium-package-sha256': '9ba47e834fccfc539891a6d9b4c6deccf1fc950861e949ace77ef3337839c123',
+    'arm64-chromium-package-sha256': '33805c284a66808b9a0d4a0be6247a16f752f03c239c245ff1718ba6ad096881',
+    'amd64-chromium-common-package-sha256': '415cb102cdc4e7b1f1fd3ae89a6209b01213da781998c5b1989f59f2b89f0bb9',
+    'arm64-chromium-common-package-sha256': 'c5e53cd0a17196418040430cc0dd89deb651b16ffb0c1261c1d123dcc01be0f9',
+    'amd64-chromium-sandbox-package-sha256': '89543265af28ef6eefb93cbb32fb61b766e7644a138605425ba41b25c4838a1b',
+    'arm64-chromium-sandbox-package-sha256': 'f8cf89bbf8205270152a09ffc8499f81dff703a7724f976b5016e0fdc5596570',
   };
   for (const [field, sha256] of Object.entries(chromiumImmutableBindings)) {
     assert.match(immutableInputs, new RegExp(`^    ${field}: ${sha256}$`, 'm'));
@@ -289,10 +289,10 @@ test('release base and archive inputs are versioned and checksum-verified', () =
 });
 
 test('native installers and their outputs are pinned without unsupported flags', () => {
-  assert.match(dockerfile, /ARG CLAUDE_CODE_VERSION=2\.1\.334/);
+  assert.match(dockerfile, /ARG CLAUDE_CODE_VERSION=2\.1\.358/);
   assert.match(dockerfile, /CLAUDE_INSTALLER_SHA256=2c5506d110560bf618bbe88f678f2c2a0047c86a9c6585fc84976120b1de0b44/);
-  assert.match(dockerfile, /CLAUDE_BINARY_SHA256_AMD64=38f89b5acce0c658cd0145adb53b27bcd26fa046f068d858f2df98c9f0467b05/);
-  assert.match(dockerfile, /CLAUDE_BINARY_SHA256_ARM64=a15c00ae43f61525d9820ba3b7c723093228dcb5ed26c1285ca9760f7c95adf9/);
+  assert.match(dockerfile, /CLAUDE_BINARY_SHA256_AMD64=b4867406bbf4053e627d466a46dde08b509962e4f0cd240deefc08ed440617d5/);
+  assert.match(dockerfile, /CLAUDE_BINARY_SHA256_ARM64=8e28298e689f84b8fbe66f09ecf9acade601a50383a2bf4631bb33dd1c21c401/);
   assert.match(dockerfile, /bash \/tmp\/claude-install\.sh "\$CLAUDE_CODE_VERSION"/);
   assert.match(dockerfile, /\/home\/claude\/\.local\/bin\/claude --version/);
 
@@ -324,7 +324,7 @@ test('native installers and their outputs are pinned without unsupported flags',
   assert.match(dockerfile, /test "\$\(cursor-agent --version\)" = "\$CURSOR_BUILD_ID"/);
   assert.match(dockerfile, /rm -f "\$CURSOR_DIR\/node"/);
   assert.match(dockerfile, /ln -s \/usr\/local\/bin\/node "\$CURSOR_DIR\/node"/);
-  assert.match(dockerfile, /test "\$\("\$CURSOR_DIR\/node" --version\)" = "v26\.14\.0"/);
+  assert.match(dockerfile, /test "\$\("\$CURSOR_DIR\/node" --version\)" = "v26\.15\.1"/);
   assert.match(dockerfile, /SETUPTOOLS_VERSION=84\.2\.1/);
   assert.match(dockerfile, /SETUPTOOLS_WHEEL_SHA256=ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2/);
   assert.match(dockerfile, /patch-global-node-security-dependencies\.mjs --root \/ --variant "\$VARIANT" --check-baseline/);
@@ -342,10 +342,10 @@ test('native installers and their outputs are pinned without unsupported flags',
 });
 
 test('immutable input inventory binds the release-critical inputs', () => {
-  assert.match(dockerfile, /^ARG HOLYCLAUDE_VERSION=1\.7\.1$/m);
-  assert.match(immutableInputs, /^release: v1\.7\.1$/m);
-  assert.match(immutableInputs, /^reviewed-at: 2026-12-01$/m);
-  assert.match(immutableInputs, /^expires-at: 2026-12-11$/m);
+  assert.match(dockerfile, /^ARG HOLYCLAUDE_VERSION=1\.7\.2$/m);
+  assert.match(immutableInputs, /^release: v1\.7\.2$/m);
+  assert.match(immutableInputs, /^reviewed-at: 2026-12-31$/m);
+  assert.match(immutableInputs, /^expires-at: 2027-01-10$/m);
   assert.match(
     immutableInputs,
     /^  - name: Prettier\n    version: 3\.10\.1\n    archive-sha256: 8625d008f4f0d7d513509ecc269b4b2a551a6f1ea3a57ac880e13e84a434213c\n    npm-integrity: "sha512-70vp3ZUYoPlFbF9uiTdXHUUCGEIp7d4\+6p\+8DYbkm2jP7x\/3i\/paXVF6dopSI3zd\/CEitrZN1rc4i85xWmmXlg=="\n    verification: npm registry tarball integrity and committed SHA-256\n    verification-mode: committed-hash\n    status: updated$/m,
@@ -359,21 +359,21 @@ test('immutable input inventory binds the release-critical inputs', () => {
     /^  - name: Python Playwright\n    version: 1\.65\.2\n    amd64-wheel-sha256: 58932d35f56767ab7ebcdd3d4a733bfb3e62a1a5bc43c08e28b9fa9b3e61cf33\n    arm64-wheel-sha256: dd3e54b6a926fc6510f272797eec0707dc34ae04d564e74a7056c4a813e53270\n    verification: official PyPI wheels; bundled Node bytes match official Node 26\.13\.1 Linux archives\n    verification-mode: committed-hash\n    status: updated\n    driver-node-version: 26\.13\.1\n    amd64-driver-node-sha256: d931c649850ffa7155b8ceffb400dc916ef325866e509cc52ae36e33e8fbb9a9\n    arm64-driver-node-sha256: de21e5b6e081aa16f86413aeba8c77fac44670cb6fe2748cc7c00329e6e6aa3a$/m,
   );
   const values = [
-    'sha256:ce59b41415e2524ae99926fe1f37ce48ba8c194dcbd2a56a65436cdcefa2bd34',
-    'sha256:c54438ba7af5c051f986abcbd084d07111a0c442343f3c27941806a4dddcb57c',
-    'sha256:498829c717b1e59fc42f0e7865eafe4e04ca0f70a3769d4ae70ba218df54507c',
+    'sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f',
+    'sha256:91800df00693b328158b9ed5ed77eb28d63afdba500fed37789eed57dc17e214',
+    'sha256:703fe652e2a2e47adbeaad9e7513221004a80f013c7c2e01a5ddccf2854c43cc',
     'sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667',
-    'ad92bd3ec1b94a3df01d4d0aec199afa9c42b72e86da436ff5f837914d32706b',
-    '8efe605309c98798e1ee0cffdcf8c05ca26819b4cd44c0b03650f1e963e9bdb6',
-    'f1ba7e2917ee1395618de20a98da0aa7c0fb1788927797651047c50502a37538',
-    '819e5be3d9516432fedb7b6b56df7306c3a16607606dfc05826eefbb00e471da',
+    '8bf6b1b9f1cd0b9eaca595f8f4b45f5d2815850a5b0f78d31fac0023772d24e8',
+    '3d9c44f7ce58599d3bd81461dfec1db79d0df5590485376831b079896448b1e2',
+    'eac3d7bfde660dcf286c32da3e470e1dd957fe5fe31bf4b32967587b35fb28fe',
+    'aa47fcf12b17facbb55c7d620ce2eb819e2bc4a2fd3f1b5a67c416532cb5f145',
     '8aa5831fb8d48d8f76594c7ddde61ae58019f550',
     'f87e5991a6d7451dcb8d9637bfbc97413f497069',
     '4895cd3fd33362471e739b786493aba048487bcc',
     '6757ed0ef067cf7d8e1bf20fa0dd64b97e61889d',
     '391c7a29fd4a2136e5eb09b9f34fc9ec1e680da9e7b850a8cd1148d94c61e5b7',
-    '38f89b5acce0c658cd0145adb53b27bcd26fa046f068d858f2df98c9f0467b05',
-    'a15c00ae43f61525d9820ba3b7c723093228dcb5ed26c1285ca9760f7c95adf9',
+    'b4867406bbf4053e627d466a46dde08b509962e4f0cd240deefc08ed440617d5',
+    '8e28298e689f84b8fbe66f09ecf9acade601a50383a2bf4631bb33dd1c21c401',
     '0d6640f83582d991cf429754baad64b07e3a4e439a6019670f4b91da1314141c',
     'bd0717badb6a5620387e014bb94209aac4d9eab6ab77b5348eabb0833aeb4d59',
     '7ac865fdb2d656f32641b4cc3f5c3b75a5afaa20e4a1c3b704df7d71dd2e0470',
@@ -551,13 +551,13 @@ test('CloudCLI YAML runtime probe rejects a parser that accepts excess merges', 
   assert.match(result.stderr, /Missing expected exception/);
 });
 
-test('release workflow keeps v1.7.1 source, native evidence, and promotion gates fail closed', () => {
+test('release workflow keeps v1.7.2 source, native evidence, and promotion gates fail closed', () => {
   assert.match(workflow, /^run-name:.*github\.event_name == 'workflow_dispatch'.*inputs\.mode.*github\.ref_name/m);
-  assert.match(workflow, /default: "1\.7\.1"/);
-  assert.match(workflow, /baseline="4c6e1ac32598578075603dbe6c100f766e824a25"/);
-  assert.match(workflow, /git rev-parse 'v1\.7\.0\^\{commit\}'\)" = "19a63d11951e6d87e1a92ebbdcf855ce76dbd1be"/);
-  assert.match(workflow, /SYFT_VERSION: 1\.57\.2/);
-  assert.match(workflow, /GRYPE_VERSION: 0\.122\.1/);
+  assert.match(workflow, /default: "1\.7\.2"/);
+  assert.match(workflow, /baseline="c55d08a5cc7730f0ac7884e6f206d2b0db556a5f"/);
+  assert.match(workflow, /git rev-parse 'v1\.7\.1\^\{commit\}'\)" = "194ca7597ae8feb0d794b55a170d8f3ac238a99d"/);
+  assert.match(workflow, /SYFT_VERSION: 1\.58\.0/);
+  assert.match(workflow, /GRYPE_VERSION: 0\.124\.0/);
   assert.match(workflow, /node scripts\/evaluate-upstream-dependency-report\.mjs/);
   assert.match(workflow, /security\/upstream-dependency-policy\.json/);
   assert.match(workflow, /security\/retained-modified-third-party-baseline\.json/);
@@ -587,7 +587,7 @@ test('release workflow separates the approved parent from retained v1.6.4 inputs
   const expectedBaseline = 'baseline="20e9e10681aec9b091bb54da8755f8a1c59f69bb"';
   const baselineAssignments = workflow.match(/^\s*baseline="[0-9a-f]{40}"\r?$/gm) ?? [];
   assert.equal(baselineAssignments.length, 3, 'workflow must bind source, CloudCLI, and FFmpeg guards to the release baseline');
-  assert.equal(baselineAssignments[0].trim(), 'baseline="4c6e1ac32598578075603dbe6c100f766e824a25"');
+  assert.equal(baselineAssignments[0].trim(), 'baseline="c55d08a5cc7730f0ac7884e6f206d2b0db556a5f"');
   assert.ok(baselineAssignments.slice(1).every((entry) => entry.trim() === expectedBaseline));
   assert.match(workflow, /Require retained CloudCLI artifact and overlay inputs to remain unchanged/);
   assert.match(workflow, /node scripts\/verify-cloudcli-official-inputs\.mjs/);

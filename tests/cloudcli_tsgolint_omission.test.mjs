@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import test from 'node:test';
 
-const lock = JSON.parse(readFileSync(new URL('../vendor/locks/cloudcli-1.37.11/package-lock.json', import.meta.url)));
+const lock = JSON.parse(readFileSync(new URL('../vendor/locks/cloudcli-1.37.13/package-lock.json', import.meta.url)));
 const runtimeCheckUrl = new URL('./cloudcli_tsgolint_runtime_checks.sh', import.meta.url);
 const runtimeCheck = existsSync(runtimeCheckUrl) ? readFileSync(runtimeCheckUrl, 'utf8') : '';
 const browserSmoke = readFileSync(new URL('./browser_runtime_smoke.sh', import.meta.url), 'utf8');
@@ -52,7 +52,7 @@ test('runtime check rejects every tsgolint path and exercises ordinary React Doc
   ]) {
     assert.ok(runtimeCheck.includes(expected), `runtime check should cover ${expected}`);
   }
-  assert.match(runtimeCheck, /test "\$\(cloudcli --version\)" = '1\.37\.11'/);
+  assert.match(runtimeCheck, /test "\$\(cloudcli --version\)" = '1\.37\.13'/);
   assert.match(
     runtimeCheck,
     /timeout --signal=TERM --kill-after=5s 60s env REACT_DOCTOR_PARALLEL=1[\s\S]+react-doctor[\s\S]+--lint[\s\S]+--no-supply-chain[\s\S]+--blocking none[\s\S]+--json-out/,

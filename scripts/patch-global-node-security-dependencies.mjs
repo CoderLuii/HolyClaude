@@ -77,7 +77,7 @@ function loadPackage(path, expectedName, expectedVersion) {
 function verifyPackage(root, definition, checkBaseline) {
   const [relativePath, name, baseline, target] = definition;
   if (checkBaseline && relativePath === MARP_XMLDOM_PATH) {
-    const owner = loadPackage(resolve(root, MARP_OWNER_PATH), 'speech-rule-engine', ['4.1.4', '4.1.5']);
+    const owner = loadPackage(resolve(root, MARP_OWNER_PATH), 'speech-rule-engine', ['4.1.4', '4.1.5', '4.1.6']);
     loadPackage(resolve(root, relativePath), name, owner.version === '4.1.4' ? baseline : target);
     return;
   }
@@ -87,8 +87,8 @@ function verifyPackage(root, definition, checkBaseline) {
 function patchDependency(root, definition, checkBaseline) {
   const [relativePath, name, version, dependency, baseline, target, dependencyGroup = 'dependencies'] = definition;
   const path = resolve(root, relativePath);
-  const value = loadPackage(path, name, relativePath === MARP_OWNER_PATH ? [version, '4.1.5'] : version);
-  const ownerBaseline = relativePath === MARP_OWNER_PATH && value.version === '4.1.5' ? '^0.9.12' : baseline;
+  const value = loadPackage(path, name, relativePath === MARP_OWNER_PATH ? [version, '4.1.5', '4.1.6'] : version);
+  const ownerBaseline = relativePath === MARP_OWNER_PATH && (value.version === '4.1.5' || value.version === '4.1.6') ? '^0.9.12' : baseline;
   const expected = checkBaseline ? ownerBaseline : target;
   const current = value[dependencyGroup]?.[dependency];
   if (current !== expected && !(checkBaseline === false && current === ownerBaseline)) {

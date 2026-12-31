@@ -8,6 +8,8 @@ import test from 'node:test';
 const script = 'scripts/patch-global-node-security-dependencies.mjs';
 // Verbatim package.json from the official speech-rule-engine 4.1.5 archive.
 const currentMarpOwner = readFileSync(new URL('./fixtures/speech-rule-engine-4.1.5.package.json', import.meta.url), 'utf8');
+// Verbatim package.json from the official speech-rule-engine 4.1.6 archive.
+const marpOwner416 = readFileSync(new URL('./fixtures/speech-rule-engine-4.1.6.package.json', import.meta.url), 'utf8');
 
 test('does not patch dependency trees already fixed by their upstream owners', () => {
   const source = readFileSync(script, 'utf8');
@@ -116,10 +118,11 @@ function setMarpTuple(root, ownerVersion, xmlVersion, dependencyVersion = xmlVer
 }
 
 test('accepts only the exact historical and current official Marp baseline pairs', () => {
-  for (const [ownerVersion, xmlVersion] of [['4.1.4', '0.9.10'], ['4.1.5', '0.9.12']]) {
+  for (const [ownerVersion, xmlVersion] of [['4.1.4', '0.9.10'], ['4.1.5', '0.9.12'], ['4.1.6', '0.9.12']]) {
     const root = fixture();
     const ownerPath = setMarpTuple(root, ownerVersion, xmlVersion);
-    if (ownerVersion === '4.1.5') writeFileSync(ownerPath, currentMarpOwner);
+    const ownerFixture = ownerVersion === '4.1.6' ? marpOwner416 : currentMarpOwner;
+    if (ownerVersion !== '4.1.4') writeFileSync(ownerPath, ownerFixture);
     const baseline = run(root, true);
     assert.equal(baseline.status, 0, baseline.stderr);
     installReplacements(root);
@@ -128,8 +131,8 @@ test('accepts only the exact historical and current official Marp baseline pairs
     const owner = JSON.parse(readFileSync(ownerPath));
     assert.equal(owner.version, ownerVersion);
     assert.equal(owner.dependencies['@xmldom/xmldom'], '0.9.12');
-    if (ownerVersion === '4.1.5') {
-      const expected = JSON.parse(currentMarpOwner);
+    if (ownerVersion !== '4.1.4') {
+      const expected = JSON.parse(ownerFixture);
       expected.dependencies['@xmldom/xmldom'] = '0.9.12';
       assert.deepEqual(owner, expected, 'preserve every other official owner field');
     }
@@ -141,7 +144,8 @@ test('rejects mixed and unreviewed Marp baseline pairs', () => {
   for (const tuple of [
     ['4.1.4', '0.9.12'],
     ['4.1.5', '0.9.10'],
-    ['4.1.6', '0.9.12'],
+    ['4.1.6', '0.9.10'],
+    ['4.1.7', '0.9.12'],
     ['4.1.5', '0.9.13'],
     ['4.1.4', '0.9.10', '0.9.12'],
     ['4.1.5', '0.9.12', '0.9.10'],

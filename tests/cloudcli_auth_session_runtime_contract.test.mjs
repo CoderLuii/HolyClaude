@@ -16,7 +16,7 @@ test('auth-session dependencies resolve through the installed CloudCLI package s
     const alias = join(root, 'global-cloudcli');
     mkdirSync(vendor, { recursive: true });
     mkdirSync(dependency, { recursive: true });
-    writeFileSync(join(vendor, 'package.json'), '{"name":"@cloudcli-ai/cloudcli","version":"1.37.11"}');
+    writeFileSync(join(vendor, 'package.json'), '{"name":"@cloudcli-ai/cloudcli","version":"1.37.13"}');
     writeFileSync(join(dependency, 'index.js'), 'module.exports = { installedDependency: true };');
     symlinkSync(vendor, alias, process.platform === 'win32' ? 'junction' : 'dir');
     const initialization = source.match(/^const cloudcliRequire = .+;$/m)?.[0];
@@ -67,7 +67,7 @@ test('CloudCLI auth-session runtime harness covers every authenticated transport
   assert.match(source, /better-sqlite3/);
   assert.match(source, /playwright/);
   assert.match(source, /waitForCloudCliReadiness/);
-  assert.match(source, /cloudcliPackage\.version, '1\.37\.11'/);
+  assert.match(source, /cloudcliPackage\.version, '1\.37\.13'/);
   assert.match(source, /request\('\/api\/user\/complete-onboarding'/);
   assert.match(source, /assert\.equal\(onboarding\.json\?\.success, true/);
 });

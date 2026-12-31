@@ -36,16 +36,16 @@ esac
 
 python3 -I -S /tests/libxml2_python_binding_guard.py --variant slim
 
-require_package bsdutils '1:2.38.1-5+deb12u3' "$architecture"
+require_package bsdutils '1:2.38.1-5+deb12u4' "$architecture"
 for package in libblkid1 libfdisk1 libmount1 libsmartcols1 libuuid1 mount util-linux util-linux-extra; do
-  require_package "$package" '2.38.1-5+deb12u3' "$architecture"
+  require_package "$package" '2.38.1-5+deb12u4' "$architecture"
 done
 bash "$(dirname "${BASH_SOURCE[0]}")/bookworm_zlib_package_check.sh" zlib1g "$architecture"
 for package in bind9-dnsutils bind9-host bind9-libs; do
   require_package "$package" '1:9.18.49-1~deb12u3' "$architecture"
 done
 require_package libevent-core-2.1-7 '2.1.12-stable-8+deb12u1' "$architecture"
-require_package libtiff6 '4.5.0-6+deb12u4' "$architecture"
+require_package libtiff6 '4.5.0-6+deb12u5' "$architecture"
 
 # dnsutils is architecture-all and is bound separately from platform-architecture packages.
 require_package dnsutils '1:9.18.49-1~deb12u3' all
@@ -115,7 +115,7 @@ libtiff_path="$(ldconfig -p | awk '/libtiff\.so\.6 / && !found { path = $NF; fou
 test -n "$libtiff_path"
 if test "$architecture" = arm64; then
   test "$(readlink -f "$libtiff_path")" = "$library_dir/libtiff.so.6.0.0"
-  test "$(sha256sum "$libtiff_path" | cut -d' ' -f1)" = c56e31d69b7ad5fe570edf3ee145b0fa67bffa9b1e99aa6ca14798ec2ea1cddf
+  test "$(sha256sum "$libtiff_path" | cut -d' ' -f1)" = d92b43fad912eb4fa1cf8d88b2f71e5280212c9d57c681478a680d4e4b266a66
   readelf -h "$libtiff_path" | grep -Eq 'Machine:[[:space:]]+AArch64$'
 fi
 if nm -D --defined-only "$libtiff_path" | grep -Eq ' (process_command_opts|writeImageSections|getCropOffsets)$'; then
